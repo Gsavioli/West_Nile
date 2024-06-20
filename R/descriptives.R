@@ -22,11 +22,14 @@ library(dplyr)
 #Import----
 
 #import datasets (the print each time is optional)
+Climate_grid=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/climate/TminM_ch01r.swiss.lv95_197101010000_197112010000.nc")
+#Climate_grid
+
 Bird_grid=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/amsel.tif")
 #Bird_grid
 
-Climate_grid=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/climate/TminM_ch01r.swiss.lv95_197101010000_197112010000.nc")
-#Climate_grid
+Horse_grid=read.csv2("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/Horses_CH.csv")
+#Horse_grid
 
 #CRS conversion----
 #convert datasets to same crs; need to first define crs for bird data (because
@@ -59,6 +62,8 @@ ggplot() +
   geom_raster(data = df_Bird_grid, aes(x=x, y=y, fill=amsel2)) +
   scale_fill_viridis_c() +
   theme_minimal()
+
+#creat presentation map using hrose data
 
 #Harmonise (resample)----
 
