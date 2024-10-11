@@ -28,38 +28,43 @@ library(terra)
 library(raster)
 library(rasterVis)
 
-#DEFINE YEAR OF ANALISIS----
-year = 2023
+#ADD THIS IN LATER, BELOW:
+Climate_grid_2030 = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/2030-2040/CH2018_2030_2040_avgr.nc")
+ref_grid = Climate_grid_2030
 
 #1.Import data----
 
 #import datasets (the print each time is optional)
 
 
-Climate_grid_max=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/climate/2023/TmaxD_ch01r.swiss.lv95_202301010000_202312310000.nc")
-Climate_grid_min=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/climate/2023/TminD_ch01r.swiss.lv95_202301010000_202312310000.nc")
-Climate_grid <- rast(Climate_grid_max)
+#THIS CAN BE DELETED LATER - I used this to calcualte average from max min meteosuisse data, before I had the TabsD dataset.
+# Climate_grid_max=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/2022/TmaxD_ch01r.swiss.lv95_202201010000_202212310000.nc")
+# Climate_grid_min=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/2022/TminD_ch01r.swiss.lv95_202201010000_202212310000.nc")
+# 
+# # Calculate the average for corresponding layer
+# Climate_grid_2022 <- (Climate_grid_max + Climate_grid_min) / 2
 
-# Calculate the average for corresponding layer
-Climate_grid <- (Climate_grid_max + Climate_grid_min) / 2
+Climate_grid_2022 = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/2022_averageTabsD.tif")
+#check that you have the correct year, as the original contained years 2023 and 2022
+time(Climate_grid_2022)
 
 #Climate_grid
 
-amsel=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/amsel.tif")
-elster=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/elster.tif")
-haussperling=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/haussperling.tif")
-tuerkentaube=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/türkentaube.tif")
-nebelkraehe=rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/birds/nebelkrähe.tif")
+amsel=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/amsel.tif")
+elster=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/elster.tif")
+haussperling=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/haussperling.tif")
+stockente=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/stockente.tif")
+nebelkraehe=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/nebelkrähe.tif")
 
-Bird_grid = amsel+elster+haussperling+tuerkentaube+nebelkraehe
+Bird_grid = amsel+elster+haussperling+stockente+nebelkraehe
 varnames(Bird_grid) = "Birds"
 names(Bird_grid) ="Birds"
 
-rm(amsel, elster, haussperling, tuerkentaube, nebelkraehe)
+rm(amsel, elster, haussperling, stockente, nebelkraehe)
 
 #Bird_grid
 
-Horse_grid=read.csv2("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/Horses_CH.csv")
+Horse_grid=read.csv2("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/Horses_CH.csv")
 #Horse_grid
 
 #2.Descriptives maps----
@@ -73,7 +78,7 @@ library(sf)
 
 # Read the shapefile and make it valid
 #(becasue there were issues with the geometry before)
-switzerland <- st_read("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
+switzerland <- st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
 switzerland <- st_make_valid(switzerland)
 
 # Manually create the EPSG:2056 CRS
@@ -98,22 +103,25 @@ ggplot() +
 
 ##climate----
 #convert SpatRaster data to dataframes, so that ggplot2 can use them
-Climate_grid = project(Climate_grid, "EPSG:4326")
-df_Climate_grid = as.data.frame(Climate_grid, xy=TRUE, na.rm=TRUE)
+Climate_grid_2022 = project(Climate_grid_2022, "EPSG:4326")
+df_Climate_grid_2022 = as.data.frame(Climate_grid_2022, xy=TRUE, na.rm=TRUE)
 
-climate_plot = ggplot() +
-  geom_raster(data = df_Climate_grid, aes(x=x, y=y, fill=TmaxD_232)) +
+climate_plot_2022 = ggplot() +
+  geom_raster(data = df_Climate_grid_2022, aes(x=x, y=y, fill=TabsD_100)) +
   scale_fill_viridis_c() +
   theme_minimal()
 
-climate_plot <- climate_plot +
+climate_plot_2022 <- climate_plot_2022 +
   geom_sf(data = switzerland, fill = NA, color = "white", size = 0.5) +
   coord_sf()
 
-climate_plot
+climate_plot_2022
 
-ggsave("climate_plot.png", plot = climate_plot,
-       path = "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/output/figures",
+#resample according to 2030 grid, for the R0 calculation later
+Climate_grid_2022 <- resample(Climate_grid_2022, ref_grid, method="average")
+
+ggsave("climate_plot_2022.png", plot = climate_plot_2022,
+       path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
        width = 6, height = 4, units = "in", dpi = 300)
 
 ##birds----
@@ -123,7 +131,6 @@ crs(Bird_grid) = "EPSG:21781"
 Bird_grid = project(Bird_grid, "EPSG:4326")
 Bird_grid = Bird_grid*2
 df_Bird_grid = as.data.frame(Bird_grid, xy=TRUE, na.rm=TRUE)
-# df_Bird_grid$amsel2 = df_Bird_grid$amsel*2
 #(bird data *2 because original data is a count of nesting pairs)
 
 bird_plot = ggplot() +
@@ -140,7 +147,7 @@ bird_plot <- bird_plot +
 bird_plot
 
 ggsave("bird_plot.png", plot = bird_plot,
-       path = "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/output/figures",
+       path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
        width = 6, height = 4, units = "in", dpi = 300)
 
 ##horses----
@@ -168,12 +175,12 @@ geom_horse = st_transform(geom_horse, "EPSG:4326")
 #3.Harmonise datasets----
 
 ##Rasterize & plot horse data----
-#First rasterize horse data (it is still a dataframe with individual horse); 
+#First rasterize horse data (it is still a dataframe with individual horses); 
 #then, convert the rasterized form back into a dataframe, so that you can
-#plot the data (denisties per pixel, rather than individual horses). Here, I 
-#have plotted the log of horse count, because it's easier to interpret on map.
+#plot the data (densities per pixel, rather than individual horses). Here, I 
+#have plotted the log of horse count, because it's easier to interpret on the map.
 
-harmonised_horse <- terra::rasterize(geom_horse, Climate_grid, fun = "count")
+harmonised_horse <- terra::rasterize(geom_horse, ref_grid, fun = "count")
 
 df_Horse_grid = as.data.frame(harmonised_horse, xy=TRUE, na.rm=TRUE)
 
@@ -190,7 +197,7 @@ horse_plot <- horse_plot +
 horse_plot
 
 ggsave("horse_plot.png", plot = horse_plot,
-       path = "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/output/figures",
+       path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
        width = 6, height = 4, units = "in", dpi = 300)
 
 ##Resample bird data----
@@ -202,7 +209,7 @@ ggsave("horse_plot.png", plot = horse_plot,
 #Use terra package to resample, example: 
 #resampled_raster <- resample(input_raster, y=template_raster, method="sum")
 
-harmonised_bird = resample(Bird_grid, y=Climate_grid, method="sum")
+harmonised_bird = resample(Bird_grid, y=ref_grid, method="sum")
 
 #the two lines below check that you haven't lost any data from the resample
 global(harmonised_bird, sum, na.rm=TRUE)
@@ -210,7 +217,7 @@ global(Bird_grid, sum, na.rm=TRUE)
 
 ##export hamonised datasets
 
-terra::writeRaster(Climate_grid, "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/processed/climate_R0.tif", overwrite=TRUE)
-terra::writeRaster(harmonised_bird, "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/processed/bird_R0.tif", overwrite=TRUE)
-terra::writeRaster(harmonised_horse, "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/processed/horse_R0.tif", overwrite=TRUE)
+terra::writeRaster(Climate_grid_2022, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_2022.tif", overwrite=TRUE)
+terra::writeRaster(harmonised_bird, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif", overwrite=TRUE)
+terra::writeRaster(harmonised_horse, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_horse.tif", overwrite=TRUE)
 

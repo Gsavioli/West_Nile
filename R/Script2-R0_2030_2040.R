@@ -18,13 +18,19 @@ gc()
 #install.packages("sf")
 #install.packages("tmap")
 #install.packages("viridis")
+#install.packages("ggplot2")
+#install.packages("exactextractr")
+#install.packages("dplyr")
+
 
 library(terra)
 library(raster)
+library(sf)
+library(ggplot2)
 
 #1.Import mosquito and bird data----
 M = 400
-B = rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/processed/bird_R0.tif")
+B = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif")
 
 # pour éviter B=0 division par zero on dit 
 #B=400
@@ -36,26 +42,24 @@ rb = 0.19
 #3. Calculate R0----
 
 ##i.Import climate data----
-temp_raster <- rast("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/processed/climate_R0.tif")
+temp_raster <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/2030-2040/CH2018_2030_2040_avgr.nc")
 
 ##ii. Set up and run loop----
 
 #Create an empty raster to store results, with the same extent and resolution as the input
 R0_result_raster <- rast(temp_raster)
-#R0_result_boolean = rast(temp_raster)
-#R0_sum = rast(temp_raster)
 
 # Get the number of layers (days) in your raster
 n_days <- nlyr(temp_raster)
 
 # Loop through each day
+
 for (day in 1:n_days) {
   # Extract the temperature data for the current day
   daily_temp <- temp_raster[[day]]
   
   # Temperature dependent variables
   # using the max(x,0) function returns 0 for any negative values. 
-  #change to Kelvin?? to stop neg values
   
   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
   #Linear: f(T) = -qT + c - used for 1/mt
@@ -67,7 +71,6 @@ for (day in 1:n_days) {
   mt = max(1/(-5.24*daily_temp + 178.32),0)
   EIPt = max(-0.14*(daily_temp-5.43)*(daily_temp-34.36),0)
   
-  #Dumb waay R0, Guy's idea = ((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*(B+0.00000000000000001)*mt))^0.5
   R0 = ifel(B == 0, 0, ((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))^0.5)
   
   # Store the result in the corresponding layer of the result raster
@@ -75,7 +78,7 @@ for (day in 1:n_days) {
   
   # Optional: Print progress
   if (day %% 10 == 0) {
-    cat("Processed day", day, "of", n_days, "\n")
+    cat("Processed day", day, "of", n_days, "/n")
   }
 }
 
@@ -87,17 +90,19 @@ for (day in 1:n_days) {
 binary_R0_result <- ifel(R0_result_raster >= 1, 1, 0)
 
 #Sum across all layers
-sum_raster = sum(binary_R0_result, na.rm = TRUE)
+sum_rasterR0_2030 = sum(binary_R0_result, na.rm = TRUE)
 
-plot(sum_raster, main = "Number of days for which R0 is >= 1")
+plot(sum_rasterR0_2030, main = "Number of days for which R0 is >= 1, year 2030")
+
+#save it for the comparison later
+terra::writeRaster(sum_rasterR0_2030, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/sum_rasterR0_2030.tif", overwrite=TRUE)
 
 ##ii.Make and export Risk plot----
-
 
 #import outline map of CH
 # Read the shapefile and make it valid
 #(because there were issues with the geometry before)
-switzerland <- st_read("C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
+switzerland <- st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
 switzerland <- st_make_valid(switzerland)
 
 # Manually create the EPSG:2056 CRS
@@ -115,26 +120,58 @@ print(st_bbox(switzerland))
 
 #make the Risk plot to be exported
 
-df_sum_raster = as.data.frame(sum_raster, xy=TRUE, na.rm=TRUE)
+df_sum_raster_2030 = as.data.frame(sum_rasterR0_2030, xy=TRUE, na.rm=TRUE)
 
-R0_plot = ggplot() +
-  geom_raster(data = df_sum_raster, aes(x=x, y=y, fill=sum)) +
+R0_plot_2030 = ggplot() +
+  geom_raster(data = df_sum_raster_2030, aes(x=x, y=y, fill=sum)) +
   scale_fill_viridis_c() +
   theme_minimal()
 
-R0_plot <- R0_plot +
+R0_plot_2030 <- R0_plot_2030 +
   geom_sf(data = switzerland, fill = NA, color = "white", size = 0.5) +
   coord_sf()
 
-R0_plot = R0_plot +
-  ggtitle("Number of days for which R0 is >= 1")+
+R0_plot_2030 = R0_plot_2030 +
+  ggtitle("Number of days for which R0 is >= 1, year 2030")+
   theme(
     plot.title = element_text(hjust = 0.5, face = "bold")
   )+
   labs(x="", y="")
 
-R0_plot
+R0_plot_2030
 
-ggsave("R0_plot.png", plot = R0_plot,
-       path = "C:/Users/Giulia/Documents/West Nile GitHub/West_Nile/output/figures",
+ggsave("R0_plot_2030.png", plot = R0_plot_2030,
+       path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
        width = 6, height = 4, units = "in", dpi = 300)
+
+# #5. Risk communes----
+
+library(exactextractr)
+
+#load the shapefile for communes
+communes = st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp")
+
+# Read the raster
+communes <- st_make_valid(communes)
+communes <- st_transform(communes, crs = crs_4326)
+
+print(st_crs(communes))
+print(st_bbox(communes))
+
+# Extract the max raster values for each polygon - using the max because
+#you want to ensure all risk areas are shown (don't want to lose any)
+max_values <- exact_extract(sum_rasterR0_2030, communes, 'max')
+
+# Combine extracted values with commune data
+communes$RasterValue <- max_values
+
+# Convert to a data frame for writing to Excel
+communes_df <- as.data.frame(communes)
+
+library(dplyr)
+
+communes_df <- select(communes_df, KANTONSNUM, NAME, RasterValue)
+
+# Write to Excel
+
+write.csv(communes_df, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/tables/R0_sum_per_commune_2030.csv")

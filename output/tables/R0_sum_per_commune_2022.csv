@@ -1,0 +1,2158 @@
+"","KANTONSNUM","NAME","RasterValue"
+"1",1,"Adliswil",103
+"2",18,"Rheinwald",58
+"3",22,"Grens",120
+"4",26,"Val Terbi",109
+"5",19,"Windisch",115
+"6",26,"Pleigne",125
+"7",9,"Risch",133
+"8",19,"Zeihen",117
+"9",22,"Vucherens",111
+"10",22,"Roche (VD)",118
+"11",11,"Schönenwerd",116
+"12",22,"Corcelles-près-Payerne",119
+"13",19,"Reinach (AG)",107
+"14",22,"Missy",115
+"15",10,"Düdingen",106
+"16",22,"Montpreveyres",112
+"17",4,"Schattdorf",119
+"18",20,"Gachnang",109
+"19",22,"Treytorrens (Payerne)",106
+"20",22,"Chavannes-des-Bois",124
+"21",20,"Horn",123
+"22",2,"Arni (BE)",98
+"23",10,"Morlon",105
+"24",22,"Saubraz",117
+"25",20,"Berlingen",99
+"26",2,"Münsingen",102
+"27",18,"Falera",121
+"28",10,"Marsens",107
+"29",22,"L'Isle",119
+"30",20,"Wuppenau",105
+"31",2,"Wynigen",100
+"32",19,"Fisibach",144
+"33",10,"Tentlingen",104
+"34",1,"Unterengstringen",105
+"35",2,"Wiggiswil",104
+"36",23,"Crans-Montana",112
+"37",18,"Lantsch/Lenz",101
+"38",19,"Seon",108
+"39",1,"Kloten",107
+"40",3,"Root",105
+"41",19,"Brunegg",110
+"42",13,"Sissach",114
+"43",19,"Ammerswil",107
+"44",26,"Le Noirmont",121
+"45",22,"Crassier",126
+"46",26,"La Baroche",128
+"47",25,"Meyrin",121
+"48",19,"Veltheim (AG)",113
+"49",22,"Suscévaz",113
+"50",19,"Endingen",114
+"51",5,"Morschach",127
+"52",19,"Gränichen",110
+"53",22,"Cheseaux-sur-Lausanne",111
+"54",2,"Mont-Tramelan",91
+"55",13,"Buckten",113
+"56",2,"Nidau",102
+"57",19,"Staffelbach",108
+"58",11,"Rüttenen",108
+"59",11,"Grenchen",113
+"60",21,"Magliaso",134
+"61",17,"Eschenbach (SG)",111
+"62",1,"Winterthur",109
+"63",22,"Bercher",106
+"64",10,"Saint-Martin (FR)",99
+"65",20,"Güttingen",121
+"66",17,"Benken (SG)",112
+"67",22,"Dully",162
+"68",22,"Forel (Lavaux)",111
+"69",13,"Liedertswil",110
+"70",21,"Terre di Pedemonte",163
+"71",2,"Laupen",112
+"72",10,"Echarlens",105
+"73",21,"Bedano",133
+"74",11,"Erschwil",110
+"75",10,"Mézières (FR)",105
+"76",14,"Schaffhausen",115
+"77",17,"Quarten",131
+"78",7,"Hergiswil (NW)",117
+"79",2,"Frauenkappelen",108
+"80",17,"Amden",127
+"81",19,"Gansingen",117
+"82",22,"Orny",122
+"83",19,"Künten",113
+"84",19,"Leutwil",107
+"85",2,"Walliswil bei Wangen",109
+"86",22,"Baulmes",111
+"87",23,"Sion",112
+"88",20,"Langrickenbach",110
+"89",11,"Oensingen",112
+"90",13,"Titterten",112
+"91",1,"Zürichsee (ZH)",122
+"92",10,"Ulmiz",112
+"93",19,"Unterlunkhofen",112
+"94",10,"Rechthalten",101
+"95",11,"Aeschi (SO)",105
+"96",24,"Cortaillod",138
+"97",19,"Mumpf",138
+"98",19,"Dietwil",110
+"99",11,"Flumenthal",103
+"100",18,"Davos",70
+"101",2,"Pieterlen",108
+"102",19,"Küttigen",113
+"103",10,"Mont-Vully",126
+"104",20,"Mammern",102
+"105",22,"Vufflens-le-Château",117
+"106",22,"Tolochenaz",166
+"107",21,"Avegno Gordevio",145
+"108",20,"Braunau",101
+"109",23,"Champéry",100
+"110",21,"Acquarossa",130
+"111",3,"Inwil",108
+"112",25,"Bernex",144
+"113",22,"Commugny",124
+"114",1,"Wiesendangen",114
+"115",22,"Yvonand",142
+"116",1,"Benken (ZH)",115
+"117",24,"Cornaux",120
+"118",19,"Hirschthal",107
+"119",22,"Essertines-sur-Yverdon",108
+"120",19,"Rottenschwil",116
+"121",22,"Boussens",111
+"122",14,"Ramsen",125
+"123",22,"Rolle",162
+"124",19,"Mandach",116
+"125",4,"Altdorf (UR)",119
+"126",23,"Gampel-Bratsch",108
+"127",22,"Oulens-sous-Echallens",113
+"128",19,"Kaisten",142
+"129",2,"Trub",104
+"130",2,"Pohlern",101
+"131",1,"Hinwil",104
+"132",NA,"Triesenberg",98
+"133",23,"Blatten",51
+"134",2,"Ringgenberg (BE)",113
+"135",1,"Dürnten",102
+"136",22,"Montilliez",107
+"137",11,"Deitingen",107
+"138",13,"Arlesheim",112
+"139",23,"Eggerberg",107
+"140",19,"Siglistorf",117
+"141",25,"Bardonnex",136
+"142",11,"Bettlach",107
+"143",26,"Boécourt",109
+"144",24,"Le Cerneux-Péquignot",83
+"145",2,"Moutier",108
+"146",NA,"Schellenberg",134
+"147",23,"Port-Valais",125
+"148",22,"Chavannes-sur-Moudon",108
+"149",2,"Oberdiessbach",101
+"150",3,"Rain",104
+"151",1,"Stadel",114
+"152",19,"Abtwil",108
+"153",14,"Thayngen",127
+"154",21,"Serravalle",136
+"155",21,"Giornico",131
+"156",17,"Thal",124
+"157",2,"Ursenbach",100
+"158",22,"Bofflens",113
+"159",22,"Saint-Livres",116
+"160",NA,"Ruggell",134
+"161",14,"Lohn (SH)",115
+"162",2,"Auswil",101
+"163",22,"Ursins",110
+"164",1,"Hettlingen",110
+"165",17,"Neckertal",103
+"166",18,"Trun",111
+"167",3,"Grosswangen",105
+"168",11,"Härkingen",111
+"169",17,"Degersheim",102
+"170",18,"Klosters",77
+"171",15,"Trogen",109
+"172",2,"Lützelflüh",102
+"173",2,"Grosshöchstetten",89
+"174",22,"Démoret",108
+"175",10,"Fétigny",117
+"176",15,"Lutzenberg",101
+"177",17,"Rorschacherberg",106
+"178",19,"Sarmenstorf",106
+"179",11,"Oekingen",105
+"180",22,"Premier",108
+"181",4,"Isenthal",125
+"182",1,"Kappel am Albis",107
+"183",22,"Grandson",118
+"184",22,"Vully-les-Lacs",153
+"185",19,"Villigen",116
+"186",19,"Mellikon",109
+"187",22,"Vevey",163
+"188",9,"Hünenberg",116
+"189",17,"Eichberg",114
+"190",5,"Alpthal",89
+"191",5,"Arth",128
+"192",3,"Adligenswil",111
+"193",13,"Zwingen",113
+"194",1,"Altikon",115
+"195",19,"Stetten (AG)",113
+"196",13,"Diegten",113
+"197",2,"Leuzigen",107
+"198",2,"Schwadernau",109
+"199",23,"Bellwald",80
+"200",2,"Valbirse",106
+"201",10,"Ménières",117
+"202",23,"Guttet-Feschel",108
+"203",2,"Hofstetten bei Brienz",113
+"204",2,"Bätterkinden",106
+"205",22,"Coppet",156
+"206",21,"Chiasso",152
+"207",22,"Lussery-Villars",113
+"208",20,"Sommeri",112
+"209",1,"Bülach",112
+"210",24,"Hauterive (NE)",126
+"211",2,"Schwanden bei Brienz",108
+"212",22,"Luins",121
+"213",21,"Morbio Inferiore",131
+"214",22,"Berolle",117
+"215",10,"Vuadens",99
+"216",21,"Melide",142
+"217",22,"Saint-Barthélemy (VD)",113
+"218",23,"Saillon",124
+"219",21,"Blenio",119
+"220",22,"Aubonne",115
+"221",22,"Ormont-Dessus",89
+"222",21,"Bedretto",85
+"223",2,"Habkern",113
+"224",24,"Saint-Blaise",126
+"225",20,"Raperswilen",104
+"226",19,"Ehrendingen",108
+"227",2,"La Neuveville",116
+"228",24,"Les Planchettes",112
+"229",2,"Heiligenschwendi",97
+"230",24,"La Tène",133
+"231",19,"Baden",107
+"232",18,"Zizers",121
+"233",22,"Etoy",123
+"234",19,"Reitnau",108
+"235",19,"Aarburg",111
+"236",10,"Chénens",110
+"237",22,"Montcherand",110
+"238",1,"Turbenthal",106
+"239",2,"Horrenbach-Buchen",91
+"240",17,"Wartau",129
+"241",7,"Beckenried",132
+"242",17,"Gossau (SG)",102
+"243",22,"Bournens",113
+"244",2,"Zuzwil (BE)",104
+"245",2,"Freimettigen",84
+"246",17,"Waldkirch",107
+"247",2,"Signau",100
+"248",2,"Burgdorf",100
+"249",22,"Bullet",107
+"250",21,"Bedigliora",128
+"251",20,"Ermatingen",113
+"252",2,"Thun",104
+"253",2,"Linden",93
+"254",1,"Embrach",113
+"255",19,"Böztal",112
+"256",2,"Seehof",108
+"257",25,"Laconnex",124
+"258",22,"Bretigny-sur-Morrens",107
+"259",2,"Péry-La Heutte",109
+"260",21,"Mendrisio",136
+"261",20,"Uesslingen-Buch",115
+"262",23,"Collombey-Muraz",124
+"263",19,"Münchwilen (AG)",124
+"264",21,"Faido",131
+"265",11,"Mümliswil-Ramiswil",108
+"266",23,"Bovernier",101
+"267",22,"Aigle",116
+"268",23,"Randa",96
+"269",26,"Coeuve",117
+"270",2,"Lengnau (BE)",113
+"271",22,"La Praz",112
+"272",23,"Fully",124
+"273",22,"Echichens",121
+"274",20,"Steckborn",125
+"275",20,"Hefenhofen",113
+"276",10,"Vuisternens-devant-Romont",103
+"277",22,"Vaux-sur-Morges",119
+"278",1,"Dägerlen",111
+"279",11,"Kriegstetten",88
+"280",19,"Vordemwald",112
+"281",17,"Rapperswil-Jona",118
+"282",11,"Wisen (SO)",115
+"283",22,"Corsier-sur-Vevey",114
+"284",19,"Holziken",106
+"285",11,"Erlinsbach (SO)",113
+"286",22,"La Rippe",144
+"287",2,"Bönigen",102
+"288",22,"Ogens",108
+"289",18,"Cama",125
+"290",1,"Niederweningen",108
+"291",17,"Steinach",113
+"292",24,"La Côte-aux-Fées",87
+"293",1,"Bubikon",102
+"294",2,"Teuffenthal (BE)",89
+"295",22,"Le Vaud",114
+"296",13,"Reinach (BL)",116
+"297",25,"Presinge",140
+"298",11,"Olten",111
+"299",4,"Seedorf (UR)",126
+"300",19,"Uerkheim",107
+"301",1,"Flaach",139
+"302",15,"Teufen (AR)",100
+"303",20,"Münsterlingen",119
+"304",2,"Stettlen",93
+"305",22,"Chêne-Pâquier",108
+"306",23,"Bürchen",95
+"307",22,"Château-d'Oex",94
+"308",26,"Haute-Sorne",110
+"309",19,"Herznach-Ueken",113
+"310",22,"Tannay",156
+"311",1,"Wallisellen",102
+"312",23,"Vérossaz",113
+"313",13,"Itingen",110
+"314",6,"Engelberg",114
+"315",2,"Oppligen",102
+"316",22,"Chigny",109
+"317",22,"Champvent",109
+"318",18,"Soazza",127
+"319",17,"Nesslau",92
+"320",11,"Balm bei Günsberg",108
+"321",2,"Rüegsau",96
+"322",11,"Hauenstein-Ifenthal",113
+"323",10,"Broc",105
+"324",23,"Ausserberg",114
+"325",17,"Niederhelfenschwil",110
+"326",14,"Buch (SH)",129
+"327",20,"Diessenhofen",117
+"328",25,"Avully",134
+"329",2,"Rohrbachgraben",100
+"330",2,"Huttwil",100
+"331",1,"Hausen am Albis",110
+"332",19,"Staufen",106
+"333",13,"Känerkinden",113
+"334",11,"Gempen",117
+"335",22,"Grandcour",120
+"336",2,"Safnern",107
+"337",22,"Romainmôtier-Envy",115
+"338",1,"Schleinikon",108
+"339",18,"Albula/Alvra",115
+"340",1,"Trüllikon",114
+"341",23,"Dorénaz",121
+"342",10,"Corminboeuf",107
+"343",20,"Gottlieben",113
+"344",19,"Wittnau",120
+"345",2,"Rapperswil (BE)",107
+"346",20,"Wäldi",105
+"347",15,"Speicher",96
+"348",4,"Andermatt",32
+"349",25,"Dardagny",158
+"350",25,"Versoix",156
+"351",22,"Etagnières",103
+"352",2,"Hasle bei Burgdorf",100
+"353",21,"Paradiso",147
+"354",1,"Rickenbach (ZH)",114
+"355",19,"Wegenstetten",119
+"356",2,"Jens",116
+"357",19,"Hallwil",108
+"358",20,"Bürglen (TG)",111
+"359",18,"Sils im Domleschg",114
+"360",19,"Merenschwand",116
+"361",11,"Biberist",104
+"362",5,"Illgau",110
+"363",3,"Hohenrain",105
+"364",18,"Mesocco",124
+"365",23,"Ernen",81
+"366",25,"Confignon",108
+"367",20,"Kesswil",122
+"368",22,"Ormont-Dessous",98
+"369",22,"Dompierre (VD)",106
+"370",21,"Brusino Arsizio",138
+"371",2,"Grandval",108
+"372",2,"Tavannes",101
+"373",10,"Sâles",107
+"374",9,"Neuheim",98
+"375",19,"Oberentfelden",116
+"376",20,"Stettfurt",109
+"377",21,"Bosco/Gurin",109
+"378",21,"Airolo",102
+"379",13,"Muttenz",121
+"380",22,"Lignerolle",108
+"381",22,"Valeyres-sous-Rances",114
+"382",1,"Oberweningen",108
+"383",22,"Epalinges",100
+"384",2,"Lac de Neuchâtel (BE)",125
+"385",11,"Meltingen",110
+"386",10,"Belfaux",107
+"387",13,"Seltisberg",115
+"388",19,"Schinznach",118
+"389",23,"Orsières",117
+"390",22,"Givrins",115
+"391",10,"Givisiez",106
+"392",13,"Burg im Leimental",131
+"393",5,"Wangen (SZ)",111
+"394",13,"Bubendorf",112
+"395",1,"Seegräben",103
+"396",11,"Kammersrohr",103
+"397",22,"Essertines-sur-Rolle",115
+"398",2,"Herbligen",102
+"399",26,"Mervelier",105
+"400",20,"Basadingen-Schlattingen",116
+"401",25,"Hermance",158
+"402",26,"Saulcy",104
+"403",19,"Böttstein",117
+"404",1,"Wildberg",106
+"405",14,"Hallau",117
+"406",1,"Wädenswil",114
+"407",2,"Kriechenwil",112
+"408",2,"Innertkirchen",113
+"409",23,"Saint-Gingolph",163
+"410",20,"Eschenz",102
+"411",11,"Lohn-Ammannsegg",104
+"412",1,"Oetwil an der Limmat",107
+"413",2,"Brienz (BE)",122
+"414",2,"Orpund",107
+"415",10,"Cottens (FR)",110
+"416",13,"Liestal",117
+"417",1,"Fehraltorf",103
+"418",2,"Gerzensee",105
+"419",23,"Zeneggen",103
+"420",NA,"Mauren",127
+"421",22,"Valeyres-sous-Montagny",108
+"422",21,"Prato (Leventina)",112
+"423",1,"Dachsen",123
+"424",22,"Bussy-sur-Moudon",110
+"425",19,"Islisberg",106
+"426",2,"Zielebach",102
+"427",19,"Rheinfelden",145
+"428",2,"Eriz",91
+"429",22,"Villars-Sainte-Croix",118
+"430",22,"Avenches",125
+"431",5,"Rothenthurm",96
+"432",21,"Quinto",112
+"433",23,"Ried-Brig",93
+"434",19,"Buchs (AG)",112
+"435",10,"Bulle",107
+"436",3,"Greppen",111
+"437",2,"Bühl",113
+"438",3,"Ruswil",107
+"439",17,"Gaiserwald",106
+"440",23,"Anniviers",104
+"441",10,"Corbières",105
+"442",26,"Porrentruy",114
+"443",18,"Trin",128
+"444",10,"Ueberstorf",103
+"445",26,"Boncourt",151
+"446",22,"Yens",118
+"447",19,"Beinwil am See",110
+"448",2,"Bannwil",109
+"449",19,"Muri (AG)",109
+"450",17,"Schmerikon",110
+"451",2,"Lauterbrunnen",105
+"452",19,"Bellikon",107
+"453",17,"Gams",120
+"454",14,"Siblingen",113
+"455",19,"Möriken-Wildegg",110
+"456",10,"La Sonnaz",106
+"457",13,"Reigoldswil",112
+"458",22,"Morrens (VD)",107
+"459",19,"Arni (AG)",109
+"460",13,"Thürnen",117
+"461",22,"Chexbres",113
+"462",18,"Fürstenau",114
+"463",23,"Savièse",111
+"464",23,"Agarn",108
+"465",4,"Unterschächen",87
+"466",22,"Villars-Epeney",112
+"467",23,"Grône",92
+"468",11,"Hüniken",105
+"469",18,"Sils im Engadin/Segl",25
+"470",3,"Meierskappel",122
+"471",2,"Sonceboz-Sombeval",107
+"472",25,"Chêne-Bougeries",104
+"473",10,"Vallon",116
+"474",2,"Roches (BE)",111
+"475",25,"Bellevue",133
+"476",2,"Champoz",108
+"477",1,"Bäretswil",100
+"478",22,"Sullens",113
+"479",22,"Chavornay",122
+"480",25,"Chêne-Bourg",130
+"481",22,"Bursinel",162
+"482",23,"Trient",92
+"483",17,"Buchs (SG)",121
+"484",22,"La Tour-de-Peilz",159
+"485",17,"Tübach",113
+"486",23,"Stalden (VS)",105
+"487",2,"Thierachern",102
+"488",2,"Romont (BE)",108
+"489",2,"Köniz",106
+"490",18,"Churwalden",109
+"491",22,"Gilly",123
+"492",18,"Brusio",129
+"493",2,"Krattigen",114
+"494",18,"Thusis",118
+"495",21,"Riva San Vitale",138
+"496",2,"Lüscherz",121
+"497",17,"Rebstein",111
+"498",19,"Hausen (AG)",113
+"499",26,"Delémont",110
+"500",1,"Pfäffikon",106
+"501",2,"Rubigen",102
+"502",22,"Marchissy",113
+"503",18,"Disentis/Mustér",97
+"504",3,"Oberkirch",113
+"505",19,"Birrhard",110
+"506",10,"Gletterens",143
+"507",11,"Kleinlützel",114
+"508",22,"Crans (VD)",162
+"509",1,"Rorbas",112
+"510",3,"Reiden",108
+"511",22,"Coinsins",114
+"512",23,"Martigny",121
+"513",17,"Oberriet (SG)",128
+"514",20,"Kemmental",105
+"515",5,"Lauerz",125
+"516",22,"Froideville",112
+"517",22,"Mauborget",94
+"518",23,"Binn",72
+"519",26,"Courtételle",103
+"520",11,"Schnottwil",107
+"521",19,"Oberwil-Lieli",107
+"522",21,"Ronco sopra Ascona",185
+"523",NA,"Triesen",91
+"524",20,"Lengwil",107
+"525",23,"Steg-Hohtenn",112
+"526",23,"Lax",100
+"527",19,"Wohlenschwil",110
+"528",17,"Häggenschwil",107
+"529",17,"Eggersriet",96
+"530",2,"Belprahon",108
+"531",23,"Icogne",111
+"532",1,"Weiach",124
+"533",2,"Landiswil",98
+"534",2,"Heimiswil",95
+"535",22,"Lonay",120
+"536",2,"Gsteigwiler",101
+"537",22,"Yverdon-les-Bains",110
+"538",26,"Courchapoix",109
+"539",2,"Kirchdorf (BE)",105
+"540",22,"Ballaigues",110
+"541",3,"Wauwil",112
+"542",23,"Obergoms",76
+"543",10,"Ried bei Kerzers",122
+"544",19,"Teufenthal (AG)",110
+"545",23,"Leuk",110
+"546",17,"Oberuzwil",101
+"547",19,"Eiken",120
+"548",2,"Crémines",105
+"549",21,"Stabio",152
+"550",1,"Hittnau",106
+"551",22,"Chevilly",117
+"552",1,"Feuerthalen",107
+"553",17,"Rheineck",115
+"554",22,"Lovatens",110
+"555",1,"Knonau",114
+"556",2,"Niederried bei Interlaken",115
+"557",22,"Chardonne",163
+"558",1,"Wald (ZH)",109
+"559",3,"Dierikon",98
+"560",14,"Merishausen",109
+"561",3,"Willisau",106
+"562",3,"Schongau",95
+"563",11,"Lostorf",115
+"564",2,"Wyssachen",100
+"565",19,"Hellikon",115
+"566",22,"Daillens",113
+"567",2,"Sauge",109
+"568",25,"Corsier (GE)",146
+"569",2,"Aeschi bei Spiez",99
+"570",19,"Schupfart",120
+"571",3,"Ettiswil",112
+"572",18,"Samnaun",49
+"573",21,"Novaggio",133
+"574",19,"Mägenwil",107
+"575",22,"Bière",117
+"576",19,"Ennetbaden",88
+"577",3,"Zell (LU)",103
+"578",19,"Villnachern",116
+"579",3,"Egolzwil",112
+"580",18,"Santa Maria in Calanca",128
+"581",18,"Vals",87
+"582",1,"Greifensee",114
+"583",3,"Nottwil",113
+"584",2,"Bielersee (BE)",133
+"585",1,"Egg",107
+"586",2,"Urtenen-Schönbühl",104
+"587",2,"Bleienbach",106
+"588",10,"Prez",110
+"589",11,"Hochwald",112
+"590",13,"Grellingen",117
+"591",22,"Denges",107
+"592",20,"Amlikon-Bissegg",111
+"593",20,"Amriswil",110
+"594",19,"Bünzen",108
+"595",26,"Vendlincourt",122
+"596",22,"Echandens",118
+"597",18,"Fideris",61
+"598",4,"Attinghausen",121
+"599",2,"Renan (BE)",97
+"600",7,"Emmetten",130
+"601",20,"Münchwilen (TG)",105
+"602",25,"Genève",134
+"603",1,"Männedorf",113
+"604",1,"Henggart",110
+"605",23,"Lalden",107
+"606",1,"Hüntwangen",126
+"607",26,"Soubey",115
+"608",21,"Arbedo-Castione",137
+"609",22,"Provence",109
+"610",22,"Chéserex",119
+"611",18,"Maienfeld",121
+"612",22,"Romanel-sur-Morges",121
+"613",11,"Hägendorf",111
+"614",1,"Stäfa",122
+"615",22,"Mutrux",112
+"616",17,"Uznach",110
+"617",10,"Lully (FR)",106
+"618",16,"Gonten",96
+"619",11,"Welschenrohr-Gänsbrunnen",108
+"620",21,"Onsernone",144
+"621",19,"Klingnau",121
+"622",13,"Ettingen",116
+"623",11,"Metzerlen-Mariastein",120
+"624",11,"Egerkingen",111
+"625",10,"Villars-sur-Glâne",106
+"626",19,"Wohlen (AG)",113
+"627",13,"Bennwil",113
+"628",11,"Oberbuchsiten",112
+"629",2,"Villeret",101
+"630",23,"Zwischbergen",119
+"631",13,"Langenbruck",111
+"632",19,"Magden",118
+"633",22,"Donneloye",110
+"634",18,"Scuol",75
+"635",18,"Madulain",22
+"636",22,"Cudrefin",155
+"637",22,"Orbe",122
+"638",22,"Puidoux",167
+"639",22,"Cossonay",116
+"640",13,"Bretzwil",111
+"641",NA,"Schaan",116
+"642",10,"Le Pâquier (FR)",102
+"643",10,"Marly",107
+"644",20,"Hüttwilen",109
+"645",11,"Luterbach",103
+"646",10,"Plasselb",99
+"647",22,"Grancy",120
+"648",2,"Rüschegg",99
+"649",23,"Staldenried",101
+"650",25,"Collonge-Bellerive",134
+"651",19,"Lengnau (AG)",111
+"652",22,"Payerne",119
+"653",4,"Göschenen",78
+"654",3,"Aesch (LU)",108
+"655",13,"Wahlen",107
+"656",25,"Cartigny",120
+"657",5,"Lachen",114
+"658",3,"Neuenkirch",108
+"659",14,"Oberhallau",112
+"660",18,"Grüsch",123
+"661",5,"Einsiedeln",96
+"662",11,"Dornach",102
+"663",21,"Tresa",163
+"664",11,"Derendingen",97
+"665",17,"Weesen",111
+"666",19,"Fischbach-Göslikon",113
+"667",22,"Morges",166
+"668",2,"Busswil bei Melchnau",105
+"669",20,"Sirnach",101
+"670",19,"Boswil",108
+"671",21,"Brione sopra Minusio",151
+"672",11,"Feldbrunnen-St. Niklaus",101
+"673",7,"Stans",114
+"674",1,"Mettmenstetten",114
+"675",10,"Montet (Glâne)",107
+"676",21,"Orselina",164
+"677",2,"Niederbipp",109
+"678",2,"Lyssach",99
+"679",14,"Dörflingen",133
+"680",2,"Rüeggisberg",101
+"681",3,"Escholzmatt-Marbach",106
+"682",25,"Russin",120
+"683",10,"Tafers",106
+"684",19,"Kaiseraugst",135
+"685",1,"Lufingen",108
+"686",10,"Cugy (FR)",117
+"687",19,"Buttwil",103
+"688",19,"Mettauertal",147
+"689",22,"Ropraz",109
+"690",2,"Lyss",106
+"691",17,"Flawil",102
+"692",10,"La Brillaz",110
+"693",4,"Hospental",41
+"694",22,"Chamblon",110
+"695",22,"Curtilles",116
+"696",1,"Stammheim",114
+"697",19,"Zufikon",112
+"698",1,"Oberrieden",114
+"699",13,"Schönenbuch",150
+"700",19,"Auenstein",118
+"701",2,"Willadingen",103
+"702",2,"Beatenberg",112
+"703",10,"Fribourg",105
+"704",11,"Eppenberg-Wöschnau",111
+"705",10,"Crésuz",105
+"706",2,"Attiswil",103
+"707",10,"Remaufens",99
+"708",22,"Préverenges",139
+"709",1,"Fischenthal",102
+"710",2,"Ligerz",116
+"711",10,"La Verrerie",99
+"712",26,"Les Genevez (JU)",93
+"713",21,"Alto Malcantone",133
+"714",23,"Ergisch",49
+"715",11,"Aedermannsdorf",107
+"716",20,"Arbon",130
+"717",10,"Châtel-sur-Montsalvens",105
+"718",2,"Oberbipp",109
+"719",23,"Evolène",95
+"720",20,"Homburg",111
+"721",2,"Oberburg",100
+"722",2,"Eggiwil",100
+"723",1,"Lindau",106
+"724",19,"Oeschgen",121
+"725",17,"Kaltbrunn",110
+"726",21,"Breggia",130
+"727",23,"Bister",103
+"728",19,"Bettwil",101
+"729",2,"Schwarzenburg",103
+"730",2,"Hasliberg",113
+"731",2,"Wiedlisbach",107
+"732",19,"Rüfenach",116
+"733",2,"Roggwil (BE)",109
+"734",19,"Rudolfstetten-Friedlisberg",103
+"735",10,"Matran",107
+"736",11,"Horriwil",105
+"737",25,"Soral",144
+"738",11,"Bolken",107
+"739",2,"Bremgarten bei Bern",102
+"740",18,"Conters im Prättigau",66
+"741",2,"Gampelen",125
+"742",9,"Steinhausen",104
+"743",19,"Erlinsbach (AG)",113
+"744",7,"Wolfenschiessen",114
+"745",11,"Oberdorf (SO)",107
+"746",13,"Oberwil (BL)",138
+"747",14,"Trasadingen",127
+"748",18,"Ferrera",60
+"749",18,"Silvaplana",25
+"750",17,"Niederbüren",106
+"751",21,"Campo (Vallemaggia)",115
+"752",7,"Dallenwil",114
+"753",2,"Spiez",116
+"754",26,"Soyhières",110
+"755",1,"Oberglatt",110
+"756",13,"Blauen",113
+"757",2,"Niedermuhlern",102
+"758",20,"Tobel-Tägerschen",105
+"759",11,"Himmelried",117
+"760",22,"Orzens",110
+"761",3,"Schüpfheim",106
+"762",2,"Dürrenroth",100
+"763",11,"Balsthal",112
+"764",2,"Rütschelen",106
+"765",2,"Stocken-Höfen",104
+"766",23,"Leytron",124
+"767",21,"Lavizzara",131
+"768",18,"Trimmis",118
+"769",2,"Büren an der Aare",113
+"770",23,"Ardon",119
+"771",2,"Langnau im Emmental",103
+"772",3,"Sempach",108
+"773",26,"Bourrignon",108
+"774",13,"Pratteln",135
+"775",11,"Breitenbach",105
+"776",17,"Sargans",121
+"777",2,"Schwarzhäusern",113
+"778",1,"Rüschlikon",112
+"779",20,"Wilen (TG)",101
+"780",23,"Lens",111
+"781",21,"Lamone",133
+"782",19,"Schwaderloch",144
+"783",17,"Rorschach",106
+"784",21,"Porza",132
+"785",2,"Gals",112
+"786",21,"Grancia",136
+"787",20,"Schönholzerswilen",108
+"788",22,"Prangins",162
+"789",2,"Rumisberg",103
+"790",10,"Semsales",103
+"791",11,"Wolfwil",113
+"792",1,"Rafz",139
+"793",2,"Heimberg",102
+"794",22,"Villars-le-Terroir",108
+"795",22,"Ollon",118
+"796",11,"Lommiswil",107
+"797",21,"Lugano",149
+"798",23,"Collonges",120
+"799",13,"Hölstein",114
+"800",19,"Koblenz",121
+"801",23,"Fieschertal",101
+"802",21,"Vico Morcote",137
+"803",11,"Herbetswil",108
+"804",17,"Goldach",123
+"805",1,"Neftenbach",113
+"806",1,"Volken",112
+"807",2,"Tschugg",112
+"808",18,"Pontresina",20
+"809",7,"Stansstad",133
+"810",23,"Nendaz",103
+"811",13,"Tenniken",117
+"812",10,"Le Mouret",101
+"813",13,"Zunzgen",117
+"814",2,"Gündlischwand",101
+"815",2,"Gurbrü",110
+"816",1,"Hüttikon",109
+"817",22,"Genolier",115
+"818",24,"Val-de-Ruz",116
+"819",1,"Marthalen",139
+"820",19,"Würenlingen",115
+"821",2,"Ferenbalm",112
+"822",18,"Felsberg",127
+"823",19,"Unterkulm",110
+"824",22,"Suchy",108
+"825",22,"Mathod",114
+"826",2,"Wohlen bei Bern",108
+"827",2,"Wattenwil",104
+"828",17,"Wittenbach",106
+"829",22,"Vullierens",121
+"830",2,"Moosseedorf",96
+"831",1,"Wil (ZH)",131
+"832",26,"Haute-Ajoie",144
+"833",23,"Albinen",100
+"834",14,"Gächlingen",113
+"835",2,"Corcelles (BE)",101
+"836",5,"Freienbach",118
+"837",22,"L'Abbaye",96
+"838",18,"Furna",113
+"839",2,"Lotzwil",106
+"840",26,"Courchavon",113
+"841",1,"Neerach",114
+"842",19,"Densbüren",112
+"843",22,"Pomy",109
+"844",19,"Mühlau",116
+"845",22,"Vallorbe",111
+"846",17,"Marbach (SG)",111
+"847",13,"Hemmiken",115
+"848",19,"Eggenwil",107
+"849",2,"Kandergrund",100
+"850",18,"Zuoz",22
+"851",4,"Silenen",101
+"852",19,"Birr",110
+"853",19,"Besenbüren",112
+"854",2,"Burgistein",102
+"855",22,"Rueyres",108
+"856",11,"Halten",103
+"857",18,"Medel (Lucmagn)",72
+"858",18,"Cazis",123
+"859",24,"Bielersee (NE)",111
+"860",2,"Hermrigen",116
+"861",1,"Ellikon an der Thur",115
+"862",7,"Buochs",124
+"863",10,"Billens-Hennens",110
+"864",21,"Ponte Capriasca",128
+"865",1,"Küsnacht (ZH)",114
+"866",18,"Chur",131
+"867",17,"Schänis",112
+"868",23,"Vétroz",119
+"869",21,"Brissago",187
+"870",4,"Bürglen (UR)",119
+"871",5,"Riemenstalden",85
+"872",2,"Eschert",108
+"873",2,"Seftigen",102
+"874",20,"Matzingen",109
+"875",19,"Dottikon",107
+"876",21,"Comunanza Cadenazzo/Monteceneri",77
+"877",1,"Oberengstringen",97
+"878",20,"Bichelsee-Balterswil",103
+"879",13,"Nusshof",115
+"880",2,"Wachseldorn",89
+"881",2,"Meienried",112
+"882",22,"Moiry",115
+"883",25,"Vandoeuvres",114
+"884",17,"Lichtensteig",89
+"885",23,"Saas-Balen",64
+"886",1,"Hagenbuch",107
+"887",22,"Nyon",162
+"888",17,"Gommiswald",109
+"889",13,"Oltingen",114
+"890",13,"Diepflingen",117
+"891",21,"Val Mara",138
+"892",25,"Céligny",162
+"893",2,"Niederhünigen",86
+"894",22,"Veytaux",157
+"895",18,"Celerina/Schlarigna",22
+"896",22,"Ependes (VD)",113
+"897",2,"Plateau de Diesse",117
+"898",2,"Riggisberg",105
+"899",2,"Graben",109
+"900",21,"Bellinzona",142
+"901",25,"Cologny",134
+"902",19,"Schneisingen",108
+"903",3,"Doppleschwand",105
+"904",22,"Chavannes-le-Veyron",117
+"905",13,"Münchenstein",112
+"906",22,"Prilly",105
+"907",14,"Stein am Rhein",132
+"908",10,"Cressier (FR)",106
+"909",11,"Fehren",99
+"910",23,"Chippis",83
+"911",10,"Meyriez",126
+"912",18,"Arosa",101
+"913",24,"La Chaux-du-Milieu",85
+"914",2,"Oeschenbach",91
+"915",18,"Küblis",70
+"916",10,"Plaffeien",99
+"917",10,"Wünnewil-Flamatt",106
+"918",2,"Oberhofen am Thunersee",116
+"919",19,"Thalheim (AG)",118
+"920",22,"Fontaines-sur-Grandson",111
+"921",26,"Le Bémont (JU)",96
+"922",5,"Schübelbach",110
+"923",20,"Hohentannen",110
+"924",2,"Ersigen",102
+"925",2,"Deisswil bei Münchenbuchsee",104
+"926",24,"Les Ponts-de-Martel",90
+"927",11,"Obergösgen",113
+"928",19,"Wettingen",109
+"929",19,"Beinwil (Freiamt)",112
+"930",25,"Pregny-Chambésy",134
+"931",2,"Eriswil",97
+"932",18,"Laax",120
+"933",2,"Amsoldingen",104
+"934",17,"Bütschwil-Ganterschwil",107
+"935",19,"Tegerfelden",114
+"936",25,"Meinier",118
+"937",20,"Weinfelden",110
+"938",26,"Basse-Allaine",129
+"939",1,"Horgen",116
+"940",5,"Sattel",107
+"941",2,"Thörigen",106
+"942",22,"Moudon",113
+"943",23,"Isérables",96
+"944",23,"Troistorrents",115
+"945",26,"Courgenay",112
+"946",22,"Bretonnières",107
+"947",14,"Schleitheim",127
+"948",3,"Weggis",133
+"949",22,"Cheseaux-Noréaz",121
+"950",22,"Arnex-sur-Orbe",122
+"951",19,"Hunzenschwil",112
+"952",20,"Roggwil (TG)",107
+"953",3,"Schlierbach",101
+"954",22,"Saint-Cergue",114
+"955",2,"Oberbalm",99
+"956",19,"Lupfig",113
+"957",10,"Ecublens (FR)",109
+"958",19,"Freienwil",108
+"959",22,"Hautemorges",121
+"960",21,"Cugnasco-Gerra",139
+"961",3,"Rickenbach (LU)",97
+"962",19,"Zofingen",106
+"963",22,"Gland",162
+"964",NA,"Vaduz",116
+"965",26,"Damphreux-Lugnez",150
+"966",19,"Oberhof",110
+"967",3,"Schenkon",105
+"968",20,"Affeltrangen",107
+"969",4,"Sisikon",127
+"970",1,"Ossingen",114
+"971",5,"Küssnacht (SZ)",128
+"972",2,"Inkwil",107
+"973",2,"Häutligen",92
+"974",20,"Bettwiesen",105
+"975",22,"Senarclens",120
+"976",23,"Salgesch",111
+"977",17,"Bad Ragaz",124
+"978",5,"Schwyz",109
+"979",5,"Reichenburg",112
+"980",2,"Loveresse",106
+"981",18,"Valsot",107
+"982",22,"Syens",113
+"983",2,"Bolligen",97
+"984",23,"Vouvry",124
+"985",19,"Niederwil (AG)",113
+"986",1,"Berg am Irchel",116
+"987",19,"Möhlin",153
+"988",10,"Attalens",104
+"989",19,"Boniswil",107
+"990",19,"Oftringen",111
+"991",18,"Rhäzüns",123
+"992",10,"Pierrafortscha",105
+"993",21,"Cadempino",133
+"994",11,"Buchegg",108
+"995",2,"Oberthal",98
+"996",19,"Rupperswil",118
+"997",22,"Faoug",125
+"998",22,"L'Abergement",108
+"999",2,"Madiswil",105
+"1000",3,"Nebikon",106
+"1001",11,"Riedholz",105
+"1002",22,"Signy-Avenex",120
+"1003",1,"Niederglatt",114
+"1004",19,"Schmiedrued",106
+"1005",22,"Hermenches",111
+"1006",18,"Lumnezia",108
+"1007",21,"Ascona",185
+"1008",10,"Sorens",107
+"1009",22,"Rovray",112
+"1010",11,"Boningen",111
+"1011",2,"Trachselwald",94
+"1012",26,"Bure",144
+"1013",11,"Messen",108
+"1014",2,"Courtelary",101
+"1015",1,"Opfikon",102
+"1016",22,"Saint-Oyens",114
+"1017",10,"Pont-en-Ogoz",110
+"1018",2,"Zweisimmen",104
+"1019",23,"Saas-Grund",58
+"1020",10,"Giffers",101
+"1021",2,"Saint-Imier",101
+"1022",19,"Wiliberg",105
+"1023",1,"Höri",114
+"1024",26,"Les Bois",121
+"1025",23,"Arbaz",104
+"1026",1,"Bassersdorf",105
+"1027",19,"Würenlos",109
+"1028",20,"Eschlikon",101
+"1029",22,"Fiez",111
+"1030",1,"Aesch (ZH)",107
+"1031",19,"Leibstadt",125
+"1032",17,"Mörschwil",106
+"1033",2,"Evilard",117
+"1034",13,"Roggenburg",114
+"1035",10,"Greng",126
+"1036",22,"Arzier-Le Muids",114
+"1037",10,"Nuvilly",107
+"1038",2,"Rohrbach",100
+"1039",25,"Onex",108
+"1040",20,"Bottighofen",119
+"1041",23,"Bitsch",116
+"1042",18,"Avers",34
+"1043",21,"Novazzano",134
+"1044",19,"Mülligen",110
+"1045",3,"Hildisrieden",100
+"1046",22,"Gryon",95
+"1047",10,"Granges (Veveyse)",105
+"1048",25,"Gy",157
+"1049",19,"Berikon",107
+"1050",19,"Dintikon",107
+"1051",2,"Frutigen",107
+"1052",25,"Le Grand-Saconnex",123
+"1053",2,"Unterseen",113
+"1054",17,"Kirchberg (SG)",107
+"1055",22,"Chessel",122
+"1056",10,"Muntelier",123
+"1057",11,"Büren (SO)",110
+"1058",2,"Toffen",102
+"1059",21,"Cureglia",132
+"1060",2,"Aefligen",106
+"1061",18,"Castaneda",128
+"1062",22,"Jorat-Menthue",111
+"1063",13,"Therwil",116
+"1064",22,"Lausanne",158
+"1065",23,"Törbel",114
+"1066",17,"Jonschwil",103
+"1067",17,"Wil (SG)",105
+"1068",1,"Seuzach",108
+"1069",3,"Sursee",107
+"1070",14,"Hemishofen",132
+"1071",11,"Gunzgen",111
+"1072",10,"Schmitten (FR)",106
+"1073",23,"Vex",103
+"1074",20,"Müllheim",111
+"1075",17,"Diepoldsau",122
+"1076",11,"Stüsslingen",113
+"1077",22,"Denens",123
+"1078",2,"Sonvilier",101
+"1079",18,"Tamins",128
+"1080",1,"Bachs",110
+"1081",2,"Belp",102
+"1082",18,"Seewis im Prättigau",123
+"1083",6,"Alpnach",125
+"1084",3,"Hochdorf",105
+"1085",22,"Buchillon",162
+"1086",18,"Bonaduz",128
+"1087",22,"Mont-sur-Rolle",123
+"1088",22,"Boulens",107
+"1089",13,"Rickenbach (BL)",114
+"1090",23,"Mont-Noble",92
+"1091",1,"Regensberg",113
+"1092",13,"Arboldswil",112
+"1093",1,"Oetwil am See",102
+"1094",2,"Erlach",119
+"1095",26,"Cornol",106
+"1096",26,"Courrendlin",111
+"1097",5,"Ingenbohl",125
+"1098",2,"Nods",108
+"1099",19,"Rothrist",112
+"1100",23,"Vionnaz",124
+"1101",18,"Masein",115
+"1102",6,"Kerns",103
+"1103",1,"Volketswil",105
+"1104",20,"Berg (TG)",111
+"1105",17,"Oberbüren",103
+"1106",21,"Arogno",130
+"1107",24,"Cressier (NE)",120
+"1108",23,"Vernayaz",124
+"1109",7,"Oberdorf (NW)",114
+"1110",21,"Cademario",136
+"1111",18,"Andeer",106
+"1112",20,"Hauptwil-Gottshaus",107
+"1113",1,"Hedingen",106
+"1114",21,"Vacallo",150
+"1115",13,"Läufelfingen",113
+"1116",2,"Hellsau",100
+"1117",13,"Giebenach",116
+"1118",3,"Emmen",104
+"1119",19,"Gontenschwil",106
+"1120",22,"Vaulion",108
+"1121",18,"Tujetsch",84
+"1122",22,"Bioley-Magnoux",110
+"1123",22,"Bonvillars",121
+"1124",19,"Büttikon",106
+"1125",3,"Udligenswil",111
+"1126",13,"Hersberg",114
+"1127",13,"Duggingen",112
+"1128",18,"Val Müstair",109
+"1129",22,"Bettens",113
+"1130",2,"Heimenhausen",109
+"1131",19,"Villmergen",106
+"1132",22,"Arnex-sur-Nyon",126
+"1133",2,"Jegenstorf",104
+"1134",22,"Saint-George",115
+"1135",19,"Döttingen",115
+"1136",14,"Löhningen",113
+"1137",24,"Le Landeron",111
+"1138",23,"Unterbäch",111
+"1139",19,"Seengen",108
+"1140",3,"Vitznau",121
+"1141",16,"Oberegg",109
+"1142",20,"Lommis",109
+"1143",19,"Geltwil",107
+"1144",20,"Warth-Weiningen",111
+"1145",1,"Schwerzenbach",99
+"1146",22,"Onnens (VD)",121
+"1147",20,"Aadorf",108
+"1148",1,"Fällanden",114
+"1149",2,"Court",107
+"1150",23,"Saxon",120
+"1151",22,"Vuiteboeuf",108
+"1152",21,"Minusio",169
+"1153",22,"Sergey",108
+"1154",21,"Manno",133
+"1155",19,"Murgenthal",112
+"1156",22,"Chevroux",147
+"1157",2,"Wiler bei Utzenstorf",102
+"1158",19,"Bottenwil",106
+"1159",20,"Bischofszell",110
+"1160",8,"Glarus Süd",113
+"1161",20,"Bodensee (TG)",143
+"1162",11,"Niederbuchsiten",113
+"1163",1,"Ottenbach",116
+"1164",25,"Aire-la-Ville",120
+"1165",2,"Seeberg",105
+"1166",22,"Giez",108
+"1167",3,"Beromünster",108
+"1168",10,"Heitenried",102
+"1169",1,"Pfungen",113
+"1170",26,"Rossemaison",95
+"1171",23,"Hérémence",103
+"1172",1,"Affoltern am Albis",109
+"1173",21,"Losone",164
+"1174",19,"Aristau",116
+"1175",2,"Thurnen",105
+"1176",2,"Rüdtligen-Alchenflüh",102
+"1177",19,"Habsburg",113
+"1178",2,"Müntschemier",122
+"1179",23,"Eischoll",97
+"1180",23,"Turtmann-Unterems",108
+"1181",11,"Selzach",107
+"1182",21,"Pollegio",135
+"1183",10,"Rue",109
+"1184",21,"Neggio",134
+"1185",23,"Chamoson",119
+"1186",22,"Paudex",123
+"1187",15,"Schönengrund",96
+"1188",20,"Uttwil",113
+"1189",18,"Bergün Filisur",80
+"1190",2,"Uetendorf",102
+"1191",1,"Herrliberg",104
+"1192",1,"Brütten",108
+"1193",1,"Thalheim an der Thur",113
+"1194",11,"Nuglar-St. Pantaleon",117
+"1195",19,"Zurzach",144
+"1196",2,"Aarwangen",109
+"1197",13,"Oberdorf (BL)",111
+"1198",1,"Truttikon",114
+"1199",1,"Uetikon am See",114
+"1200",22,"Lussy-sur-Morges",123
+"1201",3,"Grossdietwil",103
+"1202",22,"Cugy (VD)",108
+"1203",22,"Novalles",106
+"1204",22,"Cuarny",109
+"1205",22,"Rossinière",94
+"1206",2,"Matten bei Interlaken",93
+"1207",2,"Worben",108
+"1208",22,"Bassins",114
+"1209",19,"Spreitenbach",107
+"1210",2,"Meikirch",104
+"1211",1,"Winkel",110
+"1212",21,"Gambarogno",185
+"1213",22,"Pailly",108
+"1214",20,"Salmsach",107
+"1215",2,"Kallnach",120
+"1216",21,"Astano",155
+"1217",2,"Rumendingen",101
+"1218",21,"Sant'Antonino",140
+"1219",13,"Waldenburg",110
+"1220",5,"Steinerberg",114
+"1221",17,"Mels",123
+"1222",10,"Haut-Intyamon",108
+"1223",NA,"Balzers",121
+"1224",2,"Wichtrach",102
+"1225",2,"Schangnau",100
+"1226",17,"Altstätten",132
+"1227",16,"Schwende-Rüte",130
+"1228",21,"Isone",114
+"1229",18,"Obersaxen Mundaun",105
+"1230",22,"Saint-Prex",166
+"1231",23,"Riederalp",116
+"1232",23,"Ferden",69
+"1233",2,"Reichenbach im Kandertal",107
+"1234",13,"Aesch (BL)",116
+"1235",11,"Drei Höfe",105
+"1236",17,"Flums",123
+"1237",21,"Aranno",133
+"1238",23,"Leukerbad",103
+"1239",1,"Bauma",106
+"1240",2,"Unterlangenegg",94
+"1241",2,"Brienzwiler",114
+"1242",2,"Radelfingen",110
+"1243",22,"Oron",108
+"1244",23,"Inden",111
+"1245",6,"Lungern",115
+"1246",10,"Ursy",108
+"1247",26,"Courtedoux",118
+"1248",23,"Raron",114
+"1249",21,"Maggia",146
+"1250",19,"Jonen",116
+"1251",22,"Jongny",104
+"1252",21,"Vernate",136
+"1253",1,"Wangen-Brüttisellen",105
+"1254",19,"Waltenschwil",113
+"1255",23,"Saint-Léonard",111
+"1256",20,"Wagenhausen",117
+"1257",2,"Kaufdorf",105
+"1258",3,"Dagmersellen",107
+"1259",19,"Oberrüti",110
+"1260",21,"Sorengo",132
+"1261",1,"Rheinau",128
+"1262",1,"Andelfingen",117
+"1263",22,"Mollens (VD)",117
+"1264",8,"Glarus Nord",127
+"1265",25,"Carouge (GE)",101
+"1266",10,"Estavayer",147
+"1267",2,"Lenk",94
+"1268",3,"Werthenstein",107
+"1269",2,"Oberlangenegg",90
+"1270",20,"Märstetten",111
+"1271",2,"Farnern",101
+"1272",23,"Bourg-Saint-Pierre",81
+"1273",19,"Uezwil",106
+"1274",18,"Tschappina",106
+"1275",25,"Avusy",124
+"1276",21,"Bodio",129
+"1277",22,"Gollion",115
+"1278",22,"Pully",123
+"1279",11,"Bärschwil",111
+"1280",2,"Worb",101
+"1281",2,"Lütschental",101
+"1282",1,"Aeugst am Albis",103
+"1283",11,"Holderbank (SO)",112
+"1284",19,"Sins",115
+"1285",22,"Mies",156
+"1286",11,"Lüsslingen-Nennigkofen",107
+"1287",2,"Bettenhausen",106
+"1288",3,"Honau",105
+"1289",2,"Brienzersee",122
+"1290",15,"Wald (AR)",109
+"1291",21,"Gravesano",133
+"1292",14,"Wilchingen",127
+"1293",17,"Sennwald",128
+"1294",14,"Neuhausen am Rheinfall",131
+"1295",24,"Milvignes",118
+"1296",1,"Bachenbülach",110
+"1297",2,"Brüttelen",116
+"1298",23,"Noble-Contrée",110
+"1299",18,"Buseno",128
+"1300",10,"Grangettes",101
+"1301",5,"Innerthal",97
+"1302",22,"Bavois",122
+"1303",2,"Grindelwald",94
+"1304",2,"Uebeschi",101
+"1305",20,"Birwinken",110
+"1306",19,"Widen",94
+"1307",3,"Eschenbach (LU)",104
+"1308",2,"Lauperswil",102
+"1309",1,"Urdorf",103
+"1310",3,"Büron",107
+"1311",22,"Orges",108
+"1312",2,"Tramelan",102
+"1313",3,"Mauensee",107
+"1314",2,"Bern",108
+"1315",13,"Brislach",117
+"1316",22,"Belmont-sur-Lausanne",104
+"1317",15,"Herisau",102
+"1318",26,"Mettembert",110
+"1319",20,"Romanshorn",126
+"1320",22,"Rennaz",111
+"1321",1,"Buch am Irchel",113
+"1322",10,"Treyvaux",106
+"1323",1,"Birmensdorf (ZH)",107
+"1324",23,"Mörel-Filet",116
+"1325",2,"Reconvilier",106
+"1326",2,"Fahrni",94
+"1327",23,"Kippel",69
+"1328",2,"Kehrsatz",101
+"1329",22,"Burtigny",121
+"1330",22,"Tévenon",111
+"1331",24,"Lignières",110
+"1332",22,"Jorat-Mézières",108
+"1333",2,"Kirchlindach",103
+"1334",2,"Mühleberg",112
+"1335",2,"Arch",107
+"1336",22,"Agiez",110
+"1337",21,"Riviera",142
+"1338",11,"Starrkirch-Wil",111
+"1339",20,"Erlen",110
+"1340",3,"Schötz",112
+"1341",21,"Bissone",138
+"1342",21,"Vezia",132
+"1343",11,"Witterswil",106
+"1344",22,"Assens",113
+"1345",2,"Erlenbach im Simmental",106
+"1346",26,"Saint-Brais",107
+"1347",17,"Ebnat-Kappel",103
+"1348",19,"Safenwil",107
+"1349",21,"Pura",134
+"1350",22,"Bottens",107
+"1351",22,"Rossenges",113
+"1352",23,"Finhaut",107
+"1353",2,"Oberwil im Simmental",108
+"1354",13,"Lampenberg",113
+"1355",9,"Oberägeri",102
+"1356",2,"Ins",125
+"1357",13,"Röschenz",111
+"1358",23,"Fiesch",101
+"1359",10,"Torny",110
+"1360",2,"Berken",109
+"1361",19,"Schöftland",107
+"1362",10,"Neyruz (FR)",110
+"1363",20,"Fischingen",103
+"1364",2,"Lauenen",85
+"1365",10,"Ponthaux",107
+"1366",18,"St. Moritz",19
+"1367",17,"Grabs",116
+"1368",11,"Seewen",112
+"1369",9,"Baar",104
+"1370",1,"Laufen-Uhwiesen",119
+"1371",18,"Jenins",113
+"1372",20,"Egnach",114
+"1373",22,"Rougemont",99
+"1374",2,"Fraubrunnen",108
+"1375",15,"Wolfhalden",96
+"1376",21,"Personico",130
+"1377",21,"Torricella-Taverne",131
+"1378",24,"La Brévine",88
+"1379",3,"Geuensee",107
+"1380",22,"Penthalaz",111
+"1381",24,"Neuchâtel",127
+"1382",5,"Steinen",114
+"1383",22,"Molondin",107
+"1384",11,"Günsberg",105
+"1385",21,"Muzzano",136
+"1386",1,"Geroldswil",107
+"1387",3,"Meggen",133
+"1388",23,"Ayent",112
+"1389",13,"Niederdorf",111
+"1390",3,"Ebikon",98
+"1391",23,"Zermatt",60
+"1392",19,"Wölflinswil",114
+"1393",2,"Büetigen",109
+"1394",2,"Walperswil",118
+"1395",10,"Pont-la-Ville",107
+"1396",10,"Cheyres-Châbles",143
+"1397",10,"Hauteville",107
+"1398",3,"Buchrain",104
+"1399",11,"Gretzenbach",116
+"1400",10,"Siviriez",108
+"1401",18,"Rongellen",118
+"1402",2,"Leissigen",116
+"1403",22,"Vich",112
+"1404",22,"Jouxtens-Mézery",101
+"1405",18,"Calanca",110
+"1406",21,"Caslano",161
+"1407",22,"Féchy",129
+"1408",5,"Unteriberg",94
+"1409",1,"Dänikon",113
+"1410",22,"Juriens",115
+"1411",3,"Romoos",109
+"1412",3,"Triengen",108
+"1413",22,"Leysin",114
+"1414",5,"Galgenen",109
+"1415",1,"Schöfflisdorf",113
+"1416",3,"Hasle (LU)",107
+"1417",11,"Winznau",113
+"1418",15,"Bühler",89
+"1419",19,"Moosleerau",108
+"1420",19,"Leuggern",119
+"1421",22,"Lutry",171
+"1422",22,"La Sarraz",113
+"1423",1,"Rüti (ZH)",109
+"1424",2,"Orvin",117
+"1425",3,"Fischbach",103
+"1426",22,"Sainte-Croix",111
+"1427",19,"Leimbach (AG)",101
+"1428",23,"Simplon",103
+"1429",19,"Bözberg",117
+"1430",26,"Les Breuleux",91
+"1431",2,"Blumenstein",104
+"1432",2,"Walterswil (BE)",96
+"1433",2,"Wengi",106
+"1434",21,"Coldrerio",131
+"1435",22,"Grandevent",108
+"1436",21,"Lavertezzo",140
+"1437",10,"Jaun",101
+"1438",2,"Iffwil",103
+"1439",24,"La Chaux-de-Fonds",114
+"1440",1,"Steinmaur",114
+"1441",26,"Courroux",108
+"1442",25,"Veyrier",123
+"1443",22,"Penthéréaz",112
+"1444",2,"Allmendingen",101
+"1445",24,"Boudry",138
+"1446",23,"Grengiols",103
+"1447",26,"Les Enfers",111
+"1448",9,"Zug",133
+"1449",22,"Lavey-Morcles",114
+"1450",23,"Liddes",91
+"1451",5,"Feusisberg",94
+"1452",5,"Muotathal",110
+"1453",2,"Reutigen",105
+"1454",11,"Hofstetten-Flüh",120
+"1455",2,"Brenzikofen",101
+"1456",2,"Aegerten",108
+"1457",19,"Brittnau",110
+"1458",20,"Salenstein",100
+"1459",10,"Auboranges",106
+"1460",21,"Comunanza Capriasca/Lugano",110
+"1461",19,"Remetschwil",106
+"1462",2,"Mörigen",113
+"1463",2,"Vinelz",111
+"1464",22,"Prévonloup",107
+"1465",10,"Misery-Courtion",107
+"1466",18,"Bever",21
+"1467",20,"Zihlschlacht-Sitterdorf",107
+"1468",25,"Puplinge",121
+"1469",23,"Saint-Martin (VS)",97
+"1470",2,"Schelten",97
+"1471",11,"Rickenbach (SO)",109
+"1472",2,"Rüti bei Lyssach",101
+"1473",22,"Aclens",121
+"1474",15,"Rehetobel",87
+"1475",21,"Linescio",138
+"1476",17,"Vilters-Wangs",121
+"1477",21,"Dalpe",114
+"1478",19,"Obermumpf",138
+"1479",2,"Petit-Val",106
+"1480",21,"Mezzovico-Vira",130
+"1481",11,"Beinwil (SO)",110
+"1482",23,"Martigny-Combe",114
+"1483",18,"Untervaz",130
+"1484",10,"Le Flon",100
+"1485",17,"Widnau",104
+"1486",19,"Killwangen",106
+"1487",20,"Felben-Wellhausen",111
+"1488",1,"Dietlikon",102
+"1489",2,"Wangen an der Aare",107
+"1490",2,"Oberhünigen",84
+"1491",1,"Zell (ZH)",105
+"1492",11,"Grindel",106
+"1493",18,"Rossa",85
+"1494",20,"Thundorf",109
+"1495",2,"Bowil",95
+"1496",23,"Oberems",72
+"1497",2,"Thunersee",119
+"1498",19,"Meisterschwanden",110
+"1499",19,"Stein (AG)",147
+"1500",22,"Bussigny",118
+"1501",21,"Lumino",133
+"1502",11,"Unterramsern",106
+"1503",3,"Horw",133
+"1504",12,"Basel",153
+"1505",22,"Croy",115
+"1506",25,"Anières",156
+"1507",11,"Matzendorf",106
+"1508",2,"Zäziwil",89
+"1509",22,"Chavannes-le-Chêne",106
+"1510",22,"Chavannes-de-Bogis",146
+"1511",20,"Sulgen",111
+"1512",2,"Wald (BE)",102
+"1513",18,"Samedan",22
+"1514",21,"Cerentino",134
+"1515",2,"Saanen",99
+"1516",5,"Tuggen",110
+"1517",10,"St. Ursen",105
+"1518",17,"Pfäfers",124
+"1519",18,"Rothenbrunnen",120
+"1520",1,"Greifensee",114
+"1521",2,"Cormoret",101
+"1522",2,"Twann-Tüscherz",133
+"1523",20,"Schlatt (TG)",113
+"1524",NA,"Büsingen am Hochrhein",115
+"1525",26,"Basse-Vendline",150
+"1526",3,"Alberswil",107
+"1527",19,"Kirchleerau",104
+"1528",23,"Saint-Maurice",124
+"1529",22,"Bremblens",120
+"1530",5,"Gersau",132
+"1531",18,"S-chanf",23
+"1532",2,"Reisiswil",101
+"1533",20,"Dozwil",113
+"1534",15,"Hundwil",99
+"1535",2,"Iseltwald",119
+"1536",13,"Nenzlingen",117
+"1537",1,"Russikon",100
+"1538",2,"Sigriswil",119
+"1539",26,"Montfaucon",104
+"1540",19,"Bergdietikon",107
+"1541",19,"Zeiningen",132
+"1542",6,"Giswil",117
+"1543",1,"Rifferswil",107
+"1544",NA,"Campione d'Italia",142
+"1545",1,"Kleinandelfingen",117
+"1546",23,"Chalais",104
+"1547",23,"Riddes",118
+"1548",17,"Mosnang",107
+"1549",16,"Schlatt-Haslen",100
+"1550",22,"Bourg-en-Lavaux",171
+"1551",10,"Belmont-Broye",117
+"1552",13,"Anwil",114
+"1553",19,"Sisseln",147
+"1554",2,"Ipsach",107
+"1555",1,"Freienstein-Teufen",112
+"1556",22,"Mauraz",114
+"1557",25,"Chancy",158
+"1558",23,"Veysonnaz",62
+"1559",10,"Hauterive (FR)",110
+"1560",10,"Châtel-Saint-Denis",105
+"1561",22,"Le Lieu",100
+"1562",23,"Sembrancher",117
+"1563",3,"Ermensee",108
+"1564",2,"Dotzigen",112
+"1565",2,"Hindelbank",102
+"1566",22,"Champtauroz",108
+"1567",2,"Höchstetten",100
+"1568",21,"Locarno",169
+"1569",1,"Gossau (ZH)",108
+"1570",11,"Recherswil",103
+"1571",10,"Prévondavaux",107
+"1572",24,"Le Locle",96
+"1573",21,"Biasca",137
+"1574",23,"Eisten",101
+"1575",1,"Oberembrach",108
+"1576",11,"Kienberg",113
+"1577",2,"Homberg",94
+"1578",7,"Ennetbürgen",124
+"1579",6,"Sachseln",114
+"1580",2,"Wimmis",105
+"1581",2,"Gsteig",95
+"1582",2,"Koppigen",102
+"1583",18,"Urmein",106
+"1584",26,"Grandfontaine",130
+"1585",21,"Collina d'Oro",149
+"1586",17,"Andwil (SG)",99
+"1587",10,"Kerzers",122
+"1588",3,"Malters",107
+"1589",22,"Montreux",157
+"1590",4,"Flüelen",126
+"1591",13,"Rothenfluh",114
+"1592",22,"Rances",113
+"1593",19,"Olsberg",118
+"1594",10,"Murten",126
+"1595",1,"Glattfelden",142
+"1596",11,"Trimbach",113
+"1597",21,"Bioggio",136
+"1598",19,"Mönthal",116
+"1599",2,"Utzenstorf",106
+"1600",26,"Alle",110
+"1601",25,"Choulex",114
+"1602",19,"Niederrohrdorf",107
+"1603",19,"Oberlunkhofen",112
+"1604",2,"Bäriswil",101
+"1605",19,"Laufenburg",142
+"1606",15,"Gais",114
+"1607",23,"Naters",122
+"1608",1,"Langnau am Albis",103
+"1609",2,"Trubschachen",99
+"1610",1,"Illnau-Effretikon",108
+"1611",18,"Sumvitg",111
+"1612",1,"Elsau",103
+"1613",2,"Cortébert",102
+"1614",2,"Langenthal",108
+"1615",1,"Wetzikon (ZH)",103
+"1616",15,"Walzenhausen",115
+"1617",22,"Poliez-Pittet",109
+"1618",1,"Wasterkingen",142
+"1619",22,"Pompaples",122
+"1620",2,"Biglen",89
+"1621",1,"Erlenbach (ZH)",114
+"1622",2,"Hagneck",121
+"1623",25,"Plan-les-Ouates",118
+"1624",13,"Rünenberg",117
+"1625",23,"Täsch",79
+"1626",7,"Ennetmoos",105
+"1627",25,"Jussy",140
+"1628",2,"Sumiswald",97
+"1629",19,"Unterentfelden",116
+"1630",22,"Maracon",104
+"1631",1,"Nürensdorf",106
+"1632",22,"Vuarrens",108
+"1633",25,"Satigny",131
+"1634",17,"Walenstadt",131
+"1635",2,"Perrefitte",108
+"1636",18,"Poschiavo",106
+"1637",11,"Bättwil",145
+"1638",10,"Ferpicloz",101
+"1639",3,"Schwarzenberg",103
+"1640",10,"Surpierre",116
+"1641",16,"Appenzell",90
+"1642",2,"Konolfingen",92
+"1643",3,"Roggliswil",108
+"1644",2,"Hilterfingen",107
+"1645",21,"Agno",136
+"1646",17,"Berg (SG)",106
+"1647",20,"Hüttlingen",108
+"1648",19,"Riniken",116
+"1649",22,"Bursins",121
+"1650",2,"Uttigen",102
+"1651",17,"Zuzwil (SG)",105
+"1652",10,"Courtepin",112
+"1653",19,"Othmarsingen",107
+"1654",19,"Gebenstorf",115
+"1655",25,"Genthod",134
+"1656",2,"Steffisburg",101
+"1657",2,"Port",108
+"1658",13,"Ramlinsburg",113
+"1659",22,"Servion",108
+"1660",2,"Diemtigen",105
+"1661",21,"Castel San Pietro",131
+"1662",22,"Borex",126
+"1663",18,"Tschiertschen-Praden",101
+"1664",14,"Beringen",131
+"1665",2,"Adelboden",93
+"1666",1,"Richterswil",114
+"1667",10,"Bas-Intyamon",108
+"1668",22,"Bex",118
+"1669",10,"Villaz",110
+"1670",20,"Wigoltingen",111
+"1671",11,"Fulenbach",111
+"1672",18,"Roveredo (GR)",128
+"1673",11,"Zullwil",99
+"1674",22,"Eysins",120
+"1675",19,"Bremgarten (AG)",113
+"1676",9,"Menzingen",98
+"1677",3,"Rothenburg",104
+"1678",23,"Niedergesteln",112
+"1679",1,"Uitikon",100
+"1680",13,"Ormalingen",114
+"1681",19,"Hägglingen",107
+"1682",4,"Seelisberg",127
+"1683",11,"Walterswil (SO)",111
+"1684",22,"Villars-sous-Yens",123
+"1685",3,"Hergiswil bei Willisau",104
+"1686",10,"Delley-Portalban",153
+"1687",23,"Monthey",122
+"1688",18,"Jenaz",113
+"1689",2,"Corgémont",102
+"1690",24,"La Sagne",90
+"1691",2,"Meinisberg",113
+"1692",15,"Schwellbrunn",94
+"1693",19,"Obersiggenthal",108
+"1694",2,"Finsterhennen",119
+"1695",17,"Bodensee (SG)",144
+"1696",22,"Blonay - Saint-Légier",103
+"1697",2,"Sorvilier",101
+"1698",26,"Movelier",110
+"1699",18,"Domleschg",123
+"1700",2,"Gondiswil",101
+"1701",23,"Goms",81
+"1702",19,"Dürrenäsch",105
+"1703",8,"Glarus",116
+"1704",11,"Etziken",107
+"1705",22,"Henniez",109
+"1706",21,"Centovalli",163
+"1707",19,"Zuzgen",126
+"1708",18,"Muntogna da Schons",118
+"1709",22,"Ferreyres",115
+"1710",1,"Zumikon",105
+"1711",2,"Gurzelen",102
+"1712",24,"Rochefort",114
+"1713",10,"Avry",107
+"1714",NA,"Eschen",127
+"1715",11,"Dulliken",111
+"1716",19,"Oberkulm",107
+"1717",2,"Sutz-Lattrigen",113
+"1718",25,"Troinex",118
+"1719",11,"Niedergösgen",113
+"1720",10,"Bösingen",107
+"1721",23,"Visperterminen",103
+"1722",2,"Oberwil bei Büren",107
+"1723",10,"Kleinbösingen",107
+"1724",18,"Flims",126
+"1725",23,"Saas-Almagell",58
+"1726",3,"Kriens",107
+"1727",26,"Clos du Doubs",117
+"1728",10,"Les Montets",111
+"1729",22,"Mont-la-Ville",114
+"1730",25,"Vernier",110
+"1731",19,"Mellingen",110
+"1732",17,"St. Gallen",100
+"1733",11,"Subingen",107
+"1734",13,"Arisdorf",118
+"1735",2,"Schattenhalb",108
+"1736",2,"Rüti bei Büren",113
+"1737",11,"Hubersdorf",103
+"1738",23,"Termen",116
+"1739",2,"Vechigen",98
+"1740",22,"Savigny",111
+"1741",2,"Herzogenbuchsee",106
+"1742",24,"Enges",120
+"1743",22,"Saint-Sulpice (VD)",158
+"1744",22,"Corcelles-près-Concise",142
+"1745",13,"Tecknau",116
+"1746",13,"Frenkendorf",114
+"1747",1,"Dietikon",107
+"1748",19,"Zetzwil",107
+"1749",22,"Bougy-Villars",115
+"1750",19,"Schlossrued",107
+"1751",1,"Stallikon",111
+"1752",11,"Neuendorf",109
+"1753",19,"Strengelbach",109
+"1754",22,"Dizy",113
+"1755",11,"Biezwil",107
+"1756",20,"Herdern",111
+"1757",26,"Develier",110
+"1758",13,"Maisprach",114
+"1759",2,"Niederönz",103
+"1760",14,"Neunkirch",124
+"1761",1,"Schlatt (ZH)",106
+"1762",26,"Fontenais",110
+"1763",6,"Sarnen",118
+"1764",4,"Spiringen",92
+"1765",3,"Ballwil",103
+"1766",1,"Zollikon",114
+"1767",1,"Weisslingen",106
+"1768",22,"Villarzel",109
+"1769",3,"Altishofen",107
+"1770",23,"Massongex",113
+"1771",11,"Bellach",107
+"1772",1,"Meilen",116
+"1773",2,"Wynau",109
+"1774",20,"Kreuzlingen",129
+"1775",3,"Buttisholz",104
+"1776",23,"Conthey",119
+"1777",21,"Mergoscia",148
+"1778",2,"Wileroltigen",110
+"1779",19,"Lenzburg",107
+"1780",21,"Curio",133
+"1781",21,"Origlio",132
+"1782",22,"Lucens",116
+"1783",18,"Scharans",114
+"1784",22,"Gimel",117
+"1785",17,"Rüthi (SG)",145
+"1786",23,"Visp",112
+"1787",22,"Cronay",110
+"1788",2,"Epsach",113
+"1789",22,"Rivaz",161
+"1790",23,"Embd",114
+"1791",13,"Liesberg",111
+"1792",21,"Verzasca",134
+"1793",22,"Corcelles-le-Jorat",112
+"1794",22,"Begnins",121
+"1795",10,"Granges-Paccot",104
+"1796",22,"Renens (VD)",109
+"1797",11,"Lüterkofen-Ichertswil",105
+"1798",24,"La Grande Béroche",128
+"1799",11,"Kappel (SO)",108
+"1800",22,"Valeyres-sous-Ursins",107
+"1801",22,"Le Mont-sur-Lausanne",108
+"1802",15,"Stein (AR)",100
+"1803",13,"Wenslingen",116
+"1804",2,"Kiesen",102
+"1805",21,"Canobbio",132
+"1806",21,"Muralto",164
+"1807",1,"Wila",103
+"1808",18,"Flerden",115
+"1809",22,"Longirod",114
+"1810",13,"Wintersingen",115
+"1811",24,"Val-de-Travers",92
+"1812",14,"Stetten (SH)",110
+"1813",10,"Châtonnaye",109
+"1814",4,"Realp",36
+"1815",2,"La Ferrière",101
+"1816",25,"Collex-Bossy",135
+"1817",2,"Walliswil bei Niederbipp",109
+"1818",17,"Sevelen",121
+"1819",3,"Ufhusen",103
+"1820",11,"Kestenholz",113
+"1821",20,"Wängi",109
+"1822",2,"Walkringen",93
+"1823",9,"Cham",131
+"1824",14,"Buchberg",139
+"1825",19,"Oberrohrdorf",106
+"1826",1,"Boppelsen",113
+"1827",3,"Gisikon",94
+"1828",18,"Safiental",126
+"1829",1,"Otelfingen",113
+"1830",19,"Frick",120
+"1831",13,"Dittingen",112
+"1832",13,"Binningen",104
+"1833",22,"Clarmont",121
+"1834",2,"Siselen",119
+"1835",22,"Vinzel",121
+"1836",24,"Lac de Neuchâtel (NE)",155
+"1837",22,"Fey",108
+"1838",3,"Pfaffnau",111
+"1839",13,"Biel-Benken",150
+"1840",3,"Römerswil",108
+"1841",NA,"Gamprin",116
+"1842",3,"Knutwil",107
+"1843",19,"Remigen",116
+"1844",5,"Vorderthal",109
+"1845",1,"Maschwanden",116
+"1846",19,"Kölliken",116
+"1847",22,"Noville",159
+"1848",23,"Val de Bagnes",117
+"1849",17,"Lütisburg",107
+"1850",9,"Walchwil",117
+"1851",25,"Lancy",101
+"1852",18,"Lostallo",127
+"1853",22,"Oppens",110
+"1854",2,"St. Stephan",104
+"1855",26,"Lajoux (JU)",95
+"1856",21,"Balerna",131
+"1857",19,"Birrwil",110
+"1858",1,"Grüningen",102
+"1859",20,"Rickenbach (TG)",98
+"1860",2,"Studen (BE)",107
+"1861",13,"Lausen",110
+"1862",10,"Villarsel-sur-Marly",104
+"1863",5,"Wollerau",103
+"1864",4,"Erstfeld",121
+"1865",10,"Sévaz",112
+"1866",21,"Capriasca",132
+"1867",2,"Zollikofen",96
+"1868",2,"Melchnau",108
+"1869",10,"Vaulruz",107
+"1870",3,"Luthern",104
+"1871",2,"Grossaffoltern",106
+"1872",18,"Surses",91
+"1873",10,"Le Châtelard",107
+"1874",15,"Waldstatt",99
+"1875",13,"Kilchberg (BL)",116
+"1876",1,"Buchs (ZH)",113
+"1877",22,"Montricher",119
+"1878",1,"Thalwil",114
+"1879",2,"Wilderswil",105
+"1880",19,"Fislisbach",107
+"1881",1,"Hombrechtikon",118
+"1882",22,"Lavigny",116
+"1883",2,"Buchholterberg",94
+"1884",4,"Wassen",101
+"1885",11,"Däniken",113
+"1886",19,"Neuenhof",106
+"1887",19,"Wallbach",153
+"1888",18,"Breil/Brigels",113
+"1889",22,"Trélex",115
+"1890",22,"Goumoëns",113
+"1891",13,"Zeglingen",115
+"1892",2,"Treiten",120
+"1893",22,"Corbeyrier",107
+"1894",22,"Duillier",115
+"1895",19,"Tägerig",109
+"1896",1,"Dättlikon",113
+"1897",2,"Aarberg",111
+"1898",19,"Holderbank (AG)",108
+"1899",13,"Eptingen",111
+"1900",18,"Schiers",112
+"1901",11,"Langendorf",96
+"1902",22,"Penthaz",115
+"1903",1,"Dielsdorf",114
+"1904",3,"Wolhusen",108
+"1905",11,"Laupersdorf",106
+"1906",18,"Schluein",121
+"1907",2,"Ittigen",92
+"1908",2,"Därligen",111
+"1909",13,"Wittinsburg",117
+"1910",13,"Birsfelden",123
+"1911",23,"Bettmeralp",106
+"1912",21,"Cevio",145
+"1913",23,"Baltschieder",112
+"1914",2,"Röthenbach im Emmental",94
+"1915",1,"Maur",114
+"1916",23,"Grimisuat",112
+"1917",13,"Füllinsdorf",116
+"1918",1,"Weiningen (ZH)",107
+"1919",11,"Wangen bei Olten",111
+"1920",13,"Lauwil",106
+"1921",18,"Schmitten (GR)",80
+"1922",18,"Bregaglia",114
+"1923",3,"Luzern",133
+"1924",22,"Corseaux",163
+"1925",22,"Lully (VD)",114
+"1926",22,"Treycovagnes",110
+"1927",2,"Muri bei Bern",101
+"1928",2,"Oberried am Brienzersee",122
+"1929",10,"Riaz",107
+"1930",3,"Hitzkirch",108
+"1931",19,"Brugg",116
+"1932",15,"Heiden",86
+"1933",NA,"Planken",127
+"1934",18,"Fläsch",121
+"1935",2,"Saules (BE)",106
+"1936",22,"Ballens",115
+"1937",15,"Urnäsch",96
+"1938",14,"Rüdlingen",139
+"1939",3,"Entlebuch",106
+"1940",18,"La Punt Chamues-ch",22
+"1941",10,"Montagny (FR)",108
+"1942",2,"Rüderswil",102
+"1943",17,"St. Margrethen",141
+"1944",20,"Altnau",113
+"1945",19,"Schafisheim",107
+"1946",21,"Gordola",148
+"1947",18,"Vaz/Obervaz",115
+"1948",23,"Sierre",112
+"1949",11,"Zuchwil",101
+"1950",26,"Ederswiler",111
+"1951",2,"Jaberg",102
+"1952",13,"Ziefen",112
+"1953",22,"Vufflens-la-Ville",118
+"1954",22,"Chavannes-près-Renens",109
+"1955",10,"Saint-Aubin (FR)",121
+"1956",23,"Saas-Fee",58
+"1957",11,"Büsserach",110
+"1958",15,"Reute (AR)",107
+"1959",12,"Riehen",150
+"1960",19,"Egliswil",108
+"1961",20,"Kradolf-Schönenberg",110
+"1962",2,"Krauchthal",101
+"1963",2,"Boltigen",107
+"1964",19,"Suhr",112
+"1965",22,"Founex",161
+"1966",20,"Bussnang",109
+"1967",22,"Mex (VD)",118
+"1968",2,"Scheuren",107
+"1969",2,"Affoltern im Emmental",89
+"1970",2,"Kernenried",102
+"1971",2,"Mirchel",82
+"1972",10,"Romont (FR)",109
+"1973",17,"Berneck",107
+"1974",26,"Muriaux",94
+"1975",2,"Ochlenberg",100
+"1976",21,"Miglieglia",128
+"1977",2,"Forst-Längenbühl",97
+"1978",23,"St. Niklaus",106
+"1979",22,"Eclépens",113
+"1980",13,"Buus",115
+"1981",1,"Uster",112
+"1982",1,"Wettswil am Albis",106
+"1983",9,"Unterägeri",102
+"1984",19,"Auw",115
+"1985",2,"Alchenstorf",100
+"1986",2,"Kappelen",116
+"1987",22,"Echallens",113
+"1988",11,"Nunningen",105
+"1989",19,"Birmenstorf (AG)",110
+"1990",21,"Savosa",132
+"1991",22,"Villeneuve (VD)",157
+"1992",26,"Saignelégier",118
+"1993",23,"Evionnaz",124
+"1994",17,"Balgach",109
+"1995",5,"Altendorf",114
+"1996",1,"Elgg",106
+"1997",18,"Landquart",125
+"1998",22,"Perroy",162
+"1999",3,"Altbüron",108
+"2000",13,"Augst",135
+"2001",22,"Allaman",162
+"2002",3,"Menznau",109
+"2003",1,"Zürich",114
+"2004",17,"Wattwil",103
+"2005",18,"San Vittore",128
+"2006",1,"Bonstetten",106
+"2007",13,"Laufen",111
+"2008",18,"Sagogn",126
+"2009",23,"Salvan",124
+"2010",19,"Gipf-Oberfrick",120
+"2011",17,"Wildhaus-Alt St. Johann",107
+"2012",14,"Bargen (SH)",123
+"2013",11,"Solothurn",104
+"2014",13,"Häfelfingen",114
+"2015",19,"Kallern",106
+"2016",10,"Fräschels",119
+"2017",10,"Grandvillard",107
+"2018",1,"Rümlang",110
+"2019",19,"Fahrwangen",108
+"2020",17,"Au (SG)",112
+"2021",1,"Mönchaltorf",112
+"2022",18,"Zillis-Reischen",118
+"2023",23,"Wiler (Lötschen)",57
+"2024",1,"Dällikon",113
+"2025",1,"Hochfelden",114
+"2026",10,"Bois-d'Amont",109
+"2027",2,"Ostermundigen",92
+"2028",10,"Bossonnens",98
+"2029",19,"Hendschiken",107
+"2030",22,"Bogis-Bossey",126
+"2031",21,"Comano",132
+"2032",22,"Champagne",111
+"2033",10,"Grolley",107
+"2034",1,"Schlieren",105
+"2035",22,"Belmont-sur-Yverdon",109
+"2036",19,"Full-Reuenthal",143
+"2037",26,"Fahy",141
+"2038",10,"Staatswald Galm",112
+"2039",2,"Thunstetten",106
+"2040",18,"Malans",113
+"2041",2,"Saxeten",70
+"2042",2,"Guggisberg",108
+"2043",22,"Saint-Saphorin (Lavaux)",161
+"2044",2,"Brügg",107
+"2045",13,"Lupsingen",110
+"2046",21,"Massagno",132
+"2047",19,"Niederlenz",110
+"2048",22,"Romanel-sur-Lausanne",95
+"2049",15,"Grub (AR)",87
+"2050",5,"Oberiberg",91
+"2051",2,"Diessbach bei Büren",109
+"2052",1,"Kilchberg (ZH)",112
+"2053",2,"Neuenegg",106
+"2054",10,"Botterens",105
+"2055",1,"Regensdorf",108
+"2056",2,"Münchenbuchsee",104
+"2057",3,"Eich",113
+"2058",2,"Interlaken",113
+"2059",22,"Villars-le-Comte",110
+"2060",10,"Chapelle (Glâne)",100
+"2061",2,"Guttannen",100
+"2062",2,"Mattstetten",101
+"2063",1,"Flurlingen",110
+"2064",13,"Pfeffingen",110
+"2065",22,"Valbroye",117
+"2066",2,"Münchenwiler",105
+"2067",17,"Muolen",107
+"2068",19,"Aarau",118
+"2069",22,"Yvorne",124
+"2070",12,"Bettingen",133
+"2071",23,"Brig-Glis",118
+"2072",10,"Gruyères",108
+"2073",18,"Domat/Ems",127
+"2074",21,"Monteceneri",131
+"2075",19,"Menziken",106
+"2076",3,"Flühli",106
+"2077",11,"Obergerlafingen",102
+"2078",2,"Meiringen",114
+"2079",20,"Tägerwilen",129
+"2080",13,"Rümlingen",117
+"2081",22,"La Chaux (Cossonay)",117
+"2082",18,"Zernez",57
+"2083",22,"Ecublens (VD)",109
+"2084",10,"Brünisried",99
+"2085",2,"Kandersteg",85
+"2086",22,"Montagny-près-Yverdon",108
+"2087",1,"Niederhasli",114
+"2088",13,"Gelterkinden",117
+"2089",21,"Morcote",177
+"2090",25,"Perly-Certoux",136
+"2091",10,"Villorsonnens",107
+"2092",1,"Eglisau",126
+"2093",24,"Brot-Plamboz",90
+"2094",10,"Gibloux",110
+"2095",2,"Täuffelen",121
+"2096",2,"Kirchberg (BE)",102
+"2097",13,"Böckten",114
+"2098",22,"Tartegnin",114
+"2099",24,"Les Verrières",96
+"2100",10,"Gurmels",112
+"2101",20,"Neunforn",115
+"2102",19,"Untersiggenthal",115
+"2103",10,"Val-de-Charmey",105
+"2104",22,"Cuarnens",117
+"2105",10,"Courgevaux",121
+"2106",1,"Obfelden",116
+"2107",4,"Gurtnellen",111
+"2108",1,"Dorf",112
+"2109",18,"Luzein",83
+"2110",17,"Uzwil",103
+"2111",22,"Concise",143
+"2112",2,"Merzligen",116
+"2113",10,"Châtillon (FR)",106
+"2114",2,"Därstetten",106
+"2115",14,"Beggingen",114
+"2116",18,"Sufers",68
+"2117",20,"Frauenfeld",111
+"2118",10,"Autigny",110
+"2119",14,"Büttenhardt",111
+"2120",22,"Le Chenit",102
+"2121",18,"Grono",128
+"2122",21,"Tenero-Contra",169
+"2123",17,"Untereggen",96
+"2124",22,"Trey",115
+"2125",22,"Gingins",119
+"2126",23,"Grächen",106
+"2127",13,"Allschwil",144
+"2128",2,"Saicourt",102
+"2129",22,"Crissier",111
+"2130",11,"Gerlafingen",79
+"2131",10,"St. Silvester",101
+"2132",2,"Biel/Bienne",115
+"2133",2,"Schüpfen",106
+"2134",10,"La Roche",102
+"2135",23,"Varen",111
+"2136",2,"Seedorf (BE)",108
+"2137",22,"Les Clées",110
+"2138",19,"Muhen",107
+"2139",1,"Dübendorf",102
+"2140",10,"Massonnens",105
+"2141",22,"Vugelles-La Mothe",108
+"2142",22,"Montanaire",113
+"2143",18,"Ilanz/Glion",121
+"2144",3,"Wikon",106
+"2145",2,"Bargen (BE)",119
+"2146",1,"Dinhard",113
+"2147",25,"Thônex",130
+"2148",2,"Bellmund",113
+"2149",2,"Rebévelier",103
+"2150",21,"Cadenazzo",140
+"2151",26,"Châtillon (JU)",95
+"2152",11,"Rodersdorf",154
+"2153",22,"Vulliens",109
+"2154",19,"Biberstein",118
+"2155",23,"Val-d'Illiez",115
+"2156",20,"Pfyn",111
+"2157",13,"Bottmingen",102
