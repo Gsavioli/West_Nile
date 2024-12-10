@@ -21,19 +21,23 @@ gc()
 #install.packages("ggplot2")
 #install.packages("exactextractr")
 #install.packages("dplyr")
+#install.packages("future")
 
 
 library(terra)
 library(raster)
 library(sf)
 library(ggplot2)
+library(future)
 
 #1.Import mosquito and bird data----
-M = 400
-B = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif")
+mosquito = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_mosquito.tif")
+B= rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif")
+#replace all the 0 valeus in B with NaN - will help to speed the process up later
+B[B==0] <- NaN
 
-# pour éviter B=0 division par zero on dit 
-#B=400
+#calculate sqrt(M/B), to be used in R0 equation
+MB_ratio <- sqrt(mosquito/B)
 
 #2.Define bird dependant variables----
 pb = 0.81 #
@@ -42,7 +46,7 @@ rb = 0.19
 #3. Calculate R0----
 
 ##i.Import climate data----
-temp_raster <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_2022.tif")
+temp_raster <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_18_23.tif")
 
 ##ii. Set up and run loop----
 
@@ -52,35 +56,67 @@ R0_result_raster <- rast(temp_raster)
 # Get the number of layers (days) in your raster
 n_days <- nlyr(temp_raster)
 
-# Loop through each day
+#try this instead of a loop----
 
-for (day in 1:n_days) {
-  # Extract the temperature data for the current day
-  daily_temp <- temp_raster[[day]]
+# Enable parallel processing
+plan(multisession)
+
+calc_R0_psi <- function(x, pb, rb) {
+  #create a vector called result, filled with NaN, with same length as x
+  result <- rep(NA, length(x))
+  #create an object "valid" for all non-NaN or NA values
+  valid <- !is.na(x) & !is.nan(x) #& is.finite(x)
   
-  # Temperature dependent variables
-  # using the max(x,0) function returns 0 for any negative values. 
+  at <- pmax(-6.74e-5 * (x - 8.72) * (x - 250.6), 0)
+  bct <- pmax(1.03e-3 * x * (x - 14.02) * sqrt(pmax(34.76 - x, 0)), 0)
+  mt <- pmax(1 / (-5.24 * x + 178.32), 0)
+  EIPt <- pmax(-0.14 * (x - 5.43) * (x - 34.36), 0)
   
-  #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
-  #Linear: f(T) = -qT + c - used for 1/mt
-  #Brière: f(T) = qT(T-Tmin)*sqrt(Tmax-T) - used for bt, ct.
-  #in all cases T is the temperature data from climate_R0
+  result <- sqrt((at^2 * pb * bct * exp(-mt * EIPt)) / (rb * mt))
+  result[!valid] <- NA
   
-  at = max(-6.74*10^-5*(daily_temp-8.72)*(daily_temp-250.6),0)
-  bct = max(1.03*10^-3 * daily_temp*(daily_temp-14.02)*sqrt(34.76-daily_temp),0)
-  mt = max(1/(-5.24*daily_temp + 178.32),0)
-  EIPt = max(-0.14*(daily_temp-5.43)*(daily_temp-34.36),0)
-  
-  R0 = ifel(B == 0, 0, ((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))^0.5)
-  
-  # Store the result in the corresponding layer of the result raster
-  R0_result_raster[[day]] <- R0
-  
-  # Optional: Print progress
-  if (day %% 10 == 0) {
-    cat("Processed day", day, "of", n_days, "/n")
-  }
+  return(result)
 }
+
+# Set up parallel processing
+terraOptions(memfrac=0.8, verbose=TRUE)
+
+# Process the raster
+R0_psi <- app(temp_raster, fun = calc_R0_psi, cores = 1, pb = pb, rb = rb)
+
+
+
+# # Loop through each day
+# for (day in 1:n_days) {
+# 
+#   # Extract the temperature data for the current day
+#   daily_temp <- temp_raster[[day]]
+#   # Temperature dependent variables
+#   # using the max(x,0) function returns 0 for any negative values. 
+#   
+#   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
+#   #Linear: f(T) = -qT + c - used for 1/mt
+#   #Brière: f(T) = qT(T-Tmin)*sqrt(Tmax-T) - used for bt, ct.
+#   #in all cases T is the temperature data from climate_R0
+#   
+#   at = max(-6.74*10^-5*(daily_temp-8.72)*(daily_temp-250.6),0)
+#   bct = max(1.03*10^-3 * daily_temp*(daily_temp-14.02)*sqrt(34.76-daily_temp),0)
+#   mt = max(1/(-5.24*daily_temp + 178.32),0)
+#   EIPt = max(-0.14*(daily_temp-5.43)*(daily_temp-34.36),0)
+#  
+#   R0_psi = sqrt((at^2*pb*bct*exp(-mt*EIPt))/(rb*mt))
+#    
+#   # Store the result in the corresponding layer of the result raster
+#   R0_result_raster[[day]] <- R0_psi
+#   
+#   # Optional: Print progress
+#   if (day %% 10 == 0) {
+#     cat("Processed day", day, "of", n_days, "/")
+#   }
+# }
+
+#Finish calculating R0
+R0_result_raster <- R0_psi*MB_ratio
 
 #4.Risk map----
 
@@ -90,9 +126,13 @@ for (day in 1:n_days) {
 binary_R0_result <- ifel(R0_result_raster >= 1, 1, 0)
 
 #Sum across all layers
-sum_rasterR0_2022 = sum(binary_R0_result, na.rm = TRUE)
+sum_rasterR0_18_23 = sum(binary_R0_result, na.rm = TRUE)
+avg_sum_R0_18_23 = sum_rasterR0_18_23/6
 
-plot(sum_rasterR0_2022, main = "Number of days for which R0 is >= 1, year 2022")
+
+plot(sum_rasterR0_18_23, main = "Number of days for which R0 is >= 1, years 2018-2023")
+
+plot(avg_sum_R0_18_23, main = "Average number of days per year for which R0 is >= 1, years 2018-2023")
 
 #save it for the comparison later
 terra::writeRaster(sum_rasterR0_2022, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/sum_rasterR0_2022.tif", overwrite=TRUE)

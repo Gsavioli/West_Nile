@@ -78,7 +78,7 @@ for (day in 1:n_days) {
   
   # Optional: Print progress
   if (day %% 10 == 0) {
-    cat("Processed day", day, "of", n_days, "/n")
+    cat("Processed day", day, "of", n_days, "\n")
   }
 }
 

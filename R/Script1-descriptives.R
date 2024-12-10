@@ -42,19 +42,28 @@ ref_grid = Climate_grid_2030
 # Climate_grid_min=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/2022/TminD_ch01r.swiss.lv95_202201010000_202212310000.nc")
 # 
 # # Calculate the average for corresponding layer
-# Climate_grid_2022 <- (Climate_grid_max + Climate_grid_min) / 2
+#Climate_grid_2022 <- (Climate_grid_max + Climate_grid_min) / 2
 
-Climate_grid_2022 = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/2022_averageTabsD.tif")
+Climate_grid_18_23 = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/daily_temp_2018_2023.nc")
 #check that you have the correct year, as the original contained years 2023 and 2022
-time(Climate_grid_2022)
+time(Climate_grid_18_23)
 
 #Climate_grid
 
+#load bird data:
 amsel=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/amsel.tif")
 elster=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/elster.tif")
 haussperling=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/haussperling.tif")
 stockente=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/stockente.tif")
 nebelkraehe=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/birds/nebelkrähe.tif")
+
+
+# #use these bird date if limiting to nest season:
+# amsel=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/nest_amsel.tif")
+# elster=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/nest_elster.tif")
+# haussperling=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/nest_hauss.tif")
+# stockente=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/nest_stock.tif")
+# nebelkraehe=rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/nest_nebel.tif")
 
 Bird_grid = amsel+elster+haussperling+stockente+nebelkraehe
 varnames(Bird_grid) = "Birds"
@@ -103,24 +112,24 @@ ggplot() +
 
 ##climate----
 #convert SpatRaster data to dataframes, so that ggplot2 can use them
-Climate_grid_2022 = project(Climate_grid_2022, "EPSG:4326")
-df_Climate_grid_2022 = as.data.frame(Climate_grid_2022, xy=TRUE, na.rm=TRUE)
+Climate_grid_18_23 = project(Climate_grid_18_23, "EPSG:4326")
+df_Climate_grid_18_23 = as.data.frame(Climate_grid_18_23, xy=TRUE, na.rm=TRUE)
 
-climate_plot_2022 = ggplot() +
-  geom_raster(data = df_Climate_grid_2022, aes(x=x, y=y, fill=TabsD_100)) +
+climate_plot_18_23 = ggplot() +
+  geom_raster(data = df_Climate_grid_18_23, aes(x=x, y=y, fill=daily_temp_2018_2023_170)) +
   scale_fill_viridis_c() +
   theme_minimal()
 
-climate_plot_2022 <- climate_plot_2022 +
+climate_plot_18_23 <- climate_plot_18_23 +
   geom_sf(data = switzerland, fill = NA, color = "white", size = 0.5) +
   coord_sf()
 
-climate_plot_2022
+climate_plot_18_23
 
 #resample according to 2030 grid, for the R0 calculation later
-Climate_grid_2022 <- resample(Climate_grid_2022, ref_grid, method="average")
+Climate_grid_18_23 <- resample(Climate_grid_18_23, ref_grid, method="average")
 
-ggsave("climate_plot_2022.png", plot = climate_plot_2022,
+ggsave("climate_plot_18_23.png", plot = climate_plot_18_23,
        path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
        width = 6, height = 4, units = "in", dpi = 300)
 
@@ -211,13 +220,27 @@ ggsave("horse_plot.png", plot = horse_plot,
 
 harmonised_bird = resample(Bird_grid, y=ref_grid, method="sum")
 
+##Resample mosquito---- 
+#NO NEED, becuase already compatible with ref_grid!
+M_adult_18_23 <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_18_23.tif")
+
+# #but you could use this to resample:
+# harmonised_mosquito_18_23 <- resample(M_adult_18_23, y=ref_grid, method="sum")
+# #and this to check if it matches with ref_grid
+# print(paste("CRS match:", crs(M_adult_18_23) == crs(ref_grid)))
+# print(paste("Extent match:", ext(M_adult_18_23) == ext(ref_grid)))
+# print(paste("Resolution match:", all(res(M_adult_18_23) == res(ref_grid))))
+
+plot(M_adult_18_23[[100]])
+
 #the two lines below check that you haven't lost any data from the resample
 global(harmonised_bird, sum, na.rm=TRUE)
 global(Bird_grid, sum, na.rm=TRUE)
 
 ##export hamonised datasets
 
-terra::writeRaster(Climate_grid_2022, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_2022.tif", overwrite=TRUE)
+terra::writeRaster(Climate_grid_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_18_23.tif", overwrite=TRUE)
 terra::writeRaster(harmonised_bird, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif", overwrite=TRUE)
 terra::writeRaster(harmonised_horse, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_horse.tif", overwrite=TRUE)
+terra::writeRaster(M_adult_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_mosquito.tif", overwrite=TRUE)
 
