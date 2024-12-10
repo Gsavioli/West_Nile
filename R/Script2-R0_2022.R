@@ -5,7 +5,7 @@
 #Date: June 2024
 
 ##Goals----
-# To create a risk map of Switzerland for West Nile Virus, based on R0.
+# To create a risk map of cantons for West Nile Virus, based on R0.
 
 ##Data Sources----
 #equations for R0 and temperature dependent variable from Di Pol et al. 2022
@@ -82,7 +82,23 @@ calc_R0_psi <- function(x, pb, rb) {
 terraOptions(memfrac=0.8, verbose=TRUE)
 
 # Process the raster
-R0_psi <- app(temp_raster, fun = calc_R0_psi, cores = 1, pb = pb, rb = rb)
+R0_psi <- app(temp_raster, fun = calc_R0_psi, cores = 10, pb = pb, rb = rb)
+
+#some games....----
+# R0_result_raster <- rast(temp_raster)
+# silly_test <- rast(temp_raster[[1]])
+# plot(temp_raster)
+# values(silly_test) <- sample(rand_numb, ncell(silly_test), replace = TRUE)
+# plot(silly_test, main='Just testing...')
+# temp_raster <- silly_test
+# 
+# 
+# R0_mans_stupid_test_raster <- rast(temp_raster)
+# rand_numb <- c(0,25)
+# print(rand_numb)
+# values(R0_mans_stupid_test_raster) <- sample(rand_numb, ncell(R0_mans_stupid_test_raster), replace = TRUE)
+# print(R0_mans_stupid_test_raster)
+# plot(R0_mans_stupid_test_raster[[1]], main='Just testing...')
 
 
 
@@ -127,7 +143,8 @@ binary_R0_result <- ifel(R0_result_raster >= 1, 1, 0)
 
 #Sum across all layers
 sum_rasterR0_18_23 = sum(binary_R0_result, na.rm = TRUE)
-avg_sum_R0_18_23 = sum_rasterR0_18_23/6
+n_yrs <- nlyr(R0_result_raster)/365
+avg_sum_R0_18_23 = sum_rasterR0_18_23/n_yrs
 
 
 plot(sum_rasterR0_18_23, main = "Number of days for which R0 is >= 1, years 2018-2023")
@@ -135,7 +152,7 @@ plot(sum_rasterR0_18_23, main = "Number of days for which R0 is >= 1, years 2018
 plot(avg_sum_R0_18_23, main = "Average number of days per year for which R0 is >= 1, years 2018-2023")
 
 #save it for the comparison later
-terra::writeRaster(sum_rasterR0_2022, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/sum_rasterR0_2022.tif", overwrite=TRUE)
+terra::writeRaster(avg_sum_R0_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/avg_sum_R0_18_23.tif", overwrite=TRUE)
 
 
 ##ii.Make and export Risk plot----
@@ -143,7 +160,10 @@ terra::writeRaster(sum_rasterR0_2022, "C:/Users/Giulia/Documents/1.PROJECTS/West
 #import outline map of CH
 # Read the shapefile and make it valid
 #(because there were issues with the geometry before)
-switzerland <- st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
+cantons <- st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
+cantons <- st_make_valid(cantons)
+
+switzerland <- st_read("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_LANDESGEBIET.shp")
 switzerland <- st_make_valid(switzerland)
 
 # Manually create the EPSG:2056 CRS
@@ -153,37 +173,41 @@ crs_2056 <- "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1
 crs_4326 <- "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0"
 
 # Transform the coordinates manually
-switzerland <- st_transform(switzerland, crs = crs_4326)
+cantons <- st_transform(cantons, crs = crs_4326)
 
 # Verify the transformation
-print(st_crs(switzerland))
-print(st_bbox(switzerland))
+print(st_crs(cantons))
+print(st_bbox(cantons))
 
 #make the Risk plot to be exported
 
-df_sum_raster_2022 = as.data.frame(sum_rasterR0_2022, xy=TRUE, na.rm=TRUE)
+df_sum_raster_18_23 = as.data.frame(sum_rasterR0_18_23, xy=TRUE, na.rm=TRUE)
 
-R0_plot_2022 = ggplot() +
-  geom_raster(data = df_sum_raster_2022, aes(x=x, y=y, fill=sum)) +
+R0_plot_18_23 = ggplot() +
+  geom_raster(data = df_sum_raster_18_23, aes(x=x, y=y, fill=sum)) +
   scale_fill_viridis_c() +
   theme_minimal()
 
-R0_plot_2022 <- R0_plot_2022 +
-  geom_sf(data = switzerland, fill = NA, color = "white", size = 0.5) +
+R0_plot_18_23 <- R0_plot_18_23 +
+  geom_sf(data = cantons, fill = NA, color = "grey", size = 0.5) +
   coord_sf()
 
-R0_plot_2022 = R0_plot_2022 +
-  ggtitle("Number of days for which R0 is >= 1, year 2022")+
+R0_plot_18_23 <- R0_plot_18_23 +
+  geom_sf(data = switzerland, fill = NA, color = "black", size = 1.0) +
+  coord_sf()
+
+R0_plot_18_23 = R0_plot_18_23 +
+  ggtitle(bquote("Number of days for which" ~ R[0] >= 1 ~ ", years 2018-2023"))+
   theme(
-    plot.title = element_text(hjust = 0.5, face = "bold")
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 12)
   )+
   labs(x="", y="")
 
-R0_plot_2022
+R0_plot_18_23
 
-ggsave("R0_plot_2022.png", plot = R0_plot_2022,
+ggsave("R0_plot_18_23.png", plot = R0_plot_18_23,
        path = "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/figures",
-       width = 6, height = 4, units = "in", dpi = 300)
+       width = 6, height = 4, units = "in", dpi = 500)
 
 # #5. Risk communes----
 
@@ -201,7 +225,7 @@ print(st_bbox(communes))
 
 # Extract the max raster values for each polygon - using the maxm because
 #you want to ensure all risk areas are shown (don't want to lose any)
-max_values <- exact_extract(sum_rasterR0_2022, communes, 'max')
+max_values <- exact_extract(sum_rasterR0_18_23, communes, 'max')
 
 # Combine extracted values with commune data
 communes$RasterValue <- max_values
@@ -215,5 +239,5 @@ communes_df <- select(communes_df, KANTONSNUM, NAME, RasterValue)
 
 # Write to Excel
 
-write.csv(communes_df, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/tables/R0_sum_per_commune_2022.csv")
+write.csv(communes_df, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/tables/R0_sum_per_commune_18_23.csv")
 
