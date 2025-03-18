@@ -22,6 +22,9 @@ gc()
 #install.packages("exactextractr")
 #install.packages("dplyr")
 #install.packages("future")
+#install.packages("lubridate")
+#install.packages("magick")
+
 
 
 library(terra)
@@ -29,15 +32,18 @@ library(raster)
 library(sf)
 library(ggplot2)
 library(future)
+library(lubridate)
 
 #1.Import mosquito and bird data----
 mosquito = rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_mosquito.tif")
+mosquito <- mosquito[[1:365]]
+
 B= rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif")
-#replace all the 0 valeus in B with NaN - will help to speed the process up later
-B[B==0] <- NaN
 
 #calculate sqrt(M/B), to be used in R0 equation
-MB_ratio <- sqrt(mosquito/B)
+invB <- ifel(B<1, 0, 1/B)
+
+MB_ratio <- sqrt(mosquito*invB)
 
 #2.Define bird dependant variables----
 pb = 0.81 #
@@ -46,7 +52,9 @@ rb = 0.19
 #3. Calculate R0----
 
 ##i.Import climate data----
+temp_raster <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/raw/climate/new_climate_scenarios_avg_yr/CH2018_2030_2040_avgr_RCP26.nc")
 temp_raster <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_18_23.tif")
+temp_raster=temp_raster[[1:365]]
 
 ##ii. Set up and run loop----
 
@@ -140,6 +148,93 @@ R0_result_raster <- R0_psi*MB_ratio
 
 #Make it binary
 binary_R0_result <- ifel(R0_result_raster >= 1, 1, 0)
+
+##gif----
+#firstcreate plots to be turned into a gif
+#first reassign dates:
+dates <- seq(as.Date("2018-01-01"), as.Date("2018-12-31"), by = "day")
+time(binary_R0_result) <- dates
+
+plot(binary_R0_result[[200]])
+
+# Create a vector of year-mpnth identities
+months <- format(dates, "%Y-%m")
+
+# Aggregate by month
+monthly_raster <- tapp(binary_R0_result, index = months, fun = sum, na.rm = TRUE)
+
+# Set layer names to year-month
+names(monthly_raster) <- unique(months)
+plot(monthly_raster[[5]])
+df_test <- as.data.frame(monthly_raster[[5]])
+
+R0_gif_test = ggplot() +
+  geom_raster(data = df_test, aes(x=x, y=y, fill=sum)) +
+  scale_fill_viridis_c() +
+  theme_minimal()
+
+#create a dataframe from monthly raster
+R0_df <- as.data.frame(monthly_raster, xy =TRUE)
+
+#then, ensure the scale remains the same between all the plots for different layers (allows comaprison)
+global_min <- min(R0_df[,3:ncol(R0_df)], na.rm = TRUE)
+global_max <-  max(R0_df[,3:ncol(R0_df)], na.rm = TRUE)
+
+#create plot function
+plot_layer <- function(df, column_name) {
+  ggplot(df, aes(x = x, y = y, fill = .data[[column_name]])) +
+    geom_tile() +
+    scale_fill_viridis_c(limits = c(0, global_max), name = "n days") +
+    theme_minimal() +
+    labs(title = column_name)
+}
+
+#create individual plots for each week of data
+unlink("gif_plots", recursive = TRUE)
+dir.create("gif_plots")
+for (i in 3:ncol(R0_df)) {
+  column_name <- names(R0_df)[i]
+  p <- plot_layer(R0_df, column_name)
+  ggsave(paste0("gif_plots/plot_", sprintf("%04d", i-2), ".png"), p, width = 6, height = 4)
+  
+  if((i-2) %% 10 == 0) print(paste("Processed", i-2, "out of", ncol(R0_df)-2, "layers"))
+}
+
+
+#create the gif using the magick package
+library(magick)
+
+plot_list <- list.files("gif_plots/", pattern = "*.png", full.names = TRUE) %>% 
+  lapply(image_read)
+
+gif <- image_join(plot_list) %>% 
+  image_animate(fps=10)
+
+
+# Not working
+# image_files <- list.files("gif_plots", pattern = "*.png", full.names = TRUE)
+# images <- image_read(image_files)
+# gif <- image_join(images) %>% image_animate(fps = 10)
+# image_write(gif, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/output/R0_animation-gif")
+
+
+filenames <- paste0("gif_plots/plot_000", 1:9, ".png")
+
+filenames <- append(filenames, paste0("gif_plots/plot_00", 10:72, ".png"))
+
+m <- magick::image_read(filenames[1])
+
+for (i in 1:72) {
+  m <- c(m, magick::image_read(filenames[i]))
+}
+m_animated <- magick::image_animate(m, fps = 4, loop = 1, dispose = "previous")
+
+magick::image_write(m_animated, "movie4.gif")
+
+unlink("gif_plots", recursive = TRUE)
+
+
+##finish risk map----
 
 #Sum across all layers
 sum_rasterR0_18_23 = sum(binary_R0_result, na.rm = TRUE)

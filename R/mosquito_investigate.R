@@ -69,9 +69,11 @@ end_index <- 2 * num_layers_per_source
 M_adult_raster <- M[[start_index:end_index]]
 
 #limit to only the years I am interested in
-M_adult_18_23 <- M_adult_raster[[time(M_adult_raster) >= as.Date("2018-01-01") & time(M_adult_raster) <= as.Date("2023-12-31")]]
+M_adult_14_18 <- M_adult_raster[[time(M_adult_raster) >= as.Date("2014-01-01") & time(M_adult_raster) <= as.Date("2018-12-31")]]
+M_adult_19_23 <- M_adult_raster[[time(M_adult_raster) >= as.Date("2019-01-01") & time(M_adult_raster) <= as.Date("2023-12-31")]]
 
-terra::writeRaster(M_adult_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_18_23.tif", overwrite=TRUE)
+writeRaster(M_adult_14_18, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_14_18.tif", overwrite=TRUE)
+writeRaster(M_adult_19_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_19_23.tif", overwrite=TRUE)
 
 
 crs(M_adult_18_23)

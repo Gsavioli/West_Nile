@@ -222,7 +222,7 @@ harmonised_bird = resample(Bird_grid, y=ref_grid, method="sum")
 
 ##Resample mosquito---- 
 #NO NEED, becuase already compatible with ref_grid!
-M_adult_18_23 <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_18_23.tif")
+M_adult_14_18 <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/M_adult_14_18.tif")
 
 # #but you could use this to resample:
 # harmonised_mosquito_18_23 <- resample(M_adult_18_23, y=ref_grid, method="sum")
@@ -231,16 +231,15 @@ M_adult_18_23 <- rast("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/Wes
 # print(paste("Extent match:", ext(M_adult_18_23) == ext(ref_grid)))
 # print(paste("Resolution match:", all(res(M_adult_18_23) == res(ref_grid))))
 
-plot(M_adult_18_23[[100]])
+plot(M_adult_14_18[[100]])
 
 #the two lines below check that you haven't lost any data from the resample
 global(harmonised_bird, sum, na.rm=TRUE)
 global(Bird_grid, sum, na.rm=TRUE)
 
-##export hamonised datasets
+##export harmonised datasets
 
 terra::writeRaster(Climate_grid_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_climate_18_23.tif", overwrite=TRUE)
 terra::writeRaster(harmonised_bird, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_bird.tif", overwrite=TRUE)
 terra::writeRaster(harmonised_horse, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_horse.tif", overwrite=TRUE)
-terra::writeRaster(M_adult_18_23, "C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/data/processed/harmonised_mosquito.tif", overwrite=TRUE)
 
