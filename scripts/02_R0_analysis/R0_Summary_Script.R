@@ -46,7 +46,7 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 plot_summary_R0(R0_summary_04_23, 
                 years_range, 
                 type = "avg", 
-                output_path = paste0(output_dir, "R0_summary_04_23.png"))
+                output_path = paste0(output_dir, "pixel/", "R0_summary_04_23.png"))
 
 
 
@@ -57,15 +57,15 @@ years_range_rcp <- "2030-2039"
 
 #lists to stack the results
 data_loaded_rcp <- list()
-r0_raster_rcp <- list()
-r0_summary_rcp <- list()
+R0_raster_rcp <- list()
+R0_summary_rcp <- list()
 
 for (rcp in rcp_scenarios) {
   #dynamic path for input mosquito and temperature data 
   mosquito_path_rcp <- paste0("data/processed/mosquito/mosquito_adults_2030_2039_", rcp, ".nc")
   temp_path_rcp <- paste0("data/processed/temperature/CH2018_2030_2040_avgr_", rcp, ".nc")
   print(c(mosquito_path_rcp, temp_path_rcp))
-
+  
   #running the loading data function (take some time to import if big file as input)
   data_loaded_rcp[[rcp]] <- load_data(
     mosquito_path = mosquito_path_rcp,
@@ -74,20 +74,65 @@ for (rcp in rcp_scenarios) {
   )
   
   #applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for each RCP scenario
-  r0_raster_rcp[[rcp]] <- compute_R0_raster(
+  R0_raster_rcp[[rcp]] <- compute_R0_raster(
     mosquito_adults = data_loaded_rcp[[rcp]]$mosquito,
     temp_raster = data_loaded_rcp[[rcp]]$temperature,
     bird_raster = data_loaded_rcp[[rcp]]$bird
   )
   
   #summarize in a list with $result, $sum, $avg on each RCP scenario
-  r0_summary_rcp[[rcp]] <- summarise_R0(r0_raster_rcp[[rcp]])
+  R0_summary_rcp[[rcp]] <- summarise_R0(R0_raster_rcp[[rcp]])
   
   #type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
   plot_summary_R0(
-    r0_summary_rcp[[rcp]],
+    R0_summary_rcp[[rcp]],
     years_range = years_range_rcp,
     type = "avg",
-    output_path = paste0(output_dir, "R0_summary_", rcp, ".png")
+    output_path = paste0(output_dir, "pixel/", "R0_summary_", rcp, ".png")
+  )
+}
+
+
+### 2) Summary analysis by municipalities: cantons and communes ####
+#setting path for cantons and communes SHP files
+cantons_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp"
+communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp"
+
+
+# --- current period inputs (2004-2023) ---
+#summarize by municipalities : either canton or communes
+R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
+R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
+
+#plotting and saving the plots, for both cantons and communes
+plot_summary_by_location_R0(
+  R0_stats_by_canton_04_23, "2004-2023", "avg", 
+  output_path = paste0(output_dir, "cantons/","R0_summary_by_canton_04_23.png")
+)
+
+plot_summary_by_location_R0(
+  R0_stats_by_commune_04_23, "2004-2023", "avg", 
+  output_path = paste0(output_dir, "communes/","R0_summary_by_commune_04_23.png")
+)
+
+
+# --- future period inputs (2030-2039 RCP scenarios) ---
+#summarize by municipalities : either canton or communes
+R0_stats_by_canton_rcp <- list()
+R0_stats_by_commune_rcp <- list()
+
+#plotting and saving the plots, for both cantons and communes
+for (rcp in rcp_scenarios) {
+  R0_stats_by_canton_rcp[[rcp]] <- R0_summary_by_location(cantons_path, R0_summary_rcp[[rcp]])
+  R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
+  
+  plot_summary_by_location_R0(
+    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, "avg", 
+    output_path = paste0(output_dir, "cantons/", "R0_summary_by_canton_", rcp, ".png")
+  )
+  
+  plot_summary_by_location_R0(
+    R0_stats_by_commune_rcp[[rcp]], years_range_rcp, "avg", 
+    output_path = paste0(output_dir, "communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }

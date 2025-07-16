@@ -1,4 +1,12 @@
-#Information----
+# ------------------------------------------------------------------------------
+# Script:     R0 comparing effect of climate change
+# Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
+# Date:       May 2025
+# Description:
+#   - Computes the basic reproduction number (R0) for WNV at pixel level
+#   - Aggregates results to summary risk maps by geographic location (commune/canton)
+#   - Designed for reproducible analysis using modular functions
+# ------------------------------------------------------------------------------
 
 #Title: "Script-R0 comparing effect of climate change"
 #Author: Reda Zahri, Giulia Savioli & Lilian Goepp
