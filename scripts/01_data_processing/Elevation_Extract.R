@@ -29,7 +29,7 @@ elev_masked <- mask(elev_cropped, temp_2km[[1]])
 #Use bilinear interpolation or mean (average) depending on your needs
 elev_resampled <- resample(elev_masked, temp_2km, method = "average")
 
-#saving the raster to the processed data folder 
+#saving the raster to the processed data folder
 writeRaster(elev_resampled, filename = "data/processed/elevation/elevation_2km.tif", overwrite = TRUE)
 
 
