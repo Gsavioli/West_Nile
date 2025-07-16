@@ -9,8 +9,13 @@
 
 ## Initialisation
 library(terra)
-library(sf)
 library(ggplot2)
+library(future)
+library(lubridate)
+library(sf)
+library(magick)
+library(exactextractr)
+library(dplyr)
 
 #set working directory to project folder
 setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
@@ -38,6 +43,8 @@ data_loaded_04_23 <- load_data(mosquito_path,
 R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, 
                                      data_loaded_04_23$temperature, 
                                      data_loaded_04_23$bird)
+#Saving the raster
+writeRaster(R0_raster_04_23, filename = "output/02_R0_analysis/rasters/R0_per_day_04_23.tif", overwrite = TRUE)
 
 #summarize in a list with $result, $sum, $avg on current period
 R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
@@ -79,6 +86,8 @@ for (rcp in rcp_scenarios) {
     temp_raster = data_loaded_rcp[[rcp]]$temperature,
     bird_raster = data_loaded_rcp[[rcp]]$bird
   )
+  #saving each RCP raster
+  writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"))
   
   #summarize in a list with $result, $sum, $avg on each RCP scenario
   R0_summary_rcp[[rcp]] <- summarise_R0(R0_raster_rcp[[rcp]])

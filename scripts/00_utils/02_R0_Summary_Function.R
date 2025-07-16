@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# Script:     R0 Risk Map for West Nile Virus (WNV)
+# Script:     R0 Risk Map Functions
 # Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
 # Date:       May 2025
 # Description:
@@ -11,19 +11,6 @@
 
 ##Data Sources
 #equations for R0 and temperature dependent variable from Di Pol et al. 2022
-
-rm(list = ls())
-gc()
-
-#Improting modules
-library(terra)
-library(ggplot2)
-library(future)
-library(lubridate)
-library(sf)
-library(magick)
-library(exactextractr)
-library(dplyr)
 
 ### LOADING THE DATA ####
 load_data <- function(mosquito_path, temperature_path, bird_path) {
@@ -104,7 +91,7 @@ plot_summary_R0 <- function(R0_summary, years_range,
                             output_path = NULL) {
   type <- match.arg(type)
   
-  # Sélectionner la couche et définir le titre
+  #Select the type of plot and set the title accordingly
   if (type == "sum") {
     raster_to_plot <- R0_summary$sum
     plot_title <- paste0("Number of days for which R0 ≥ ", threshold, ", years ", years_range)
@@ -113,7 +100,7 @@ plot_summary_R0 <- function(R0_summary, years_range,
     plot_title <- paste0("Average number of days per year for which R0 ≥ ", threshold, ", years ", years_range)
   }
   
-  # Créer le plot
+  #create the plot
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000)
     plot(raster_to_plot, main = plot_title)
@@ -165,7 +152,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   #for type, either choose "sum" or "avg" when running the function
   type <- match.arg(type)
   
-  # Sélectionner la couche et définir le titre
+  #Select the type of plot and set the title accordingly
   if (type == "sum") {
     plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
     #and plotting depending on the type of plot we want : either sum or avg
@@ -210,3 +197,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   }
 }
 
+
+### STILL TO DO IF NECESSARY !!! ###
+#summary (as csv) with these risk values per commune/gemeinde. Also to create
+#an animation of the the risk evolution per month.

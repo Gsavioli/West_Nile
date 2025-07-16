@@ -1,91 +1,41 @@
 # ------------------------------------------------------------------------------
-# Script:     R0 comparing effect of climate change
-# Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
+# Script:     R0 and Climate Change Trend Analysis Functions
+# Authors:    Reda Zahri
 # Date:       May 2025
 # Description:
-#   - Computes the basic reproduction number (R0) for WNV at pixel level
-#   - Aggregates results to summary risk maps by geographic location (commune/canton)
-#   - Designed for reproducible analysis using modular functions
+#   - Split the 2004-2023 period in two 10-years intervals (2004-2013 and 2014-2023) and check for trends in R0 per pixel, commune and canton
+#   - Analyzing trend of R0 per pixel per year
+#   - Compare last 10-years interval (2014-2023) with future temperature RCP scenario (2030-2039)
 # ------------------------------------------------------------------------------
 
-#Title: "Script-R0 comparing effect of climate change"
-#Author: Reda Zahri, Giulia Savioli & Lilian Goepp
-#Date: April 2025
 
-##Goals----
-# To create a risk map of cantons for West Nile Virus, based on R0, and table
-#summary (as csv) with these risk values per commune/gemeinde. Also to create
-#an animation of the the risk evolution per month.
-
-##Data Sources----
-#equations for R0 and temperature dependent variable from Di Pol et al. 2022
-
-#rm(list = ls())
-#gc()
-
-#Install packages----
-#install.packages("terra")
-#install.packages("ggplot2")
-#install.packages("future")
-#install.packages("lubridate")
-#install.packages("sf")
-#install.packages("magick")
-#install.packages("exactextractor")
-#install.packages("dplyr")
-
-library(terra)
-library(ggplot2)
-library(future)
-library(lubridate)
-library(sf)
-library(magick)
-library(exactextractr)
-library(dplyr)
-library(rasterVis)
-library(RColorBrewer)
-
-#setting the working directory with all necessary files to import
-#setwd("~/Uni/Master/Fourth Semester/Master Thesis/Code/Data")
-
-###trying to do it with only functions###
-### SPLITTING THE YEARS INTO BINS ####
+# Splitting the 2004-2023 period into two 10-years intervals
 split_in_equal_bins <- function(raster, dates) {
-  # Ask the user how many bins he/she wants to have
-  # To make comparison of the R0 increase over time
+  # Here we split the period in two intervals
+  # Extracting the length of the period and the number of interval to create (n_bins)
   years <- format(dates, "%Y")
   unique_years <- unique(as.integer(years))
   total_years <- length(unique_years)
-  
-  # Asking User
-  repeat {
-    cat("The total period covers: ", total_years, "years (", unique_years[1], "to", tail(unique_years, 1), ")\n")
-    n_bins <- as.integer(readline(prompt = "How many equally distants bins would you like to have ? "))
-    
-    if (!is.na(n_bins) && total_years %% n_bins == 0) {
-      break
-    } else {
-      cat("Invalid number of bins. The period must be equally divided (e.g for a period of 2010-2013 (14 years): 2, 7, 14).\n")
-    }
-  }
-  
+  n_bins <- 2
   bin_years <- total_years / n_bins
   bins <- list()
   
+  #creating pre-indexing for each 10-years interval
   for (i in 1:n_bins) {
     start_year <- unique_years[1] + (i - 1) * bin_years
     end_year <- start_year + bin_years - 1
     bins[[paste0("bin", i)]] <- which(as.integer(years) >= start_year & as.integer(years) <= end_year)
   }
   
-  #extracting indexes
+  #extracting indices
   last_bin_indices <- bins[[paste0("bin", n_bins)]]
   second_last_bin_indices <- bins[[paste0("bin", n_bins - 1)]]
   
-  #extracting raster
+  #extracting raster with indices
   raster_last_bin <-raster[[last_bin_indices]]
   raster_second_last_bin <-raster[[second_last_bin_indices]]
   
-  # Dates associated to respective bins
+  #dates associated to respective interval
   last_bin_dates <- dates[last_bin_indices]
   second_last_bin_dates <- dates[second_last_bin_indices]
   
@@ -96,13 +46,16 @@ split_in_equal_bins <- function(raster, dates) {
     dates_second_last_bin = second_last_bin_dates))
 }
 
+#binnarize for each period and/or interval and computing the sum of days for which R0 >= 1 per pixel
 binary_sum_raster <- function(raster_subset) {
   binary_raster <- raster_subset >= 1
   sum(binary_raster, na.rm = TRUE)
 }
 
+#computing the difference in the average of number of days for which R0 >= 1 between two specific period intervals
 diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates_of_last_bin, dates_of_second_last_bin) {
   
+  # Computing the function
   sum_last <- binary_sum_raster(raster_last_bin)
   sum_second_last <- binary_sum_raster(raster_second_last_bin)
   
@@ -120,12 +73,6 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
   return(diff_normalized)
 }
 
-
-#trying splitting function
-#dates <- seq(as.Date("2010-01-01"), as.Date("2023-12-31"), by = "day")
-#R0_per_day_10_23 <- rast("Outputs/Rasters/R0_result_2010_2023.nc")
-
-#diff_raster_try <- diff_sum_r0_last_bins(R0_per_day_10_23, dates)
 
 ### Try to do it per location : either canton or commune
 diff_sum_by_location <- function(location_path, diff_raster){

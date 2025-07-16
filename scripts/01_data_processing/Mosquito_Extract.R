@@ -31,7 +31,7 @@ target_indices <- which(all_dates >= start_date & all_dates <= end_date)
 mosquito_adults_selected <- mosquito_adults[[target_indices]]
 
 #save the results
-writeCDF(mosquito_adults_selected, filename = "data/processed/mosquito/mosquito_adults_2004_2023.nc", varname = "adult_abundance", overwrite = TRUE)
+writeCDF(mosquito_adults_selected, "data/processed/mosquito/mosquito_adults_2004_2023.nc", overwrite = TRUE)
 
 # ---------------------------------------------------------------------------------------------------- #
 #doing the same for the future  RCP scenarios, i.e. for the abundance of mosquitoes for the period 2030-2039
