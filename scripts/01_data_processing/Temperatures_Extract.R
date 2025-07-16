@@ -3,13 +3,11 @@
 #### Preprocessing of the 4 daily temperatures files in Switzerland
 rm(list=ls())
 
-
 #importing modules
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/Code/West_Nile/")
-
+setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
 
 #importing .nc temp files 
 files <- c("data/raw/temperature/obs_temp_04_08.nc", 
@@ -29,4 +27,4 @@ nlyr(temp_raster) == length(dates) #check if the dates is corresponding to the n
 #saving file
 writeCDF(temp_raster, filename = "data/processed/temperature/temperature_2004_2023.nc", varname = "daily_temp", overwrite = TRUE)
 #saving also as a R object
-saveRDS(temp_raster_2004_2023, file = "raw/Input_Data/temperature_2004_2023.rds")
+#saveRDS(temp_raster_2004_2023, file = "raw/Input_Data/temperature_2004_2023.rds")
