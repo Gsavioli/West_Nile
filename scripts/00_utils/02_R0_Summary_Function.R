@@ -1,31 +1,21 @@
-#Information----
+# ------------------------------------------------------------------------------
+# Script:     R0 Risk Map for West Nile Virus (WNV)
+# Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
+# Date:       May 2025
+# Description:
+#   - Computes the basic reproduction number (R0) for WNV at pixel level
+#   - Aggregates results to summary risk maps by geographic location (commune/canton)
+#   - Designed for reproducible analysis using modular functions
+# ------------------------------------------------------------------------------
 
-#Title: "Script3-R0 Risk map"
-#Author: Reda Zahri, Giulia Savioli & Lilian Goepp 
-#Date: May 2025
 
-##Goals----
-# Create a raster with the values of R0 per pixel per day, as a start of many other analysis
-# To create a risk map of cantons for West Nile Virus, based on R0
-# table summary (as csv) with these risk values per commune/gemeinde
-# Everything should be written as function, to make it more reproducible
-
-##Data Sources----
+##Data Sources
 #equations for R0 and temperature dependent variable from Di Pol et al. 2022
 
-#rm(list = ls())
-#gc()
+rm(list = ls())
+gc()
 
-#Install packages----
-#install.packages("terra")
-#install.packages("ggplot2")
-#install.packages("future")
-#install.packages("lubridate")
-#install.packages("sf")
-#install.packages("magick")
-#install.packages("exactextractor")
-#install.packages("dplyr")
-
+#Improting modules
 library(terra)
 library(ggplot2)
 library(future)
@@ -35,48 +25,19 @@ library(magick)
 library(exactextractr)
 library(dplyr)
 
-#setting the working directory with all necessary files to import
-#setwd("~/Uni/Master/Fourth Semester/Master Thesis/Code/Data")
-
-
 ### LOADING THE DATA ####
-load_data <- function(mosquito_path, temperature_path, bird_path, mosquito_start_date, start_date, end_date) {
+load_data <- function(mosquito_path, temperature_path, bird_path) {
   
   #Load all the necessary data for R0 calculation
   #Mosquito/Temperature/Bird path must be written as local path of the computer between ''
-  #Start_date & End_date must be written as 'YYYY-MM-DD'
-  #The first layer of Mosquito (day 1 of mosquito demographics) must correspond to the mosquito_start_date e.g "2000-01-01"
-  #Make sure also every raster have the same projection system and are thus pixel aligned
   
   #importing the corresponding raster
   mosquito <- rast(mosquito_path)
   bird <- rast(bird_path)
-  temperature <- readRDS(temperature_path)
+  temperature <- rast(temperature_path)
   
-  mosquito_adults<-mosquito[[which(grepl("adult",names(mosquito))&!grepl("diap",names(mosquito)))]]
-  
-  start_date <- as.Date(start_date) 
-  end_date <- as.Date(end_date)
-  mosquito_start_date <- as.Date(mosquito_start_date)
-  
-  all_dates <- seq(mosquito_start_date, by = "day", length.out = nlyr(mosquito_adults))
-  target_indices <- which(all_dates >= start_date & all_dates <= end_date)
-  
-  mosquito_adults_selected <- mosquito_adults[[target_indices]]
-  
-  return(list(mosquito = mosquito_adults_selected, temperature = temperature, bird = bird))
+  return(list(mosquito = mosquito, temperature = temperature, bird = bird))
 }
-
-#trying the load_data function
-#mosquito_path <- "raw/mosquito/culex_2000_2023_modified_larvae_threshold0999.nc"
-#bird_path <- "Outputs/Rasters/harmonised_bird.tif"
-#temp_path <- "raw/climate/current_model/temperature_2010_2023.nc" 
-#mosquito_start_date <- "2000-01-01"
-#start_date <- "2010-01-01"
-#end_date <- "2023-12-31"
-
-#data_loaded <- load_data(mosquito_path, temp_path, bird_path, mosquito_start_date, start_date, end_date)
-
 
 ### CALCULATING R0_Psi, R0_raster & Summary_R0 ####
 calc_R0_psi <- function(x, pb, rb){

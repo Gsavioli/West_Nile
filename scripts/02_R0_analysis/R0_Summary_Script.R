@@ -1,41 +1,93 @@
-### 1) R0 Summary analysis ####
-# running the loading data function (take some time to import if big file as input)
-data_loaded_04_23 <- load_data(mosquito_path, temp_path, bird_path, mosquito_start_date, start_date, end_date)
-data_loaded_rcp26 <- load_data(mosquito_path_rcp26, temp_path_rcp26, bird_path, mosquito_start_date_rcp, start_date_rcp, end_date_rcp)
-data_loaded_rcp45 <- load_data(mosquito_path_rcp45, temp_path_rcp45, bird_path, mosquito_start_date_rcp, start_date_rcp, end_date_rcp)
-data_loaded_rcp85 <- load_data(mosquito_path_rcp85, temp_path_rcp85, bird_path, mosquito_start_date_rcp, start_date_rcp, end_date_rcp)
-# summarize R0 data
-# applying Di Pol et a. 2022 formula on basic reproduction number R0
-R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, data_loaded_04_23$temperature, data_loaded_04_23$bird)
-R0_raster_rcp26 <- compute_R0_raster(data_loaded_rcp26$mosquito, data_loaded_rcp26$temperature, data_loaded_rcp26$bird)
-R0_raster_rcp45 <- compute_R0_raster(data_loaded_rcp45$mosquito, data_loaded_rcp45$temperature, data_loaded_rcp45$bird)
-R0_raster_rcp85 <- compute_R0_raster(data_loaded_rcp85$mosquito, data_loaded_rcp85$temperature, data_loaded_rcp85$bird)
-# Summarize in a list with $result, $sum, $avg
-R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
-R0_summary_rcp26 <- summarise_R0(R0_raster_rcp26)
-R0_summary_rcp45 <- summarise_R0(R0_raster_rcp45)
-R0_summary_rcp85 <- summarise_R0(R0_raster_rcp85)
-# type = "sum" or "avg" for plotting different plot
-plot_summary_R0(R0_summary_04_23, years_range, type = "avg", output_path = paste0(output_dir, "R0_summary_04_23.png"))
-plot_summary_R0(R0_summary_rcp26, years_range_rcp, type = "avg", output_path = paste0(output_dir, "R0_summary_rcp26.png"))
-plot_summary_R0(R0_summary_rcp45, years_range_rcp, type = "avg", output_path = paste0(output_dir, "R0_summary_rcp45.png"))
-plot_summary_R0(R0_summary_rcp85, years_range_rcp, type = "avg", output_path = paste0(output_dir, "R0_summary_rcp85.png"))
-# summarize by municipalities : either canton or communes
-R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
-R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
-R0_stats_by_canton_rcp26 <- R0_summary_by_location(cantons_path, R0_summary_rcp26)
-R0_stats_by_commune_rcp26 <- R0_summary_by_location(communes_path, R0_summary_rcp26)
-R0_stats_by_canton_rcp45 <- R0_summary_by_location(cantons_path, R0_summary_rcp45)
-R0_stats_by_commune_rcp45 <- R0_summary_by_location(communes_path, R0_summary_rcp45)
-R0_stats_by_canton_rcp85 <- R0_summary_by_location(cantons_path, R0_summary_rcp85)
-R0_stats_by_commune_rcp85 <- R0_summary_by_location(communes_path, R0_summary_rcp85)
+# ------------------------------------------------------------------------------
+# Script:     R0_Summary_Script.R
+# Author:     Reda Zahri
+# Date:       July 2025
+# Description:
+#   - Compute and summarize R0 for WNV under current and future conditions
+#   - Uses modular functions from 00_utils/02_R0_Summary_Function.R
+# ------------------------------------------------------------------------------
 
-#plotting for each canton and commune the summary of R0, either sum or avg, here we choose avg
-plot_summary_by_location_R0(R0_stats_by_canton_04_23, "2004-2023", "avg", output_path = paste0(output_dir, "R0_summary_by_canton_04_23.png"))
-plot_summary_by_location_R0(R0_stats_by_commune_04_23, "2004-2023", "avg", output_path = paste0(output_dir, "R0_summary_by_commune_04_23.png"))
-plot_summary_by_location_R0(R0_stats_by_canton_rcp26, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_canton_rcp26.png"))
-plot_summary_by_location_R0(R0_stats_by_commune_rcp26, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_commune_rcp26.png"))
-plot_summary_by_location_R0(R0_stats_by_canton_rcp45, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_canton_rcp45.png"))
-plot_summary_by_location_R0(R0_stats_by_commune_rcp45, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_commune_rcp45.png"))
-plot_summary_by_location_R0(R0_stats_by_canton_rcp85, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_canton_rcp85.png"))
-plot_summary_by_location_R0(R0_stats_by_commune_rcp85, "2030-2039", "avg", output_path = paste0(output_dir, "R0_summary_by_commune_rcp85.png"))
+## Initialisation
+library(terra)
+library(sf)
+library(ggplot2)
+
+#set working directory to project folder
+setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+
+#source external functions for loading data, computing R0, summarizing and plotting
+source("scripts/00_utils/02_R0_Summary_Function.R")
+
+
+### 1) R0 Summary analysis ####
+
+# --- current period inputs (2004-2023) ---
+#setting the appropriate path
+mosquito_path <- "data/processed/mosquito/mosquito_adults_2004_2023.nc"
+temp_path <- "data/processed/temperature/temperature_2004_2023.nc"
+bird_path <- "data/processed/bird/harmonised_bird.tif"
+output_dir <- "output/02_R0_analysis/"
+years_range <- "2004-2023"
+
+#running the loading data function (take some time to import if big file as input)
+data_loaded_04_23 <- load_data(mosquito_path, 
+                               temp_path, 
+                               bird_path)
+
+#applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for current period
+R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, 
+                                     data_loaded_04_23$temperature, 
+                                     data_loaded_04_23$bird)
+
+#summarize in a list with $result, $sum, $avg on current period
+R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
+
+#type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
+plot_summary_R0(R0_summary_04_23, 
+                years_range, 
+                type = "avg", 
+                output_path = paste0(output_dir, "R0_summary_04_23.png"))
+
+
+
+# --- future period inputs (2030-2039 RCP scenarios) ---
+#setting the three RCPs to extract afterwards corresponding input mosquito and temperature files
+rcp_scenarios <- c("RCP26", "RCP45", "RCP85")
+years_range_rcp <- "2030-2039"
+
+#lists to stack the results
+data_loaded_rcp <- list()
+r0_raster_rcp <- list()
+r0_summary_rcp <- list()
+
+for (rcp in rcp_scenarios) {
+  #dynamic path for input mosquito and temperature data 
+  mosquito_path_rcp <- paste0("data/processed/mosquito/mosquito_adults_2030_2039_", rcp, ".nc")
+  temp_path_rcp <- paste0("data/processed/temperature/CH2018_2030_2040_avgr_", rcp, ".nc")
+  print(c(mosquito_path_rcp, temp_path_rcp))
+
+  #running the loading data function (take some time to import if big file as input)
+  data_loaded_rcp[[rcp]] <- load_data(
+    mosquito_path = mosquito_path_rcp,
+    temperature_path = temp_path_rcp,
+    bird_path = bird_path
+  )
+  
+  #applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for each RCP scenario
+  r0_raster_rcp[[rcp]] <- compute_R0_raster(
+    mosquito_adults = data_loaded_rcp[[rcp]]$mosquito,
+    temp_raster = data_loaded_rcp[[rcp]]$temperature,
+    bird_raster = data_loaded_rcp[[rcp]]$bird
+  )
+  
+  #summarize in a list with $result, $sum, $avg on each RCP scenario
+  r0_summary_rcp[[rcp]] <- summarise_R0(r0_raster_rcp[[rcp]])
+  
+  #type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
+  plot_summary_R0(
+    r0_summary_rcp[[rcp]],
+    years_range = years_range_rcp,
+    type = "avg",
+    output_path = paste0(output_dir, "R0_summary_", rcp, ".png")
+  )
+}
