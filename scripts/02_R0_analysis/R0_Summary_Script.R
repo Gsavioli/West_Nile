@@ -30,20 +30,28 @@ output_dir <- "output/02_R0_analysis/"
 years_range <- "2004-2023"
 
 #running the loading data function (take some time to import if big file as input)
-data_loaded_04_23 <- load_data(mosquito_path, temp_path, bird_path)
+data_loaded_04_23 <- load_data(mosquito_path, 
+                               temp_path, 
+                               bird_path)
 
 #applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for current period
-R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, data_loaded_04_23$temperature, data_loaded_04_23$bird)
+R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, 
+                                     data_loaded_04_23$temperature, 
+                                     data_loaded_04_23$bird)
 
 #summarize in a list with $result, $sum, $avg on current period
 R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 
 #type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
-plot_summary_R0(R0_summary_04_23, years_range, type = "avg", output_path = paste0(output_dir, "R0_summary_04_23.png"))
+plot_summary_R0(R0_summary_04_23, 
+                years_range, 
+                type = "avg", 
+                output_path = paste0(output_dir, "R0_summary_04_23.png"))
 
 
 
 # --- future period inputs (2030-2039 RCP scenarios) ---
+#setting the three RCPs to extract afterwards corresponding input mosquito and temperature files
 rcp_scenarios <- c("RCP26", "RCP45", "RCP85")
 years_range_rcp <- "2030-2039"
 
