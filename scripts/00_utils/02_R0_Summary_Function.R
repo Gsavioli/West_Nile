@@ -1,31 +1,21 @@
-#Information----
+# ------------------------------------------------------------------------------
+# Script:     R0 Risk Map for West Nile Virus (WNV)
+# Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
+# Date:       May 2025
+# Description:
+#   - Computes the basic reproduction number (R0) for WNV at pixel level
+#   - Aggregates results to summary risk maps by geographic location (commune/canton)
+#   - Designed for reproducible analysis using modular functions
+# ------------------------------------------------------------------------------
 
-#Title: "Script3-R0 Risk map"
-#Author: Reda Zahri, Giulia Savioli & Lilian Goepp 
-#Date: May 2025
 
-##Goals----
-# Create a raster with the values of R0 per pixel per day, as a start of many other analysis
-# To create a risk map of cantons for West Nile Virus, based on R0
-# table summary (as csv) with these risk values per commune/gemeinde
-# Everything should be written as function, to make it more reproducible
-
-##Data Sources----
+##Data Sources
 #equations for R0 and temperature dependent variable from Di Pol et al. 2022
 
-#rm(list = ls())
-#gc()
+rm(list = ls())
+gc()
 
-#Install packages----
-#install.packages("terra")
-#install.packages("ggplot2")
-#install.packages("future")
-#install.packages("lubridate")
-#install.packages("sf")
-#install.packages("magick")
-#install.packages("exactextractor")
-#install.packages("dplyr")
-
+#Improting modules
 library(terra)
 library(ggplot2)
 library(future)
@@ -36,11 +26,11 @@ library(exactextractr)
 library(dplyr)
 
 #setting the working directory with all necessary files to import
-#setwd("~/Uni/Master/Fourth Semester/Master Thesis/Code/Data")
+setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
 
 
 ### LOADING THE DATA ####
-load_data <- function(mosquito_path, temperature_path, bird_path, mosquito_start_date, start_date, end_date) {
+load_data <- function(mosquito_path, temperature_path, bird_path) {
   
   #Load all the necessary data for R0 calculation
   #Mosquito/Temperature/Bird path must be written as local path of the computer between ''
@@ -51,18 +41,7 @@ load_data <- function(mosquito_path, temperature_path, bird_path, mosquito_start
   #importing the corresponding raster
   mosquito <- rast(mosquito_path)
   bird <- rast(bird_path)
-  temperature <- readRDS(temperature_path)
-  
-  mosquito_adults<-mosquito[[which(grepl("adult",names(mosquito))&!grepl("diap",names(mosquito)))]]
-  
-  start_date <- as.Date(start_date) 
-  end_date <- as.Date(end_date)
-  mosquito_start_date <- as.Date(mosquito_start_date)
-  
-  all_dates <- seq(mosquito_start_date, by = "day", length.out = nlyr(mosquito_adults))
-  target_indices <- which(all_dates >= start_date & all_dates <= end_date)
-  
-  mosquito_adults_selected <- mosquito_adults[[target_indices]]
+  temperature <- rast(temperature_path)
   
   return(list(mosquito = mosquito_adults_selected, temperature = temperature, bird = bird))
 }
