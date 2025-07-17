@@ -47,8 +47,9 @@ diff_raster_04_23 <- diff_sum_r0_last_bins(raster_last_bin = R0_bins_04_23$raste
                                            dates_of_second_last_bin = R0_bins_04_23$dates_second_last_bin ) #here 2 bins (2004-2013) - (2014-2023)
 # plotting the results, 
 plot_diff_raster(diff_raster_04_23, 
-                 title = "Diff of avg number of days for which R0 ≥ 1 per year in each 10years interval : \n(2023-2014) vs (2013-2004)",
-                 output_path = paste0(output_dir, "figures/", "R0_avg_diff_23_14_vs_13_04.png"))
+                 title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004)",
+                 output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_23_14_vs_13_04.png"
+                 ))
 
 
 ###computing the diff result per cantons and communes
@@ -60,13 +61,13 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 diff_canton <- diff_sum_by_location(cantons_path, diff_raster_04_23)
 diff_communes <- diff_sum_by_location(communes_path, diff_raster_04_23)
 
-#plotting and saving
+#plotting and saving at municipality level
 plot_diff_raster_by_location(diff_canton, 
-                             title = "Comparing 2004-2013 vs 2014-2023 per canton",
-                             output_path = paste0(output_dir, "figures/", "R0_avg_diff_23_14_vs_13_04_Canton.png"))
+                             title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Canton's level",
+                             output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_23_14_vs_13_04_Canton.png"))
 plot_diff_raster_by_location(diff_communes, 
-                             title = "Comparing 2004-2013 vs 2014-2023 per commune",
-                             output_path = paste0(output_dir, "figures/", "R0_avg_diff_23_14_vs_13_04_Commune.png"))
+                             title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Communes's level",
+                             output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_23_14_vs_13_04_Commune.png"))
 
 
 
@@ -82,7 +83,10 @@ rcp_scenarios <- c("RCP26", "RCP45", "RCP85")
 #create lists to stacks the results
 R0_per_day_rcp <- list()
 diff_raster_rcp <- list()
+diff_canton_rcp <- list()
+diff_communes_rcp <- list()
 
+#applying a for loop for each rcp scenario
 for (rcp in rcp_scenarios) {
   #Load the raster respectively to the RCP scenario
   R0_per_day_rcp[[rcp]] <- rast(paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"))
@@ -96,7 +100,20 @@ for (rcp in rcp_scenarios) {
   #Save the figure
   plot_diff_raster(diff_raster_rcp[[rcp]],
                    title = paste0("Diff of avg number of days for which R0 ≥ 1 per year in each bin : \n", rcp, " (2039-2030) vs (2023-2014)"),
-                   output_path = paste0(output_dir, "figures/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"))
+                   output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"))
+  
+  #doing the analysis per municipality
+  diff_canton_rcp[[rcp]] <- diff_sum_by_location(cantons_path, diff_raster_rcp[[rcp]])
+  diff_communes_rcp[[rcp]] <- diff_sum_by_location(communes_path, diff_raster_rcp[[rcp]])
+  
+  #plotting and saving at municipality level
+  plot_diff_raster_by_location(diff_canton_rcp[[rcp]], 
+                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Canton's level for ", rcp, " scenario"),
+                               output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_23_14_vs_13_04_", rcp, "_Canton.png"))
+  plot_diff_raster_by_location(diff_communes_rcp[[rcp]], 
+                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Commune's level for ", rcp, " scenario"),
+                               output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_23_14_vs_13_04_", rcp, "_Commune.png"))
+  
 }
 
 
@@ -109,26 +126,24 @@ R0_per_year_04_23 <- sum_r0_per_year(R0_per_day_04_23, dates)
 # Doing the linear regression
 trend_stats_04_23 <- calculate_trend_stats(R0_per_year_04_23)
 # plotting only the slope of linear regression
-plot_raster(trend_stats_04_23$slope,
-            title = "Trend of number of day for which R0 ≥ 1 per year (2023-2004)",
-            output_path = paste0(output_dir, "figures/", "R0_trends_04_23.png"))
+plot_trend_raster(trend_stats_04_23$slope,
+            title = "Trend of the number of day for which R0 ≥ 1 per year (2023-2004)",
+            output_path = paste0(output_dir, "figures/trend/", "R0_trends_04_23.png"))
 
+# Analyzing the yearly trend per municipality
+# Apply to function to summary it per location
+commune_trend <- R0_trend_by_location(communes_path, trend_stats_04_23)
+canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
 
+#visualize the trend (i.e. the slope of the linear regression)
+plot_trend_by_location(commune_trend, 
+                       years_range = years_range, 
+                       type = "slope",
+                       location_type = "commune",
+                       output_path = paste0(output_dir, "figures/trend/", "R0_trends_04_23_Commune.png"))
 
-
-# --- future period inputs (2030-2039 RCP scenarios) ---
-# Create list for stacking results
-R0_per_year_rcp <- list()
-trend_stats_rcp <- list()
-
-#but not enough good outputs too short period of time with too low variation
-for (rcp in rcp_scenarios) {
-  #stacking the sum of R0 per year for each RCP
-  R0_per_year_rcp[[rcp]] <- sum_r0_per_year(R0_per_day_rcp[[rcp]], dates_rcp)
-  
-  #doing the linear regression for each RCP
-  trend_stats_rcp[[rcp]] <- calculate_trend_stats(R0_per_year_rcp[[rcp]])
-  
-  # plotting only the slope of linear regression
-  plot_raster(trend_stats_rcp[[rcp]]$slope, title = paste0("Trend for ", rcp))
-}
+plot_trend_by_location(canton_trend, 
+                       years_range = years_range, 
+                       type = "slope",
+                       location_type = "canton",
+                       output_path = paste0(output_dir, "figures/trend/", "R0_trends_04_23_Canton.png"))

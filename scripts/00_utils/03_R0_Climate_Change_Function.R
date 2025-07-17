@@ -59,7 +59,7 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
   sum_last <- binary_sum_raster(raster_last_bin)
   sum_second_last <- binary_sum_raster(raster_second_last_bin)
   
-  # Normalize by the number of year in each bin
+  # Normalize by the number of year in each bin --> averaging by 10 years here
   nb_years_last <- as.numeric(difftime(max(dates_of_last_bin), min(dates_of_last_bin), units = "days")) / 365
   nb_years_second <- as.numeric(difftime(max(dates_of_second_last_bin), min(dates_of_second_last_bin), units = "days")) / 365
   
@@ -67,10 +67,33 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
   avg_last <- sum_last / nb_years_last
   avg_second <- sum_second_last / nb_years_second
   
-  # Normalize diff
+  # Normalized difference
   diff_normalized <- avg_last - avg_second
   
   return(diff_normalized)
+}
+
+### PLOTTING DIFF R0 ####
+plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
+  min_val <- min(values(diff_raster), na.rm = TRUE)
+  max_val <- max(values(diff_raster), na.rm = TRUE)
+  abs_max <- max(abs(min_val), abs(max_val))
+  
+  plt <- levelplot(
+    diff_raster,
+    margin = FALSE,
+    col.regions = colorRampPalette(c("blue", "grey", "red"))(100),
+    at = seq(-abs_max, abs_max, length.out = 101),
+    main = title
+  )
+  
+  if (!is.null(output_path)) {
+    png(output_path, width = 1200, height = 1000)
+    print(plt)
+    dev.off()
+  } else {
+    print(plt) #plot it locally if any output is specified
+  }
 }
 
 
@@ -97,49 +120,19 @@ diff_sum_by_location <- function(location_path, diff_raster){
 plot_diff_raster_by_location <- function(diff_location, output_path = NULL, title = NULL){
   plt <- ggplot(diff_location) +
     geom_sf(aes(fill = R0_diff)) +
-    scale_fill_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0) +
+    scale_fill_gradient2(low = "blue", mid = "grey", high = "red", midpoint = 0) +
     labs(title = title,
-         subtitle = "Comparison between the two last periods",
          fill = "Difference") +
     theme_minimal()
   
   if (!is.null(output_path)) {
-    png(output_path, width = 2000, height = 1800, res = 300)
+    png(output_path, width = 1200, height = 1000)
     print(plt)
     dev.off()
   } else {
     print(plt) #plot it locally if any output is specified
   }
 }
-  
-  
-
-
-### PLOTTING DIFF R0 ####
-plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
-  min_val <- min(values(diff_raster), na.rm = TRUE)
-  max_val <- max(values(diff_raster), na.rm = TRUE)
-  abs_max <- max(abs(min_val), abs(max_val))
-  
-  plt <- levelplot(
-    diff_raster,
-    margin = FALSE,
-    col.regions = colorRampPalette(c("blue", "grey", "red"))(100),
-    at = seq(-abs_max, abs_max, length.out = 101),
-    main = title
-  )
-  
-  if (!is.null(output_path)) {
-    png(output_path, width = 2000, height = 1800, res = 300)
-    print(plt)
-    dev.off()
-  } else {
-    print(plt) #plot it locally if any output is specified
-  }
-}
-#try to visualize the plot (if any output is given, it will just plot it on Rstudio)
-#plot_diff_raster(diff_raster_try, title = "Difference of R0 ≥ 1 sum per bin (2023-2017) vs (2017-2010)")
-
 
 
 ### ANALYZE PER YEAR ####
@@ -166,12 +159,6 @@ sum_r0_per_year <- function(raster_stack, dates) {
 }
 
 
-#trying to raster stack per year function
-#R0_per_day_10_23 <- rast("Outputs/Rasters/R0_result_2010_2023.nc")
-#dates <- seq(as.Date("2010-01-01"), as.Date("2023-12-31"), by = "day")
-#R0_per_year_try <- sum_r0_per_year(R0_per_day_10_23, dates)
-
-
 ### ANALYZE LINEAR TREND PER YEAR
 calculate_trend_stats <- function(r0_per_year_stack) {
   #extract the first and last year of the R0_per_year_stack object
@@ -195,7 +182,7 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 }
 
 # Plotting locally or saving it if output path is mentionned
-plot_raster <- function(raster_obj, title, output_path = NULL) {
+plot_trend_raster <- function(raster_obj, title, output_path = NULL) {
   # define symmetric color scale around 0
   max_abs_slope <- max(abs(terra::values(raster_obj)), na.rm = T)
   
@@ -214,7 +201,7 @@ plot_raster <- function(raster_obj, title, output_path = NULL) {
   )
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 300)
+    png(output_path, width = 1200, height = 1000)
     print(plt)
     dev.off()
   } else {
@@ -222,13 +209,85 @@ plot_raster <- function(raster_obj, title, output_path = NULL) {
   }
 }
 
-### try
-#trend_stats_try <- calculate_trend_stats(R0_per_year_try)
-#plotting only the slope of linear regression
-#plot_raster(trend_stats_try$slope,
-#            title = "Trend of number of R0 ≥ 1 per year (2010-2023)")
-#plotting the slope for pval < 0.05 
-#trend_signif_try <- mask(trend_stats_try$slope, trend_stats_try$pval < 0.05, maskvalue = NA)
-#plot_raster(trend_signif_try,
-#            title = "Signif trend of number of R0 ≥ 1 per year (2010-2023)")
+
+## Analyzing trend per canton/commune ##
+#computing the R0 trend per municipality
+R0_trend_by_location <- function(location_path, trend_result) {
+  # load the corresponding SHP file (communes or cantons) and reproject accordingly
+  locations <- st_read(location_path) %>%
+    st_make_valid() %>%
+    st_transform(crs = "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0")
+  
+  locations_vect <- vect(locations)
+  
+  # extract the layer slope/pval
+  slope_raster <- trend_result$slope
+  pval_raster <- trend_result$pval
+  
+  # extract the mean slope/pval for each entity of the SHP
+  slope_by_location <- extract(slope_raster, locations_vect, fun = mean, na.rm = TRUE)
+  pval_by_location <- extract(pval_raster, locations_vect, fun = mean, na.rm = TRUE)
+  
+  # merge the data with the SHP file to have values in each entity
+  trend_stats <- locations %>%
+    dplyr::mutate(
+      R0_slope = slope_by_location[, 2],  # la 2e colonne contient les moyennes
+      R0_pval = pval_by_location[, 2]
+    )
+  
+  return(trend_stats)
+}
+
+#plotting the R0 trend analysis per municipality
+plot_trend_by_location <- function(trend_stats, years_range, 
+                                      type = c("slope", "pval"), 
+                                      output_path = NULL,
+                                      location_type) {
+  type <- match.arg(type)
+  
+  if (type == "slope") {
+    plot_title <- paste0("Trend in R0 (slope) per ", location_type, " years ", years_range)
+    fill_var <- "R0_slope"
+    fill_label <- "Slope"
+    
+    # defining a scale where grey is centered at 0
+    max_abs <- max(abs(trend_stats[[fill_var]]), na.rm = TRUE)
+    color_limits <- c(-max_abs, max_abs)
+    
+    my_palette <- scale_fill_gradient2(
+      low = "blue",
+      mid = "grey",
+      high = "red",
+      midpoint = 0,
+      limits = color_limits,
+      name = fill_label
+    )
+    
+    p <- ggplot(trend_stats) +
+      geom_sf(aes_string(fill = fill_var)) +
+      my_palette +
+      labs(title = plot_title) +
+      theme_minimal()
+    
+  } else {  # type == "pval"
+    plot_title <- paste0("P-value of R0 trend per ", location_type, " years ", years_range)
+    fill_var <- "R0_pval"
+    fill_label <- "P-value"
+    
+    p <- ggplot(trend_stats) +
+      geom_sf(aes_string(fill = fill_var)) +
+      scale_fill_viridis_c(option = "plasma", direction = -1, name = fill_label) +
+      labs(title = plot_title) +
+      theme_minimal()
+  }
+  
+  if (!is.null(output_path)) {
+    png(output_path, width = 1200, height = 1000)
+    print(p)
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(p)
+  }
+}
 
