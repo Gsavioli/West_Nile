@@ -108,11 +108,11 @@ for (rcp in rcp_scenarios) {
   
   #plotting and saving at municipality level
   plot_diff_raster_by_location(diff_canton_rcp[[rcp]], 
-                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Canton's level for ", rcp, " scenario"),
-                               output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_23_14_vs_13_04_", rcp, "_Canton.png"))
+                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2039-2030) vs (2023-2014) \nAt Canton's level for ", rcp, " scenario"),
+                               output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Canton.png"))
   plot_diff_raster_by_location(diff_communes_rcp[[rcp]], 
-                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Commune's level for ", rcp, " scenario"),
-                               output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_23_14_vs_13_04_", rcp, "_Commune.png"))
+                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2039-2030) vs (2023-2014) \nAt Commune's level for ", rcp, " scenario"),
+                               output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Commune.png"))
   
 }
 
