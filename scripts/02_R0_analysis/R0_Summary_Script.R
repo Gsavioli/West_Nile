@@ -113,6 +113,10 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
 R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
 
+#saving into shp files
+st_write(R0_stats_by_commune_04_23, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
+st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp", delete_layer = TRUE)
+
 #plotting and saving the plots, for both cantons and communes
 plot_summary_by_location_R0(
   R0_stats_by_canton_04_23, "2004-2023", "avg", 

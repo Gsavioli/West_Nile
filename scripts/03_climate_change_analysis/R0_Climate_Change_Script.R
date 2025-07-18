@@ -14,6 +14,7 @@ library(exactextractr)
 library(dplyr)
 library(rasterVis)
 library(RColorBrewer)
+library(sf)
 
 #set working directory to project folder
 setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
@@ -60,6 +61,10 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 #computing
 diff_canton <- diff_sum_by_location(cantons_path, diff_raster_04_23)
 diff_communes <- diff_sum_by_location(communes_path, diff_raster_04_23)
+
+#saving into shp files
+st_write(diff_communes, "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp", delete_layer = TRUE)
+st_write(diff_canton, "output/03_climate_change_analysis/shapefiles/diff_canton_04_23.shp", delete_layer = TRUE)
 
 #plotting and saving at municipality level
 plot_diff_raster_by_location(diff_canton, 
@@ -136,6 +141,10 @@ plot_trend_raster(trend_stats_04_23$slope,
 # Apply to function to summary it per location
 commune_trend <- R0_trend_by_location(communes_path, trend_stats_04_23)
 canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
+
+#saving into shp files
+st_write(commune_trend, "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp", delete_layer = TRUE)
+st_write(diff_canton, "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp", delete_layer = TRUE)
 
 #visualize the trend (i.e. the slope of the linear regression)
 plot_trend_by_location(commune_trend, 

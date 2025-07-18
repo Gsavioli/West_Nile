@@ -79,7 +79,7 @@ summarise_R0 <- function(R0_raster, threshold = 1) {
   binary_R0 <- ifel(R0_raster >= threshold, 1, 0)
   #sum raster for all the days in your data
   sum_raster <- sum(binary_R0, na.rm = TRUE)
-  #average the sum of R0 with the total amount of years we have -> avg of the number of R0/day
+  #average the sum of R0 with the total amount of years we have -> avg of the number of days where R0>=1 per year
   avg_per_year <- sum_raster / round((nlyr(R0_raster) / 365))
   
   return(list(result = R0_raster, sum = sum_raster, avg = avg_per_year))
