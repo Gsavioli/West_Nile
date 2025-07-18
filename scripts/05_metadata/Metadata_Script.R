@@ -33,20 +33,20 @@ trend_sf   <- st_read(trend_path, quiet = TRUE)
 #data processing and merging 3 components
 summary_df <- summary_sf %>%
   st_drop_geometry() %>%
-  select(Canton_Name = NAME, R0_summary = R0_avg)  # adapt column name if needed
+  select(ID_Canton = KANTONSNUM, Canton_Name = NAME, R0_summary = R0_avg)  # adapt column name if needed
 
 diff_df <- diff_sf %>%
   st_drop_geometry() %>%
-  select(Canton_Name = NAME, R0_diff = R0_diff)
+  select(ID_Canton = KANTONSNUM, R0_diff = R0_diff)
 
 trend_df <- trend_sf %>%
   st_drop_geometry() %>%
-  select(Canton_Name = NAME, R0_trend = R0_slope)
+  select(ID_Canton = KANTONSNUM, R0_trend = R0_slope)
 
 #Merge into one metadata table
 metadata_canton <- summary_df %>%
-  left_join(diff_df, by = "Canton_Name") %>%
-  left_join(trend_df, by = "Canton_Name")
+  left_join(diff_df, by = "ID_Canton") %>%
+  left_join(trend_df, by = "ID_Canton")
 
 #Saving Canton's Metada
 output_excel <- "output/05_metadata/metadata_canton_2004_2023.xlsx"
