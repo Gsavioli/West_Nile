@@ -10,10 +10,6 @@
 ## Initialisation
 library(terra)
 library(ggplot2)
-library(future)
-library(lubridate)
-library(sf)
-library(magick)
 library(exactextractr)
 library(dplyr)
 library(rasterVis)
@@ -45,6 +41,10 @@ diff_raster_04_23 <- diff_sum_r0_last_bins(raster_last_bin = R0_bins_04_23$raste
                                            raster_second_last_bin = R0_bins_04_23$raster_second_last_bin,
                                            dates_of_last_bin = R0_bins_04_23$dates_last_bin, 
                                            dates_of_second_last_bin = R0_bins_04_23$dates_second_last_bin ) #here 2 bins (2004-2013) - (2014-2023)
+
+#saving diff raster for the historical period
+writeRaster(diff_raster_04_23, filename = "output/03_climate_change_analysis/rasters/diff_raster_04_23.tif", overwrite = TRUE)
+
 # plotting the results, 
 plot_diff_raster(diff_raster_04_23, 
                  title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004)",
@@ -96,6 +96,8 @@ for (rcp in rcp_scenarios) {
                                                   raster_second_last_bin = R0_bins_04_23$raster_last_bin,
                                                   dates_of_last_bin = dates_rcp,
                                                   dates_of_second_last_bin = R0_bins_04_23$dates_last_bin)
+  #saving the diff_rcp raster each time
+  writeRaster(diff_raster_rcp[[rcp]], filename = paste0("output/03_climate_change_analysis/rasters/diff_raster_", rcp, ".tif"), overwrite = TRUE)
   
   #Save the figure
   plot_diff_raster(diff_raster_rcp[[rcp]],
