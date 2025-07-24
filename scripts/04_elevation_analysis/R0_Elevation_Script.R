@@ -27,8 +27,7 @@ diff_raster_path <- "output/03_climate_change_analysis/rasters/diff_raster_04_23
 R0_diff_vs_elevation_04_23 <- R0_diff_vs_elevation(diff_raster_path, elevation_raster_path)
 
 #plotting the plot of R0 diff vs elevation and saving
-plot_R0_altitude(R0_diff_vs_elevation_04_23, 
-                 title = "Avg number of days per year where R0 ≥ 1 difference (2023-2014) - (2013-2004) \nvs Altitude (m)",
+plot_R0_altitude(R0_diff_vs_elevation_04_23,
                  output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_04_23.png"))
 
 

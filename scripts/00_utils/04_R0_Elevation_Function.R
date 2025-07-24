@@ -53,6 +53,7 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
     png(output_path, width = 1200, height = 1200, res=150)
     print(p)
     dev.off()
+    message("Plot saved to: ", output_path)
   } else {
     print(p)
   }
