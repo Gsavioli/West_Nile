@@ -52,8 +52,8 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 #type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
 plot_summary_R0(R0_summary_04_23, 
                 years_range, 
-                type = "avg", 
-                output_path = paste0(output_dir, "pixel/", "R0_summary_04_23.png"))
+                type = "avg",
+                output_path = paste0(output_dir, "figures/pixel/", "R0_summary_04_23.png"))
 
 
 
@@ -87,7 +87,7 @@ for (rcp in rcp_scenarios) {
     bird_raster = data_loaded_rcp[[rcp]]$bird
   )
   #saving each RCP raster
-  writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"))
+  writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"), overwrite = TRUE)
   
   #summarize in a list with $result, $sum, $avg on each RCP scenario
   R0_summary_rcp[[rcp]] <- summarise_R0(R0_raster_rcp[[rcp]])
@@ -97,7 +97,7 @@ for (rcp in rcp_scenarios) {
     R0_summary_rcp[[rcp]],
     years_range = years_range_rcp,
     type = "avg",
-    output_path = paste0(output_dir, "pixel/", "R0_summary_", rcp, ".png")
+    output_path = paste0(output_dir, "figures/pixel/", "R0_summary_", rcp, ".png")
   )
 }
 
@@ -119,13 +119,12 @@ st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_
 
 #plotting and saving the plots, for both cantons and communes
 plot_summary_by_location_R0(
-  R0_stats_by_canton_04_23, "2004-2023", "avg", 
-  output_path = paste0(output_dir, "cantons/","R0_summary_by_canton_04_23.png")
-)
+  R0_stats_by_canton_04_23, "2004-2023", type = "avg",
+  output_path = paste0(output_dir, "figures/cantons/","R0_summary_by_canton_04_23.png"))
 
 plot_summary_by_location_R0(
-  R0_stats_by_commune_04_23, "2004-2023", "avg", 
-  output_path = paste0(output_dir, "communes/","R0_summary_by_commune_04_23.png")
+  R0_stats_by_commune_04_23, "2004-2023", type ="avg", 
+  output_path = paste0(output_dir, "figures/communes/","R0_summary_by_commune_04_23.png")
 )
 
 
@@ -140,12 +139,12 @@ for (rcp in rcp_scenarios) {
   R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
   
   plot_summary_by_location_R0(
-    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, "avg", 
-    output_path = paste0(output_dir, "cantons/", "R0_summary_by_canton_", rcp, ".png")
+    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg", 
+    output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
   )
   
   plot_summary_by_location_R0(
-    R0_stats_by_commune_rcp[[rcp]], years_range_rcp, "avg", 
-    output_path = paste0(output_dir, "communes/", "R0_summary_by_commune_", rcp, ".png")
+    R0_stats_by_commune_rcp[[rcp]], years_range_rcp, type = "avg", 
+    output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }

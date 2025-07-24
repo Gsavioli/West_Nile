@@ -47,8 +47,7 @@ diff_raster_04_23 <- diff_sum_r0_last_bins(raster_last_bin = R0_bins_04_23$raste
 writeRaster(diff_raster_04_23, filename = "output/03_climate_change_analysis/rasters/diff_raster_04_23.tif", overwrite = TRUE)
 
 # plotting the results, 
-plot_diff_raster(diff_raster_04_23, 
-                 title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004)",
+plot_diff_raster(diff_raster_04_23,
                  output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_23_14_vs_13_04.png"
                  ))
 
@@ -68,10 +67,8 @@ st_write(diff_canton, "output/03_climate_change_analysis/shapefiles/diff_canton_
 
 #plotting and saving at municipality level
 plot_diff_raster_by_location(diff_canton, 
-                             title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Canton's level",
                              output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_23_14_vs_13_04_Canton.png"))
-plot_diff_raster_by_location(diff_communes, 
-                             title = "Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2023-2014) vs (2013-2004) \nAt Communes's level",
+plot_diff_raster_by_location(diff_communes,
                              output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_23_14_vs_13_04_Commune.png"))
 
 
@@ -106,7 +103,6 @@ for (rcp in rcp_scenarios) {
   
   #Save the figure
   plot_diff_raster(diff_raster_rcp[[rcp]],
-                   title = paste0("Diff of avg number of days for which R0 ≥ 1 per year in each bin : \n", rcp, " (2039-2030) vs (2023-2014)"),
                    output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"))
   
   #doing the analysis per municipality
@@ -114,11 +110,9 @@ for (rcp in rcp_scenarios) {
   diff_communes_rcp[[rcp]] <- diff_sum_by_location(communes_path, diff_raster_rcp[[rcp]])
   
   #plotting and saving at municipality level
-  plot_diff_raster_by_location(diff_canton_rcp[[rcp]], 
-                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2039-2030) vs (2023-2014) \nAt Canton's level for ", rcp, " scenario"),
+  plot_diff_raster_by_location(diff_canton_rcp[[rcp]],
                                output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Canton.png"))
   plot_diff_raster_by_location(diff_communes_rcp[[rcp]], 
-                               title = paste0("Difference of avg number of days for which R0 ≥ 1 per year in each 10-years interval : (2039-2030) vs (2023-2014) \nAt Commune's level for ", rcp, " scenario"),
                                output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Commune.png"))
   
 }
@@ -134,7 +128,6 @@ R0_per_year_04_23 <- sum_r0_per_year(R0_per_day_04_23, dates)
 trend_stats_04_23 <- calculate_trend_stats(R0_per_year_04_23)
 # plotting only the slope of linear regression
 plot_trend_raster(trend_stats_04_23$slope,
-            title = "Trend of the number of day for which R0 ≥ 1 per year (2023-2004)",
             output_path = paste0(output_dir, "figures/trend/", "R0_trends_04_23.png"))
 
 # Analyzing the yearly trend per municipality
@@ -144,7 +137,7 @@ canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
 
 #saving into shp files
 st_write(commune_trend, "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp", delete_layer = TRUE)
-st_write(diff_canton, "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp", delete_layer = TRUE)
+st_write(canton_trend, "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp", delete_layer = TRUE)
 
 #visualize the trend (i.e. the slope of the linear regression)
 plot_trend_by_location(commune_trend, 
