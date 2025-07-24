@@ -85,32 +85,42 @@ summarise_R0 <- function(R0_raster, threshold = 1) {
   return(list(result = R0_raster, sum = sum_raster, avg = avg_per_year))
 }
 
-plot_summary_R0 <- function(R0_summary, years_range, 
+plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
                             type = c("sum", "avg"), 
                             threshold = 1, 
                             output_path = NULL) {
   type <- match.arg(type)
   
-  #Select the type of plot and set the title accordingly
-  if (type == "sum") {
-    raster_to_plot <- R0_summary$sum
-    plot_title <- paste0("Number of days for which R0 ≥ ", threshold, ", years ", years_range)
-  } else if (type == "avg") {
-    raster_to_plot <- R0_summary$avg
-    plot_title <- paste0("Average number of days per year for which R0 ≥ ", threshold, ", years ", years_range)
-  }
+  # Sélection du raster à afficher
+  raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
   
-  #create the plot
+  # Définir les coupures fixes et la palette viridis
+  breaks <- seq(0, 180, length.out = 100)
+  viridis_cols <- viridis::viridis(length(breaks) - 1)
+  
+  plt <- rasterVis::levelplot(
+    raster_to_plot,
+    margin = FALSE,
+    main = list(label = plot_title, cex = 2),
+    col.regions = viridis_cols,
+    at = breaks,
+    colorkey = list(
+      labels = list(cex = 1),
+      width = 1.5,
+      height = 1
+    )
+  )
+  
+  # Sauvegarde ou affichage
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
-    plot(raster_to_plot, main = plot_title)
+    png(output_path, width = 1200, height = 1000, res = 200)
+    print(plt)
     dev.off()
     message("Plot saved to: ", output_path)
   } else {
-    plot(raster_to_plot, main = plot_title)
+    print(plt)
   }
 }
-
 #trying to summarise R0 raster
 #R0_raster <- compute_R0_raster(data_loaded_10_23$mosquito, data_loaded_10_23$temperature, data_loaded_10_23$bird)
 #R0_summary <- summarise_R0(R0_raster)
@@ -145,59 +155,34 @@ R0_summary_by_location <- function(location_path, R0_summary){
 
 
 #plotting the results per location
-plot_summary_by_location_R0 <- function(R0_stats, years_range, 
-                            type = c("sum", "avg"), 
-                            threshold = 1, 
-                            output_path = NULL) {
-  #for type, either choose "sum" or "avg" when running the function
+plot_summary_by_location_R0 <- function(R0_stats, years_range,
+                                        plot_title = "",
+                                        type = c("sum", "avg"), 
+                                        threshold = 1, 
+                                        output_path = NULL) {
   type <- match.arg(type)
   
-  #Select the type of plot and set the title accordingly
-  if (type == "sum") {
-    plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
-    #and plotting depending on the type of plot we want : either sum or avg
-    if (!is.null(output_path)) {
-      png(output_path, width = 1200, height = 1000)
-      print(
-        ggplot(R0_stats) +
-          geom_sf(aes(fill = R0_sum)) +
-          scale_fill_viridis_c() +
-          labs(title = plot_title, fill = "Total") +
-          theme_minimal()
-      )
-      dev.off()
-      message("Plot saved to: ", output_path)
-    } else {
-      ggplot(R0_stats) +
-        geom_sf(aes(fill = R0_sum)) +
-        scale_fill_viridis_c() +
-        labs(title = plot_title, fill = "Total") +
-        theme_minimal()
-    }
-  } else if (type == "avg") {
-    plot_title <- paste0("Mean annual number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
-    if (!is.null(output_path)) {
-      png(output_path, width = 1200, height = 1000)
-      print(
-        ggplot(R0_stats) +
-          geom_sf(aes(fill = R0_avg)) +
-          scale_fill_viridis_c() +
-          labs(title = plot_title, fill = "Mean") +
-          theme_minimal()
-      )
-      dev.off()
-      message("Plot saved to: ", output_path)
-    } else {
-      ggplot(R0_stats) +
-        geom_sf(aes(fill = R0_avg)) +
-        scale_fill_viridis_c() +
-        labs(title = plot_title, fill = "Mean") +
-        theme_minimal()
-    }
+  # Choix de la variable à représenter
+  fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
+  fill_label <- if (type == "sum") "Total" else "Mean"
+  
+  p <- ggplot(R0_stats) +
+    geom_sf(aes_string(fill = fill_var)) +
+    scale_fill_viridis_c(
+      option = "viridis",  # ou "magma", "plasma", etc.
+      limits = c(0, 160),  
+      na.value = "grey90"
+    ) +
+    labs(title = plot_title, fill = fill_label) +
+    theme_minimal()
+  
+  # Sauvegarde ou affichage
+  if (!is.null(output_path)) {
+    png(output_path, width = 1200, height = 1000, res = 200)
+    print(p)
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(p)
   }
 }
-
-
-### STILL TO DO IF NECESSARY !!! ###
-#summary (as csv) with these risk values per commune/gemeinde. Also to create
-#an animation of the the risk evolution per month.

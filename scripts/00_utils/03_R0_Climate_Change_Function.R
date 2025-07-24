@@ -74,28 +74,35 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 }
 
 ### PLOTTING DIFF R0 ####
-plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
-  min_val <- min(values(diff_raster), na.rm = TRUE)
-  max_val <- max(values(diff_raster), na.rm = TRUE)
-  abs_max <- max(abs(min_val), abs(max_val))
+plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
+  # Palette tricolore : bleu -> gris -> rouge
+  color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  plt <- levelplot(
+  # Échelle fixée de -150 à 150
+  breaks <- seq(-150, 150, length.out = 101)
+  
+  plt <- rasterVis::levelplot(
     diff_raster,
     margin = FALSE,
-    col.regions = colorRampPalette(c("blue", "grey", "red"))(100),
-    at = seq(-abs_max, abs_max, length.out = 101),
-    main = title
+    col.regions = color_palette,
+    at = breaks,
+    main = list(label = title, cex = 2),
+    colorkey = list(
+      labels = list(cex = 1),
+      width = 1.5,
+      height = 1
+    )
   )
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
+    png(output_path, width = 1200, height = 1000, res = 200)
     print(plt)
     dev.off()
+    message("Plot saved to: ", output_path)
   } else {
-    print(plt) #plot it locally if any output is specified
+    print(plt)  # Affiche localement si pas d'output_path
   }
 }
-
 
 ### Try to do it per location : either canton or commune
 diff_sum_by_location <- function(location_path, diff_raster){
@@ -117,24 +124,30 @@ diff_sum_by_location <- function(location_path, diff_raster){
 
 #function for plotting
 #create a function to plot R0-diff for each location
-plot_diff_raster_by_location <- function(diff_location, output_path = NULL, title = NULL){
+plot_diff_raster_by_location <- function(diff_location, output_path = NULL, title = NULL) {
   plt <- ggplot(diff_location) +
     geom_sf(aes(fill = R0_diff)) +
-    scale_fill_gradient2(low = "blue", mid = "grey", high = "red", midpoint = 0) +
-    labs(title = title,
-         fill = "Difference") +
+    scale_fill_gradient2(
+      low = "blue", mid = "grey", high = "red",
+      midpoint = 0,
+      limits = c(-60, 60),
+      oob = scales::squish
+    ) +
+    labs(
+      title = title,
+      fill = "Difference"
+    ) +
     theme_minimal()
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
+    png(output_path, width = 1200, height = 1000, res = 200)
     print(plt)
     dev.off()
+    message("Plot saved to: ", output_path)
   } else {
-    print(plt) #plot it locally if any output is specified
+    print(plt)
   }
 }
-
-
 ### ANALYZE PER YEAR ####
 ### First we stack the sum of R0 per year
 sum_r0_per_year <- function(raster_stack, dates) {
@@ -182,33 +195,38 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 }
 
 # Plotting locally or saving it if output path is mentionned
-plot_trend_raster <- function(raster_obj, title, output_path = NULL) {
-  # define symmetric color scale around 0
-  max_abs_slope <- max(abs(terra::values(raster_obj)), na.rm = T)
+plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
+  # Définir la palette centrée sur 0 : bleu (val. négatives), gris (0), rouge (val. positives)
+  my_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  # custom the palette (negative = blue, positive = red, 0 = grey)
-  my_palette <- colorRampPalette(c("blue","grey","red"))(100)
-  plt <- levelplot(
+  # Définir les coupures fixes
+  breaks <- seq(-4, 4, length.out = 101)
+  
+  # Création du plot
+  plt <- rasterVis::levelplot(
     raster_obj,
     margin = FALSE,
     col.regions = my_palette,
-    at = seq(-max_abs_slope, max_abs_slope, length.out = 101),
+    at = breaks,
     colorkey = list(
       space = "right",
-      labels = list(at = c(-max_abs_slope, 0, max_abs_slope), labels = c(paste0("-", round(max_abs_slope, 2)), "0", paste0("+", round(max_abs_slope, 2))))
+      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4")),
+      width = 1.5,
+      height = 1
     ),
-    main = title
+    main = list(label = title, cex = 1.5)
   )
   
+  # Sauvegarde ou affichage
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
+    png(output_path, width = 1200, height = 1000, res = 200)
     print(plt)
     dev.off()
+    message("Plot saved to: ", output_path)
   } else {
     print(plt)
   }
 }
-
 
 ## Analyzing trend per canton/commune ##
 #computing the R0 trend per municipality
@@ -240,20 +258,19 @@ R0_trend_by_location <- function(location_path, trend_result) {
 
 #plotting the R0 trend analysis per municipality
 plot_trend_by_location <- function(trend_stats, years_range, 
-                                      type = c("slope", "pval"), 
-                                      output_path = NULL,
-                                      location_type) {
+                                   title = "", 
+                                   type = c("slope", "pval"), 
+                                   output_path = NULL,
+                                   location_type) {
   type <- match.arg(type)
   
   if (type == "slope") {
-    plot_title <- paste0("Trend in R0 (slope) per ", location_type, " years ", years_range)
+    plot_title <- title
     fill_var <- "R0_slope"
     fill_label <- "Slope"
     
-    # defining a scale where grey is centered at 0
-    max_abs <- max(abs(trend_stats[[fill_var]]), na.rm = TRUE)
-    color_limits <- c(-max_abs, max_abs)
-    
+    # Palette symétrique centrée à 0
+    color_limits <- c(-4, 4)
     my_palette <- scale_fill_gradient2(
       low = "blue",
       mid = "grey",
@@ -270,7 +287,7 @@ plot_trend_by_location <- function(trend_stats, years_range,
       theme_minimal()
     
   } else {  # type == "pval"
-    plot_title <- paste0("P-value of R0 trend per ", location_type, " years ", years_range)
+    plot_title <- title
     fill_var <- "R0_pval"
     fill_label <- "P-value"
     
@@ -281,8 +298,9 @@ plot_trend_by_location <- function(trend_stats, years_range,
       theme_minimal()
   }
   
+  # Export ou affichage
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
+    png(output_path, width = 1200, height = 1000, res = 200)
     print(p)
     dev.off()
     message("Plot saved to: ", output_path)
@@ -290,4 +308,3 @@ plot_trend_by_location <- function(trend_stats, years_range,
     print(p)
   }
 }
-
