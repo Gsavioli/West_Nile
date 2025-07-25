@@ -1,5 +1,26 @@
-data/
-output/02_R0_analysis/rasters/
-output/02_R0_analysis/shapefiles
-output/03_climate_change_analysis/rasters/
-output/03_climate_change_analysis/shapefiles/
+# Avoid adding big size data files, but keep the folder
+data/processed/*
+!data/processed/.gitkeep
+
+data/raw/*
+!data/raw/.gitkeep
+
+output/02_R0_analysis/rasters/*
+!output/02_R0_analysis/rasters/.gitkeep
+
+output/02_R0_analysis/shapefiles/*
+!output/02_R0_analysis/shapefiles/.gitkeep
+
+output/03_climate_change_analysis/rasters/*
+!output/03_climate_change_analysis/rasters/.gitkeep
+
+output/03_climate_change_analysis/shapefiles/*
+!output/03_climate_change_analysis/shapefiles/.gitkeep
+
+# Avoid adding generated files by R
+.Rproj.user
+.Rhistory
+.RData
+
+# Avoid adding the installed packages
+renv/library/
