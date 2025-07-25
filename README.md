@@ -147,5 +147,11 @@ Each script writes intermediate results to the `output/` folder and uses the str
 - R0 rasters and figures in `output/02_R0_analysis/rasters/` and `output/02_R0_analysis/figures/` respectively
 - Climate scenario comparisons rasters, tables and figures in `output/03_climate_change_analysis/rasters/`, `output/03_climate_change_analysis/tables/` and `output/03_climate_change_analysis/figures/` respectively
 - Elevation analysis plots in `output/04_elevation_analysis/plots/`
-- Metadata tables with the various R0 values per municipality (either canton or commune) in `output/05_metadata`
+- Metadata tables with the various R0 values per municipality (either canton or commune) in `output/05_metadata/`
+
+## License
+This project is licensed under the MIT License.
+You are free to use, modify, and distribute this code for academic or commercial purposes, provided that proper credit is given.
+
+See the LICENSE file for details.
 
