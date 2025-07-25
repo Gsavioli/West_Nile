@@ -1,2 +1,102 @@
-# West_Nile
+# West Nile Virus Risk Modeling in Switzerland
 Repository for the project on West Nile risk-mapping for Switzerland (Savioli, Goepp, Zahri, Magouras).
+
+This repository contains the full pipeline used for modeling and analyzing the epidemic risk of West Nile Virus (WNV) in Switzerland based on climate data, mosquito abundance, bird population, and elevation. The analysis is structured into modular R scripts and produces both historical and climate projection-based insights.
+
+The structure of this repo is the following:
+West_Nile/
+|
+├── scripts/
+│   ├── 00_utils/                   # General functions and helpers
+│   ├── 01_data_processing/         # Loading and pre-processing input data
+│   ├── 02_R0_analysis/             # Calculation of R0 values from input data
+│   ├── 03_climate_change_analysis/ # Comparison of historical vs future scenarios
+│   ├── 04_elevation_analysis/      # Spatial correlation with elevation
+│   └── 05_metadata/                # Metadata preparation and summary
+│
+├── output/                         # Outputs of according R.script 
+│   ├── 02_R0_analysis/             
+│   ├── 03_climate_change_analysis/
+│   └── 04_elevation_analysis/
+│
+└── README.md                       # You're reading it!
+
+## Requirements
+This project uses **R (≥ 4.3)** and the following R packages:
+- `terra`, `sf`
+- `dplyr`
+- `ggplot2`, `rasterVis`, `RColorBrewer`
+- `lubridate`
+- `magick`
+- `future`
+- `exactextractr`
+- `openxlsx`
+
+You can install all required packages using the [`renv`](https://rstudio.github.io/renv/) method below for reproducibility.
+
+## Reproducible Environment Setup
+We use [`renv`](https://rstudio.github.io/renv/) to snapshot and restore the R environment.
+
+#### Step 1: Clone the repository
+To clone the repository, install git bash and clone the repository into one of your local folder.
+```bash
+cd <your folder>
+git clone https://github.com/<your-username>/West_Nile.git
+cd West_Nile
+```
+
+#### Step 2: Open the R project
+Open the folder in **RStudio**. Run this line in the R console to initialize the environment:
+```r
+install.packages("renv")
+renv::restore()
+```
+This will install all the packages required to run the scripts.
+
+---
+
+## Input Data
+**Input data (NetCDF, rasters, etc.) are not stored on GitHub** due to size limits. Please place your raw data in a separate `data/` folder **at the root** of the repository with this structure:
+
+```text
+data/
+│
+├── processed/
+│
+├── raw/
+│   ├── bird/
+│       ├── amsel.tif
+│       ├── elster.tif
+│       ├── haussperling.tif
+│       ├── nebelkrähe.tif
+│       └── stockente.tif
+│   ├── elevation/
+│       └── DHM200.asc
+│   ├── mosquito/
+│       ├── culex_2000_2023_modified_larvae_threshold0999.nc
+│       ├── culex_2025_2040_modified_larvae_threshold0999_RCP26.nc
+│       ├── culex_2025_2040_modified_larvae_threshold0999_RCP45.nc
+│       └── culex_2025_2040_modified_larvae_threshold0999_RCP85.nc
+│   ├── swiss_borders/
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.cpg
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.dbf
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.prj
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shx
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.cpg
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.dbf
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.prj
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp
+│       └── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shx
+│   ├── temperature/
+│       ├── CH2018_2030_2040_avgr_RCP26.nc
+│       ├── CH2018_2030_2040_avgr_RCP45.nc
+│       ├── CH2018_2030_2040_avgr_RCP85.nc
+│       ├── obs_temp_04_08.nc
+│       ├── obs_temp_09_13.nc
+│       ├── obs_temp_14_18.nc
+│       └── obs_temp_19_23.nc
+```
+Where the subfolder `processed/` will contain the pre-processed `raw/` data.
+
+Modify paths in `01_data_processing` scripts if your structure differs.
