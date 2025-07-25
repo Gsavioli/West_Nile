@@ -8,7 +8,7 @@ data/raw/*
 output/02_R0_analysis/rasters/*
 !output/02_R0_analysis/rasters/.gitkeep
 
-output/02_R0_analysis/shapefiles/*
+output/02_R0_analysisgit/shapefiles/*
 !output/02_R0_analysis/shapefiles/.gitkeep
 
 output/03_climate_change_analysis/rasters/*
