@@ -48,7 +48,7 @@ cd West_Nile
 ```
 
 #### Step 2: Open the R project
-Open the folder in **RStudio**. Run this line in the R console to initialize the environment:
+Open the `West_Nile.Rproj` project in **RStudio**. Run this line in the R console to initialize the environment:
 ```r
 install.packages("renv")
 renv::restore()
