@@ -72,14 +72,14 @@ data/
 │       ├── haussperling.tif
 │       ├── nebelkrähe.tif
 │       └── stockente.tif
-│   ├── elevation/
+├   ├── elevation/
 │       └── DHM200.asc
-│   ├── mosquito/
+├   ├── mosquito/
 │       ├── culex_2000_2023_modified_larvae_threshold0999.nc
 │       ├── culex_2025_2040_modified_larvae_threshold0999_RCP26.nc
 │       ├── culex_2025_2040_modified_larvae_threshold0999_RCP45.nc
 │       └── culex_2025_2040_modified_larvae_threshold0999_RCP85.nc
-│   ├── swiss_borders/
+├   ├── swiss_borders/
 │       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.cpg
 │       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.dbf
 │       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.prj
@@ -90,14 +90,14 @@ data/
 │       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.prj
 │       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp
 │       └── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shx
-│   ├── temperature/
+├   ├── temperature/
 │       ├── CH2018_2030_2040_avgr_RCP26.nc
 │       ├── CH2018_2030_2040_avgr_RCP45.nc
 │       ├── CH2018_2030_2040_avgr_RCP85.nc
 │       ├── obs_temp_04_08.nc
 │       ├── obs_temp_09_13.nc
 │       ├── obs_temp_14_18.nc
-│       └── obs_temp_19_23.nc
+└       └── obs_temp_19_23.nc
 ```
 Where the subfolder `processed/` will contain future the pre-processed `raw/` data ready for the data analysis step.
 
@@ -142,3 +142,10 @@ To run the full analysis pipeline, follow the numerical order of the script fold
    ```
 
 Each script writes intermediate results to the `output/` folder and uses the structure under `data/`.
+
+## Outputs
+- R0 rasters and figures in `output/02_R0_analysis/rasters/` and `output/02_R0_analysis/figures/` respectively
+- Climate scenario comparisons rasters, tables and figures in `output/03_climate_change_analysis/rasters/`, `output/03_climate_change_analysis/tables/` and `output/03_climate_change_analysis/figures/` respectively
+- Elevation analysis plots in `output/04_elevation_analysis/plots/`
+- Metadata tables with the various R0 values per municipality (either canton or commune) in `output/05_metadata`
+
