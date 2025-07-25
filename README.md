@@ -106,34 +106,39 @@ Modify paths in `01_data_processing` scripts if your structure differs.
 ## How to Run the Analysis
 To run the full analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
 
-1. Start with the utility functions:
+0. Start with the utility functions:
+*All the utility functions related to each steps, are called one to another in each script*
+
+1. Preprocess input data:
 
    ```r
-   source("scripts/00_utils/functions.R")
+   source("scripts/01_data_processing/Elevation_Extract.R")
+   source("scripts/01_data_processing/Mosquito_Extract.R")
+   source("scripts/01_data_processing/Temperatures_Extract.R")
    ```
 
-2. Preprocess input data:
+2. Compute R0 values:
 
    ```r
-   source("scripts/01_data_processing/preprocess_all.R")
+   source("scripts/02_R0_analysis/R0_Summary_Script.R")
    ```
 
-3. Compute R0 values:
+3. Analyze climate change impact:
 
    ```r
-   source("scripts/02_R0_analysis/run_R0_analysis.R")
+   source("scripts/03_climate_change_analysis/R0_Climate_Change_Script.R")
    ```
 
-4. Analyze climate change impact:
+4. Run elevation correlation:
 
    ```r
-   source("scripts/03_climate_change_analysis/compare_scenarios.R")
+   source("scripts/04_elevation_analysis/R0_Elevation_Script.R")
    ```
-
-5. Run elevation correlation:
+   
+5. Create metadata tables
 
    ```r
-   source("scripts/04_elevation_analysis/elevation_vs_R0.R")
+   source("scripts/04_elevation_analysis/Metadata_Script.R")
    ```
 
 Each script writes intermediate results to the `output/` folder and uses the structure under `data/`.
