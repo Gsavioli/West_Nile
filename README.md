@@ -43,7 +43,7 @@ We use [`renv`](https://rstudio.github.io/renv/) to snapshot and restore the R e
 To clone the repository, install git bash and clone the repository into one of your local folder.
 ```bash
 cd <your folder>
-git clone https://github.com/<your-username>/West_Nile.git
+git clone https://github.com/Gsavioli/West_Nile/.git
 cd West_Nile
 ```
 
@@ -99,6 +99,7 @@ data/
 │       ├── obs_temp_14_18.nc
 │       └── obs_temp_19_23.nc
 ```
-Where the subfolder `processed/` will contain the pre-processed `raw/` data.
+Where the subfolder `processed/` will contain future the pre-processed `raw/` data ready for the data analysis step.
 
 Modify paths in `01_data_processing` scripts if your structure differs.
+
