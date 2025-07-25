@@ -103,3 +103,37 @@ Where the subfolder `processed/` will contain future the pre-processed `raw/` da
 
 Modify paths in `01_data_processing` scripts if your structure differs.
 
+## How to Run the Analysis
+To run the full analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
+
+1. Start with the utility functions:
+
+   ```r
+   source("scripts/00_utils/functions.R")
+   ```
+
+2. Preprocess input data:
+
+   ```r
+   source("scripts/01_data_processing/preprocess_all.R")
+   ```
+
+3. Compute R0 values:
+
+   ```r
+   source("scripts/02_R0_analysis/run_R0_analysis.R")
+   ```
+
+4. Analyze climate change impact:
+
+   ```r
+   source("scripts/03_climate_change_analysis/compare_scenarios.R")
+   ```
+
+5. Run elevation correlation:
+
+   ```r
+   source("scripts/04_elevation_analysis/elevation_vs_R0.R")
+   ```
+
+Each script writes intermediate results to the `output/` folder and uses the structure under `data/`.
