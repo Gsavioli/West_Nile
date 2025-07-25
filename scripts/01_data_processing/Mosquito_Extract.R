@@ -1,7 +1,6 @@
 #### Master's thesis R code
 #### Reda Zahri 21.03.25
 #### Preprocessing of the mosquito abundance file
-rm(list=ls())
 
 #importing modules
 library(terra)
