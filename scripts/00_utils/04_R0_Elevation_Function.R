@@ -3,9 +3,8 @@
 # Authors:    Reda Zahri
 # Date:       July 2025
 # Description:
-#   - 
-#   - 
-#   - 
+#   - Create a dataframe for each pixel with its values : R0 diff and Elevation Value
+#   - Plot a Graph of R0 diff vs the Elevation Value
 # ------------------------------------------------------------------------------
 
 
@@ -46,11 +45,17 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
     x = "Elevation (m)",
     y = "R0 difference"
   ) +
-  theme_minimal()
+    coord_cartesian(xlim = c(0, 4000)) +
+    theme_minimal(base_size = 16) +  # Augmente la taille des textes
+    theme(
+      plot.title = element_text(size = 20, face = "bold", hjust = 0.5),
+      axis.title = element_text(size = 18),
+      axis.text = element_text(size = 14)
+    )
 
   # Sauvegarde ou affichage local
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1200, res=150)
+    png(output_path, width = 1200, height = 1200, res = 200)
     print(p)
     dev.off()
     message("Plot saved to: ", output_path)
@@ -58,3 +63,4 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
     print(p)
   }
 }
+

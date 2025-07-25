@@ -6,6 +6,15 @@
 #   - Compute and analyze the link between the R0 increase over the 2004-2023 period and the elevation
 # ------------------------------------------------------------------------------
 
+## Initialisation
+library(terra)
+library(ggplot2)
+library(exactextractr)
+library(dplyr)
+library(rasterVis)
+library(RColorBrewer)
+library(sf)
+
 #set working directory to project folder
 setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
 
@@ -49,7 +58,6 @@ for (rcp in rcp_scenarios) {
   
   #plotting
   plot_R0_altitude(R0_diff_vs_elevation_rcp[[rcp]], 
-                   title = paste0("Avg number of days per year where R0 ≥ 1 difference (2039-2030) - (2023-2014) \nvs Altitude (m) for the ", rcp, " scenario"),
                    output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_", rcp, ".png"))
 }
 
