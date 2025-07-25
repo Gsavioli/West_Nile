@@ -99,7 +99,7 @@ data/
 │       ├── obs_temp_14_18.nc
 └       └── obs_temp_19_23.nc
 ```
-Where the subfolder `processed/` will contain future the pre-processed `raw/` data ready for the data analysis step.
+Where the subfolder `processed/` will contain the future pre-processed `raw/` data ready for the data analysis step.
 
 Modify paths in `01_data_processing` scripts if your structure differs.
 
