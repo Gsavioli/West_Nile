@@ -4,6 +4,7 @@ Repository for the project on West Nile risk-mapping for Switzerland (Savioli, G
 This repository contains the full pipeline used for modeling and analyzing the epidemic risk of West Nile Virus (WNV) in Switzerland based on climate data, mosquito abundance, bird population, and elevation. The analysis is structured into modular R scripts and produces both historical and climate projection-based insights.
 
 The structure of this repo is the following:
+```
 West_Nile/
 |
 ├── scripts/
@@ -20,6 +21,7 @@ West_Nile/
 │   └── 04_elevation_analysis/
 │
 └── README.md                       # You're reading it!
+```
 
 ## Requirements
 This project uses **R (≥ 4.3)** and the following R packages:
