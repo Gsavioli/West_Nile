@@ -61,14 +61,24 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 diff_canton <- diff_sum_by_location(cantons_path, diff_raster_04_23)
 diff_communes <- diff_sum_by_location(communes_path, diff_raster_04_23)
 
+# Same here, we replace the 4 NaN's value for the Lausanne's commune with its Canton's avg value
+diff_communes_clean <- diff_communes %>%
+  dplyr::rowwise() %>%
+  dplyr::mutate(
+    R0_diff = ifelse(is.na(R0_diff),
+                    diff_canton$R0_diff[which(diff_canton$KANTONSNUM == KANTONSNUM)],
+                    R0_diff)
+  ) %>%
+  ungroup()
+
 #saving into shp files
-st_write(diff_communes, "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp", delete_layer = TRUE)
+st_write(diff_communes_clean, "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp", delete_layer = TRUE)
 st_write(diff_canton, "output/03_climate_change_analysis/shapefiles/diff_canton_04_23.shp", delete_layer = TRUE)
 
 #plotting and saving at municipality level
 plot_diff_raster_by_location(diff_canton, 
                              output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_23_14_vs_13_04_Canton.png"))
-plot_diff_raster_by_location(diff_communes,
+plot_diff_raster_by_location(diff_communes_clean,
                              output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_23_14_vs_13_04_Commune.png"))
 
 
@@ -87,6 +97,7 @@ R0_per_day_rcp <- list()
 diff_raster_rcp <- list()
 diff_canton_rcp <- list()
 diff_communes_rcp <- list()
+diff_communes_clean_rcp <- list()
 
 #applying a for loop for each rcp scenario
 for (rcp in rcp_scenarios) {
@@ -109,10 +120,19 @@ for (rcp in rcp_scenarios) {
   diff_canton_rcp[[rcp]] <- diff_sum_by_location(cantons_path, diff_raster_rcp[[rcp]])
   diff_communes_rcp[[rcp]] <- diff_sum_by_location(communes_path, diff_raster_rcp[[rcp]])
   
+  diff_communes_clean_rcp[[rcp]] <- diff_communes_rcp[[rcp]] %>%
+    dplyr::rowwise() %>%
+    dplyr::mutate(
+      R0_diff = ifelse(is.na(R0_diff),
+                       diff_canton_rcp[[rcp]]$R0_diff[which(diff_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+                       R0_diff)
+    ) %>%
+    ungroup()
+  
   #plotting and saving at municipality level
   plot_diff_raster_by_location(diff_canton_rcp[[rcp]],
                                output_path = paste0(output_dir, "figures/cantons/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Canton.png"))
-  plot_diff_raster_by_location(diff_communes_rcp[[rcp]], 
+  plot_diff_raster_by_location(diff_communes_clean_rcp[[rcp]], 
                                output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Commune.png"))
   
 }
@@ -135,12 +155,22 @@ plot_trend_raster(trend_stats_04_23$slope,
 commune_trend <- R0_trend_by_location(communes_path, trend_stats_04_23)
 canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
 
+# same here, we replace the 4 NaNs (out of 21000 communes) by the Canton's avg value
+commune_trend_clean <- commune_trend %>%
+  dplyr::rowwise() %>%
+  dplyr::mutate(
+    R0_slope = ifelse(is.na(R0_slope),
+                     canton_trend$R0_slope[which(canton_trend$KANTONSNUM == KANTONSNUM)],
+                     R0_slope)
+  ) %>%
+  ungroup()
+
 #saving into shp files
-st_write(commune_trend, "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp", delete_layer = TRUE)
+st_write(commune_trend_clean, "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp", delete_layer = TRUE)
 st_write(canton_trend, "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp", delete_layer = TRUE)
 
 #visualize the trend (i.e. the slope of the linear regression)
-plot_trend_by_location(commune_trend, 
+plot_trend_by_location(commune_trend_clean, 
                        years_range = years_range, 
                        type = "slope",
                        location_type = "commune",

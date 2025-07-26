@@ -170,7 +170,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
     geom_sf(aes_string(fill = fill_var)) +
     scale_fill_viridis_c(
       option = "viridis",  # ou "magma", "plasma", etc.
-      limits = c(0, 160),  
+      limits = c(0, 180),  
       na.value = "grey90"
     ) +
     labs(title = plot_title, fill = fill_label) +

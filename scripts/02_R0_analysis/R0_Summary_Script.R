@@ -113,8 +113,27 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
 R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
 
+# For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
+R0_communes_clean <- R0_stats_by_commune_04_23
+R0_cantons <- R0_stats_by_canton_04_23
+
+# Replace NaN values by the statistics of its Canton
+R0_communes_clean <- R0_communes_clean %>%
+  dplyr::rowwise() %>%
+  dplyr::mutate(
+    R0_sum = ifelse(is.na(R0_sum),
+                    R0_cantons$R0_sum[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
+                    R0_sum),
+    R0_avg = ifelse(is.na(R0_avg),
+                    R0_cantons$R0_avg[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
+                    R0_avg)
+  ) %>%
+  ungroup()
+
+
+
 #saving into shp files
-st_write(R0_stats_by_commune_04_23, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
+st_write(R0_communes_clean, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
 st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp", delete_layer = TRUE)
 
 #plotting and saving the plots, for both cantons and communes
@@ -123,20 +142,41 @@ plot_summary_by_location_R0(
   output_path = paste0(output_dir, "figures/cantons/","R0_summary_by_canton_04_23.png"))
 
 plot_summary_by_location_R0(
-  R0_stats_by_commune_04_23, "2004-2023", type ="avg", 
+  R0_communes_clean, "2004-2023", type ="avg", 
   output_path = paste0(output_dir, "figures/communes/","R0_summary_by_commune_04_23.png")
 )
+
+
+
+
 
 
 # --- future period inputs (2030-2039 RCP scenarios) ---
 #summarize by municipalities : either canton or communes
 R0_stats_by_canton_rcp <- list()
 R0_stats_by_commune_rcp <- list()
+R0_communes_clean_rcp <- list()
 
 #plotting and saving the plots, for both cantons and communes
 for (rcp in rcp_scenarios) {
   R0_stats_by_canton_rcp[[rcp]] <- R0_summary_by_location(cantons_path, R0_summary_rcp[[rcp]])
   R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
+  
+  # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
+  R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
+  
+  # Replace NaN values by the statistics of its Canton
+  R0_communes_clean[[rcp]] <- R0_communes_clean[[rcp]] %>%
+    dplyr::rowwise() %>%
+    dplyr::mutate(
+      R0_sum = ifelse(is.na(R0_sum),
+                      R0_stats_by_canton_rcp[[rcp]]$R0_sum[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+                      R0_sum),
+      R0_avg = ifelse(is.na(R0_avg),
+                      R0_stats_by_canton_rcp[[rcp]]$R0_avg[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+                      R0_avg)
+    ) %>%
+    ungroup()
   
   plot_summary_by_location_R0(
     R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg", 
@@ -144,7 +184,7 @@ for (rcp in rcp_scenarios) {
   )
   
   plot_summary_by_location_R0(
-    R0_stats_by_commune_rcp[[rcp]], years_range_rcp, type = "avg", 
+    R0_communes_clean[[rcp]], years_range_rcp, type = "avg", 
     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }
