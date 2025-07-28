@@ -115,6 +115,7 @@ To run the full analysis pipeline, follow the numerical order of the script fold
    source("scripts/01_data_processing/Elevation_Extract.R")
    source("scripts/01_data_processing/Mosquito_Extract.R")
    source("scripts/01_data_processing/Temperatures_Extract.R")
+      source("scripts/01_data_processing/Bird_Extract.R")
    ```
 
 2. Compute R0 values:
