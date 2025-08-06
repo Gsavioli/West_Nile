@@ -1,7 +1,7 @@
 # West Nile Virus Risk Modeling in Switzerland
-Repository for the project on West Nile risk-mapping for Switzerland (Savioli, Goepp, Zahri, Magouras).
+Repository for the project on West Nile Risk-Mapping for Switzerland (Savioli, Zahri,Goepp, Guélat, Magouras). Project timeline: 2024-2025.
 
-This repository contains the full pipeline used for modeling and analyzing the epidemic risk of West Nile Virus (WNV) in Switzerland based on climate data, mosquito abundance, bird population, and elevation. The analysis is structured into modular R scripts and produces both historical and climate projection-based insights.
+This repository contains the full pipeline used for modeling and analysing the epidemic risk of West Nile Virus (WNV) in Switzerland based on climate data, mosquito abundance, bird population, and elevation. The analysis is structured into modular R scripts and produces both historical and climate projection-based insights.
 
 The structure of this repo is the following:
 ```
@@ -15,7 +15,7 @@ West_Nile/
 │   ├── 04_elevation_analysis/      # Spatial correlation with elevation
 │   └── 05_metadata/                # Metadata preparation and summary
 │
-├── output/                         # Outputs of according R.script 
+├── output/                         # Outputs of corresponging R.script 
 │   ├── 02_R0_analysis/             
 │   ├── 03_climate_change_analysis/
 │   └── 04_elevation_analysis/
@@ -40,7 +40,7 @@ You can install all required packages using the [`renv`](https://rstudio.github.
 We use [`renv`](https://rstudio.github.io/renv/) to snapshot and restore the R environment.
 
 #### Step 1: Clone the repository
-To clone the repository, install git bash and clone the repository into one of your local folder.
+To clone the repository, install git bash and clone the repository into one of your local folders.
 ```bash
 cd <your folder>
 git clone https://github.com/Gsavioli/West_Nile/.git
@@ -107,7 +107,7 @@ Modify paths in `01_data_processing` scripts if your structure differs.
 To run the full analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
 
 0. Start with the utility functions:
-*All the utility functions related to each steps, are called one to another in each script*
+*All the utility functions related to each step, are called one to another in each script*
 
 1. Preprocess input data:
 
