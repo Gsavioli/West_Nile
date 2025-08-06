@@ -21,32 +21,32 @@ setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
 
 # Creating Metadata for the Canton ----------------------------
 #setting paths
-summary_path <- "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp"
-diff_path    <- "output/03_climate_change_analysis/shapefiles/diff_canton_04_23.shp"
-trend_path   <- "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp"
+summary_path_canton <- "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp"
+diff_path_canton    <- "output/03_climate_change_analysis/shapefiles/diff_canton_04_23.shp"
+trend_path_canton   <- "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp"
 
 # Importing 3 coponents
-summary_sf <- st_read(summary_path, quiet = TRUE)
-diff_sf    <- st_read(diff_path, quiet = TRUE)
-trend_sf   <- st_read(trend_path, quiet = TRUE)
+summary_sf_canton <- st_read(summary_path_canton, quiet = TRUE)
+diff_sf_canton    <- st_read(diff_path_canton, quiet = TRUE)
+trend_sf_canton   <- st_read(trend_path_canton, quiet = TRUE)
 
 #data processing and merging 3 components
-summary_df <- summary_sf %>%
+summary_df_canton <- summary_sf_canton %>%
   st_drop_geometry() %>%
   select(ID_Canton = KANTONSNUM, Canton_Name = NAME, R0_summary = R0_avg)  # adapt column name if needed
 
-diff_df <- diff_sf %>%
+diff_df_canton <- diff_sf_canton %>%
   st_drop_geometry() %>%
   select(ID_Canton = KANTONSNUM, R0_diff = R0_diff)
 
-trend_df <- trend_sf %>%
+trend_df_canton <- trend_sf_canton %>%
   st_drop_geometry() %>%
   select(ID_Canton = KANTONSNUM, R0_trend = R0_slope)
 
 #Merge into one metadata table
-metadata_canton <- summary_df %>%
-  left_join(diff_df, by = "ID_Canton") %>%
-  left_join(trend_df, by = "ID_Canton")
+metadata_canton <- summary_df_canton %>%
+  left_join(diff_df_canton, by = "ID_Canton") %>%
+  left_join(trend_df_canton, by = "ID_Canton")
 
 #Saving Canton's Metada
 output_excel <- "output/05_metadata/metadata_canton_2004_2023.xlsx"
@@ -55,32 +55,32 @@ write.xlsx(metadata_canton, output_excel)
 
 # Creating Metadata for the Communes ----------------------------
 #setting paths
-summary_path <- "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp"
-diff_path    <- "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp"
-trend_path   <- "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp"
+summary_path_commune <- "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp"
+diff_path_commune    <- "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp"
+trend_path_commune   <- "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp"
 
 # Importing 3 coponents
-summary_sf <- st_read(summary_path, quiet = TRUE)
-diff_sf    <- st_read(diff_path, quiet = TRUE)
-trend_sf   <- st_read(trend_path, quiet = TRUE)
+summary_sf_commune <- st_read(summary_path_commune, quiet = TRUE)
+diff_sf_commune    <- st_read(diff_path_commune, quiet = TRUE)
+trend_sf_commune   <- st_read(trend_path_commune, quiet = TRUE)
 
 #data processing and merging 3 components
-summary_df <- summary_sf %>%
+summary_df_commune <- summary_sf_commune %>%
   st_drop_geometry() %>%
-  select(ID_Commune = BFS_NUMMER, Commune_Name = NAME, R0_summary = R0_avg)  # adapt column name if needed
+  select(ID_Commune = BFS_NUMMER, Commune_Name = NAME, ID_Canton = KANTONSNUM, R0_summary = R0_avg)  # adapt column name if needed
 
-diff_df <- diff_sf %>%
+diff_df_commune <- diff_sf_commune %>%
   st_drop_geometry() %>%
   select(ID_Commune = BFS_NUMMER, R0_diff = R0_diff)
 
-trend_df <- trend_sf %>%
+trend_df_commune <- trend_sf_commune %>%
   st_drop_geometry() %>%
   select(ID_Commune = BFS_NUMMER, R0_trend = R0_slope)
 
 #Merge into one metadata table
-metadata_commune <- summary_df %>%
-  left_join(diff_df, by = "ID_Commune") %>%
-  left_join(trend_df, by = "ID_Commune")
+metadata_commune <- summary_df_commune %>%
+  left_join(diff_df_commune, by = "ID_Commune") %>%
+  left_join(trend_df_commune, by = "ID_Commune")
 
 # /!\Post-processing duplicates names in communes
 # --> can be from separated shapes from the same communes, various different communes with same name
