@@ -20,6 +20,10 @@ West_Nile/
 │   ├── 03_climate_change_analysis/
 │   └── 04_elevation_analysis/
 │
+├── License                         # License regulation for using and sharing this project
+│
+├── 
+│
 └── README.md                       # You're reading it!
 ```
 
