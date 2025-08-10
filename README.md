@@ -8,23 +8,23 @@ The structure of this repo is the following:
 West_Nile/
 |
 ├── scripts/
-│   ├── 00_utils/                   # General functions and helpers
-│   ├── 01_data_processing/         # Loading and pre-processing input data
-│   ├── 02_R0_analysis/             # Calculation of R0 values from input data
-│   ├── 03_climate_change_analysis/ # Comparison of historical vs future scenarios
-│   ├── 04_elevation_analysis/      # Spatial correlation with elevation
-│   └── 05_metadata/                # Metadata preparation and summary
+│   ├── 00_utils/                       # General functions and helpers
+│   ├── 01_data_processing/             # Loading and pre-processing input data
+│   ├── 02_R0_analysis/                 # Calculation of R0 values from input data
+│   ├── 03_climate_change_analysis/     # Comparison of historical vs future scenarios
+│   ├── 04_elevation_analysis/          # Spatial correlation with elevation
+│   └── 05_metadata/                    # Metadata preparation and summary
 │
-├── output/                         # Outputs of corresponging R.script 
+├── output/                             # Outputs of corresponging R.script 
 │   ├── 02_R0_analysis/             
 │   ├── 03_climate_change_analysis/
 │   └── 04_elevation_analysis/
 │
-├── License                         # License regulation for using and sharing this project
+├── License                             # License regulation for using and sharing this project
 │
-├── 
+├── .Rprofile/renv.lock/West_nile.Rproj # Files for reproducing R environment
 │
-└── README.md                       # You're reading it!
+└── README.md                           # You're reading it!
 ```
 
 ## Requirements
