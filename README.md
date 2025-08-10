@@ -20,9 +20,9 @@ West_Nile/
 │   ├── 03_climate_change_analysis/
 │   └── 04_elevation_analysis/
 │
-├── License                             # License regulation for using and sharing this project
+├── LICENSE                             # License regulation for using and sharing this project
 │
-├── .Rprofile/renv.lock/West_nile.Rproj # Files for reproducing R environment
+├── .Rprofile/renv.lock/West_Nile.Rproj # Files for reproducing R environment
 │
 └── README.md                           # You're reading it!
 ```
