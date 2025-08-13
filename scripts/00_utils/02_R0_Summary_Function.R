@@ -10,7 +10,7 @@
 
 
 ##Data Sources
-#equations for R0 and temperature dependent variables from Di Pol et al. 2022
+#equations for R0 and temperature dependent variable from Di Pol et al. 2022
 
 ### LOADING THE DATA ####
 load_data <- function(mosquito_path, temperature_path, bird_path) {
@@ -33,14 +33,13 @@ calc_R0_psi <- function(x, pb, rb){
   #create an object "valid" for all non-NaN or NA values
   valid <- !is.na(x) & !is.nan(x)
   
-  #calculate your temperature dependent variables based on the following
-  #equations (the equations and variables come from Di Pol et al 2022)
+  #calcualte your temperature dependent variables base on the following
+  #equations (the euqations and variables come from Di Pol et al 2022)
   
   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
   #Linear: f(T) = -qT + c - used for 1/mt
   #Brière: f(T) = qT(T-Tmin)*sqrt(Tmax-T) - used for bt, ct.
-  #where T is temperature data from temp_raster
-  
+  #T is temperature data from temp_raster
   at <- pmax(-6.74e-5 * (x - 8.72) * (x - 250.6), 0)
   bct <- pmax(1.03e-3 * x * (x - 14.02) * sqrt(pmax(34.76 - x, 0)), 0)
   mt <- pmax(1 / (-5.24 * x + 178.32), 0)
@@ -55,12 +54,11 @@ calc_R0_psi <- function(x, pb, rb){
 compute_R0_raster <- function(mosquito_adults, temp_raster, bird_raster, pb = 0.81, rb = 0.19, cores = 16) {
   #R0 = sqrt((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))   (from Di Pol et al 20222)
   
-  #to speed up the script, the equation is separated into two parts, first we do
+  #to speed up the script, the equation is separate into two parts, first we do
   #sqrt(M/B), and the rest we call R0_psi. R0 is the product of these two.
-
+  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
   ##sqrt(M/B)----
   #calculate sqrt(M/B), to be used in R0 equation; first, deal with negative bird values, and also values <1
-  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
   MB_ratio <- sqrt(mosquito_adults * invB)
   
   ##R0-psi----
@@ -87,13 +85,13 @@ summarise_R0 <- function(R0_raster, threshold = 1) {
   return(list(result = R0_raster, sum = sum_raster, avg = avg_per_year))
 }
 
-plot_summary_R0 <- function(R0_summary, years_range, 
+plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
                             type = c("sum", "avg"), 
                             threshold = 1, 
                             output_path = NULL) {
   type <- match.arg(type)
   
-  # select the raster to be displayed
+  # Select the raster to be displayed
   raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
   
   # Define the breaks and the viridis palette
@@ -113,17 +111,16 @@ plot_summary_R0 <- function(R0_summary, years_range,
     )
   )
   
-  # Save plot or display
+  # Save and display
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000)
-    plot(raster_to_plot, main = plot_title)
+    png(output_path, width = 1200, height = 1000, res = 200)
+    print(plt)
     dev.off()
     message("Plot saved to: ", output_path)
   } else {
-    plot(raster_to_plot, main = plot_title)
+    print(plt)
   }
 }
-
 #trying to summarise R0 raster
 #R0_raster <- compute_R0_raster(data_loaded_10_23$mosquito, data_loaded_10_23$temperature, data_loaded_10_23$bird)
 #R0_summary <- summarise_R0(R0_raster)
@@ -149,7 +146,7 @@ R0_summary_by_location <- function(location_path, R0_summary){
   #Join it to the name of the canton
   R0_stats <- locations %>%
     dplyr::mutate(
-      R0_sum = R0_sum_by_location[, 2],   # 2nd column = extracted value
+      R0_sum = R0_sum_by_location[, 2],   # 2e colonne = valeur extraite
       R0_avg = R0_avg_by_location[, 2]
     )
   
@@ -158,11 +155,11 @@ R0_summary_by_location <- function(location_path, R0_summary){
 
 
 #plotting the results per location
-plot_summary_by_location_R0 <- function(R0_stats, years_range, 
-                            type = c("sum", "avg"), 
-                            threshold = 1, 
-                            output_path = NULL) {
-  #for type, either choose "sum" or "avg" when running the function
+plot_summary_by_location_R0 <- function(R0_stats, years_range,
+                                        plot_title = "",
+                                        type = c("sum", "avg"), 
+                                        threshold = 1, 
+                                        output_path = NULL) {
   type <- match.arg(type)
   
   # Choose the variable to represent
@@ -172,14 +169,14 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   p <- ggplot(R0_stats) +
     geom_sf(aes_string(fill = fill_var)) +
     scale_fill_viridis_c(
-      option = "viridis",  # or "magma", "plasma", etc.
+      option = "viridis",  # ou "magma", "plasma", etc.
       limits = c(0, 180),  
       na.value = "grey90"
     ) +
     labs(title = plot_title, fill = fill_label) +
     theme_minimal()
   
-  # Save plot or display
+  # Save or display
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000, res = 200)
     print(p)
@@ -189,8 +186,3 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
     print(p)
   }
 }
-
-
-### STILL TO DO IF NECESSARY !!! ###
-#summary (as csv) with these risk values per commune/gemeinde. Also to create
-#an animation of the the risk evolution per month.

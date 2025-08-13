@@ -20,7 +20,8 @@ library(dplyr)
 #set working directory to project folder
 setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 
-terraOptions(memfrac = 0.1, memmax = 1, tempdir = "H:/")
+#to optimise memory usage:
+terraOptions(memfrac = 0.2, memmax = 2, tempdir = "H:/")# This limits usage to 20% of RAM and max 2GB.
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/02_R0_Summary_Function.R")
@@ -40,22 +41,25 @@ years_range <- "2004-2023"
 data_loaded_04_23 <- load_data(mosquito_path, 
                                temp_path, 
                                bird_path)
+gc()
 
 #applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for current period
 R0_raster_04_23 <- compute_R0_raster(data_loaded_04_23$mosquito, 
                                      data_loaded_04_23$temperature, 
                                      data_loaded_04_23$bird)
+gc()
+
 #Saving the raster
 writeRaster(R0_raster_04_23, filename = "output/02_R0_analysis/rasters/R0_per_day_04_23.tif", overwrite = TRUE)
 
 #summarize in a list with $result, $sum, $avg on current period
 R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 
-#type = "sum" or "avg" for plotting different plot, saving if output_path mentionned, otherwise only plotting
+#type = "sum" or "avg" for plotting different plot, saving if output_path mentioned, otherwise only plotting
 plot_summary_R0(R0_summary_04_23, 
                 years_range, 
-                type = "avg", 
-                output_path = paste0(output_dir, "pixel/", "R0_summary_04_23.png"))
+                type = "avg",
+                output_path = paste0(output_dir, "figures/pixel/", "R0_summary_04_23.png"))
 
 
 
@@ -89,7 +93,7 @@ for (rcp in rcp_scenarios) {
     bird_raster = data_loaded_rcp[[rcp]]$bird
   )
   #saving each RCP raster
-  writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"))
+  writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"), overwrite = TRUE)
   
   #summarize in a list with $result, $sum, $avg on each RCP scenario
   R0_summary_rcp[[rcp]] <- summarise_R0(R0_raster_rcp[[rcp]])
@@ -99,7 +103,7 @@ for (rcp in rcp_scenarios) {
     R0_summary_rcp[[rcp]],
     years_range = years_range_rcp,
     type = "avg",
-    output_path = paste0(output_dir, "pixel/", "R0_summary_", rcp, ".png")
+    output_path = paste0(output_dir, "figures/pixel/", "R0_summary_", rcp, ".png")
   )
 }
 
@@ -115,39 +119,110 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
 R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
 
+#Find any communes with missing values - this happened because of overlap issues with Lac Léman
+#First make a plot and then retrieve their names
+ggplot(R0_stats_by_commune_04_23) +
+  geom_sf(aes(fill = R0_sum)) +
+  scale_fill_viridis_c(na.value = "grey90") +  # NA as light grey
+  theme_minimal() +
+  labs(fill = "R0 sum", title = "R0 Sum by Commune (Missing as Grey)")
+
+missing_communes <- R0_stats_by_commune_04_23[is.na(R0_stats_by_commune_04_23$R0_sum), ]
+
+# Make an index of all communes that touch (all touching geometries)
+neighbor_idx <- st_touches(R0_stats_by_commune_04_23, R0_stats_by_commune_04_23)
+
+#create a new 'clean' raster, then use a loop to replace Na values with
+#the mean of the neighbouring communes.
+
+R0_communes_clean <- R0_stats_by_commune_04_23
+
+for (i in which(is.na(R0_stats_by_commune_04_23$R0_sum))) {
+  # Get touching communes (indices)
+  neighbors <- neighbor_idx[[i]]
+  # Remove neighbors with missing R0
+  valid_neighbors <- neighbors[!is.na(R0_stats_by_commune_04_23$R0_sum[neighbors])]
+  # Compute average values and assign
+  if (length(valid_neighbors) > 0) {
+    R0_communes_clean$R0_sum[i] <- mean(R0_stats_by_commune_04_23$R0_sum[valid_neighbors], na.rm = TRUE)
+    R0_communes_clean$R0_avg[i] <- mean(R0_stats_by_commune_04_23$R0_avg[valid_neighbors], na.rm = TRUE)
+  }
+}
+
+#NO LONGER USE THE FOLLOWING METHOD - if we approximate using the cantonal average, we risk underestimating the risk for the NA communes.
+
+# # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
+# R0_communes_clean <- R0_stats_by_commune_04_23
+# R0_cantons <- R0_stats_by_canton_04_23
+# 
+# # Replace NaN values by the statistics of its Canton
+# R0_communes_clean <- R0_communes_clean %>%
+#   dplyr::rowwise() %>%
+#   dplyr::mutate(
+#     R0_sum = ifelse(is.na(R0_sum),
+#                     R0_cantons$R0_sum[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
+#                     R0_sum),
+#     R0_avg = ifelse(is.na(R0_avg),
+#                     R0_cantons$R0_avg[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
+#                     R0_avg)
+#   ) %>%
+#   ungroup()
+# 
+
+
 #saving into shp files
-st_write(R0_stats_by_commune_04_23, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
+st_write(R0_communes_clean, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
 st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp", delete_layer = TRUE)
 
 #plotting and saving the plots, for both cantons and communes
 plot_summary_by_location_R0(
-  R0_stats_by_canton_04_23, "2004-2023", "avg", 
-  output_path = paste0(output_dir, "cantons/","R0_summary_by_canton_04_23.png")
-)
+  R0_stats_by_canton_04_23, "2004-2023", type = "avg",
+  output_path = paste0(output_dir, "figures/cantons/","R0_summary_by_canton_04_23.png"))
 
 plot_summary_by_location_R0(
-  R0_stats_by_commune_04_23, "2004-2023", "avg", 
-  output_path = paste0(output_dir, "communes/","R0_summary_by_commune_04_23.png")
+  R0_communes_clean, "2004-2023", type ="avg", 
+  output_path = paste0(output_dir, "figures/communes/","R0_summary_by_commune_04_23.png")
 )
+
+
+
+
 
 
 # --- future period inputs (2030-2039 RCP scenarios) ---
 #summarize by municipalities : either canton or communes
 R0_stats_by_canton_rcp <- list()
 R0_stats_by_commune_rcp <- list()
+R0_communes_clean_rcp <- list()
 
 #plotting and saving the plots, for both cantons and communes
 for (rcp in rcp_scenarios) {
   R0_stats_by_canton_rcp[[rcp]] <- R0_summary_by_location(cantons_path, R0_summary_rcp[[rcp]])
   R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
   
+  # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
+  R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
+  
+  # Replace NaN values by the statistics of its Canton
+  R0_communes_clean[[rcp]] <- R0_communes_clean[[rcp]] %>%
+    dplyr::rowwise() %>%
+    dplyr::mutate(
+      R0_sum = ifelse(is.na(R0_sum),
+                      R0_stats_by_canton_rcp[[rcp]]$R0_sum[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+                      R0_sum),
+      R0_avg = ifelse(is.na(R0_avg),
+                      R0_stats_by_canton_rcp[[rcp]]$R0_avg[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+                      R0_avg)
+    ) %>%
+    ungroup()
+  
   plot_summary_by_location_R0(
-    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, "avg", 
-    output_path = paste0(output_dir, "cantons/", "R0_summary_by_canton_", rcp, ".png")
+    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg", 
+    output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
   )
   
   plot_summary_by_location_R0(
-    R0_stats_by_commune_rcp[[rcp]], years_range_rcp, "avg", 
-    output_path = paste0(output_dir, "communes/", "R0_summary_by_commune_", rcp, ".png")
+    R0_communes_clean[[rcp]], years_range_rcp, type = "avg", 
+    output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }
