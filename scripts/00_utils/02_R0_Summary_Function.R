@@ -93,16 +93,6 @@ plot_summary_R0 <- function(R0_summary, years_range,
                             output_path = NULL) {
   type <- match.arg(type)
   
-  #Select the type of plot and set the title accordingly
-  if (type == "sum") {
-    raster_to_plot <- R0_summary$sum
-    plot_title <- paste0("Number of days for which R0 ≥ ", threshold, ", years ", years_range)
-  } else if (type == "avg") {
-    raster_to_plot <- R0_summary$avg
-    plot_title <- paste0("Average number of days per year for which R0 ≥ ", threshold, ", years ", years_range)
-  }
-  
-  #create the plot
   # select the raster to be displayed
   raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
   
@@ -175,48 +165,6 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   #for type, either choose "sum" or "avg" when running the function
   type <- match.arg(type)
   
-  #Select the type of plot and set the title accordingly
-  if (type == "sum") {
-    plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
-  #and plotting depending on the type of plot we want : either sum or avg
-    if (!is.null(output_path)) {
-      png(output_path, width = 1200, height = 1000)
-      print(
-        ggplot(R0_stats) +
-          geom_sf(aes(fill = R0_sum)) +
-          scale_fill_viridis_c() +
-          labs(title = plot_title, fill = "Total") +
-          theme_minimal()
-      )
-      dev.off()
-      message("Plot saved to: ", output_path)
-    } else {
-      ggplot(R0_stats) +
-        geom_sf(aes(fill = R0_sum)) +
-        scale_fill_viridis_c() +
-        labs(title = plot_title, fill = "Total") +
-        theme_minimal()
-    }
-  } else if (type == "avg") {
-    plot_title <- paste0("Mean annual number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
-    if (!is.null(output_path)) {
-      png(output_path, width = 1200, height = 1000)
-      print(
-        ggplot(R0_stats) +
-          geom_sf(aes(fill = R0_avg)) +
-          scale_fill_viridis_c() +
-          labs(title = plot_title, fill = "Mean") +
-          theme_minimal()
-      )
-      dev.off()
-      message("Plot saved to: ", output_path)
-    } else {
-      ggplot(R0_stats) +
-        geom_sf(aes(fill = R0_avg)) +
-        scale_fill_viridis_c() +
-        labs(title = plot_title, fill = "Mean") +
-        theme_minimal()
-    }
   # Choose the variable to represent
   fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
   fill_label <- if (type == "sum") "Total" else "Mean"
