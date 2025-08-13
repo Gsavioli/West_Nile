@@ -104,7 +104,11 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
     dev.off()
   } else {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     print(plt) #plot it locally if any output is specified
+=======
+    print(plt)  # Will display locally if no output_path
+>>>>>>> Stashed changes
 =======
     print(plt)  # Will display locally if no output_path
 >>>>>>> Stashed changes

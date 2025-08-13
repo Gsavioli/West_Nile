@@ -94,6 +94,7 @@ plot_summary_R0 <- function(R0_summary, years_range,
   type <- match.arg(type)
   
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     raster_to_plot <- R0_summary$sum
@@ -105,6 +106,8 @@ plot_summary_R0 <- function(R0_summary, years_range,
   
   #create the plot
 =======
+=======
+>>>>>>> Stashed changes
   # select the raster to be displayed
   raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
   
@@ -126,6 +129,9 @@ plot_summary_R0 <- function(R0_summary, years_range,
   )
   
   # Save plot or display
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000)
@@ -179,6 +185,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   type <- match.arg(type)
   
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
@@ -222,6 +229,8 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
         theme_minimal()
     }
 =======
+=======
+>>>>>>> Stashed changes
   # Choose the variable to represent
   fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
   fill_label <- if (type == "sum") "Total" else "Mean"
