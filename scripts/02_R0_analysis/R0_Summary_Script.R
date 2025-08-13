@@ -19,18 +19,8 @@ library(dplyr)
 
 #set working directory to project folder
 setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 
 terraOptions(memfrac = 0.1, memmax = 1, tempdir = "H:/")
-
->>>>>>> Stashed changes
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/02_R0_Summary_Function.R")

@@ -74,14 +74,6 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 }
 
 ### PLOTTING DIFF R0 ####
-<<<<<<< Updated upstream
-plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
-  min_val <- min(values(diff_raster), na.rm = TRUE)
-  max_val <- max(values(diff_raster), na.rm = TRUE)
-  abs_max <- max(abs(min_val), abs(max_val))
-  
-  plt <- levelplot(
-=======
 plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
   # Tricolour pallette : blue -> grey -> red
   color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
@@ -90,7 +82,6 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
   breaks <- seq(-150, 150, length.out = 101)
   
   plt <- rasterVis::levelplot(
->>>>>>> Stashed changes
     diff_raster,
     margin = FALSE,
     col.regions = colorRampPalette(c("blue", "grey", "red"))(100),
@@ -103,23 +94,7 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
     print(plt)
     dev.off()
   } else {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    print(plt) #plot it locally if any output is specified
-=======
     print(plt)  # Will display locally if no output_path
->>>>>>> Stashed changes
-=======
-    print(plt)  # Will display locally if no output_path
->>>>>>> Stashed changes
-=======
-    print(plt)  # Will display locally if no output_path
->>>>>>> Stashed changes
-=======
-    print(plt)  # Will display locally if no output_path
->>>>>>> Stashed changes
   }
 }
 
