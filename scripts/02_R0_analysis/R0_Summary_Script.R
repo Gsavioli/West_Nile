@@ -18,7 +18,7 @@ library(exactextractr)
 library(dplyr)
 
 #set working directory to project folder
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/02_R0_Summary_Function.R")
@@ -30,7 +30,7 @@ source("scripts/00_utils/02_R0_Summary_Function.R")
 #setting the appropriate path
 mosquito_path <- "data/processed/mosquito/mosquito_adults_2004_2023.nc"
 temp_path <- "data/processed/temperature/temperature_2004_2023.nc"
-bird_path <- "data/processed/bird/harmonised_bird.tif"
+bird_path <- "data/processed/birds/harmonised_bird.tif"
 output_dir <- "output/02_R0_analysis/"
 years_range <- "2004-2023"
 
@@ -70,7 +70,7 @@ R0_summary_rcp <- list()
 for (rcp in rcp_scenarios) {
   #dynamic path for input mosquito and temperature data 
   mosquito_path_rcp <- paste0("data/processed/mosquito/mosquito_adults_2030_2039_", rcp, ".nc")
-  temp_path_rcp <- paste0("data/processed/temperature/CH2018_2030_2040_avgr_", rcp, ".nc")
+  temp_path_rcp <- paste0("data/raw/climate/current_model/CH2018_2030_2040_avgr_", rcp, ".nc")
   print(c(mosquito_path_rcp, temp_path_rcp))
   
   #running the loading data function (take some time to import if big file as input)

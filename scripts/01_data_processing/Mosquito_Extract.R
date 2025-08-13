@@ -7,7 +7,7 @@ rm(list=ls())
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 
 #setting the path of the mosquito data
 mosquito_path <- "data/raw/mosquito/culex_2000_2023_modified_larvae_threshold0999.nc"
@@ -38,9 +38,9 @@ writeCDF(mosquito_adults_selected, "data/processed/mosquito/mosquito_adults_2004
 #automate the process in a for loop
 #setting the path of the mosquito data files
 rcp_files <- list(
-  RCP26 = "data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP26.nc",
-  RCP45 = "data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP45.nc",
-  RCP85 = "data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP85.nc"
+  RCP26 = "G:/VPHI/Epi/1 Projects/1 Projects current/145_West Nile CH (Savioli, Goepp, Magouras)/2.MODELLING/data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP26.nc",
+  RCP45 = "G:/VPHI/Epi/1 Projects/1 Projects current/145_West Nile CH (Savioli, Goepp, Magouras)/2.MODELLING/data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP45.nc",
+  RCP85 = "G:/VPHI/Epi/1 Projects/1 Projects current/145_West Nile CH (Savioli, Goepp, Magouras)/2.MODELLING/data/raw/mosquito/culex_2025_2040_modified_larvae_threshold0999_RCP85.nc"
 )
 
 #processing mosquito data for the period 2030-2039

@@ -7,14 +7,14 @@ rm(list=ls())
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 
 #Load the 200m elevation raster (.asc format)
 elev_200m <- rast("data/raw/elevation/DHM200.asc")
-crs(elev_200m) <- "EPSG:21781" #setting CRS from Swisstopo info : <<Système de coordonnées : MN03 NF02>>
+crs(elev_200m) <- "EPSG:21781" #setting CRS from Swisstopo info : <<Système de coordonnées : MN03 NF02, in English: LV03 LN02>>
 
 #Load the temperature raster (2km resolution)
-temp_2km <- rast("data/raw/temperature/CH2018_2030_2040_avgr_RCP26.nc")
+temp_2km <- rast("data/raw/climate/current_model/CH2018_2030_2040_avgr_RCP26.nc")
 
 #project the elev raster
 elev_200m_proj <- project(elev_200m, temp_2km)

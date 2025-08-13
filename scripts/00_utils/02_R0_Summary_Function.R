@@ -10,7 +10,7 @@
 
 
 ##Data Sources
-#equations for R0 and temperature dependent variable from Di Pol et al. 2022
+#equations for R0 and temperature dependent variables from Di Pol et al. 2022
 
 ### LOADING THE DATA ####
 load_data <- function(mosquito_path, temperature_path, bird_path) {
@@ -33,13 +33,14 @@ calc_R0_psi <- function(x, pb, rb){
   #create an object "valid" for all non-NaN or NA values
   valid <- !is.na(x) & !is.nan(x)
   
-  #calcualte your temperature dependent variables base on the following
-  #equations (the euqations and variables come from Di Pol et al 2022)
+  #calculate your temperature dependent variables based on the following
+  #equations (the equations and variables come from Di Pol et al 2022)
   
   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
   #Linear: f(T) = -qT + c - used for 1/mt
   #Brière: f(T) = qT(T-Tmin)*sqrt(Tmax-T) - used for bt, ct.
-  #T is temperature data from temp_raster
+  #where T is temperature data from temp_raster
+  
   at <- pmax(-6.74e-5 * (x - 8.72) * (x - 250.6), 0)
   bct <- pmax(1.03e-3 * x * (x - 14.02) * sqrt(pmax(34.76 - x, 0)), 0)
   mt <- pmax(1 / (-5.24 * x + 178.32), 0)
@@ -54,11 +55,12 @@ calc_R0_psi <- function(x, pb, rb){
 compute_R0_raster <- function(mosquito_adults, temp_raster, bird_raster, pb = 0.81, rb = 0.19, cores = 16) {
   #R0 = sqrt((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))   (from Di Pol et al 20222)
   
-  #to speed up the script, the equation is separate into two parts, first we do
+  #to speed up the script, the equation is separated into two parts, first we do
   #sqrt(M/B), and the rest we call R0_psi. R0 is the product of these two.
-  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
+
   ##sqrt(M/B)----
   #calculate sqrt(M/B), to be used in R0 equation; first, deal with negative bird values, and also values <1
+  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
   MB_ratio <- sqrt(mosquito_adults * invB)
   
   ##R0-psi----
@@ -91,6 +93,7 @@ plot_summary_R0 <- function(R0_summary, years_range,
                             output_path = NULL) {
   type <- match.arg(type)
   
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     raster_to_plot <- R0_summary$sum
@@ -101,6 +104,29 @@ plot_summary_R0 <- function(R0_summary, years_range,
   }
   
   #create the plot
+=======
+  # select the raster to be displayed
+  raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
+  
+  # Define the breaks and the viridis palette
+  breaks <- seq(0, 180, length.out = 100)
+  viridis_cols <- viridis::viridis(length(breaks) - 1)
+  
+  plt <- rasterVis::levelplot(
+    raster_to_plot,
+    margin = FALSE,
+    main = list(label = plot_title, cex = 2),
+    col.regions = viridis_cols,
+    at = breaks,
+    colorkey = list(
+      labels = list(cex = 1),
+      width = 1.5,
+      height = 1
+    )
+  )
+  
+  # Save plot or display
+>>>>>>> Stashed changes
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000)
     plot(raster_to_plot, main = plot_title)
@@ -136,7 +162,7 @@ R0_summary_by_location <- function(location_path, R0_summary){
   #Join it to the name of the canton
   R0_stats <- locations %>%
     dplyr::mutate(
-      R0_sum = R0_sum_by_location[, 2],   # 2e colonne = valeur extraite
+      R0_sum = R0_sum_by_location[, 2],   # 2nd column = extracted value
       R0_avg = R0_avg_by_location[, 2]
     )
   
@@ -152,6 +178,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   #for type, either choose "sum" or "avg" when running the function
   type <- match.arg(type)
   
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
@@ -194,6 +221,30 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
         labs(title = plot_title, fill = "Mean") +
         theme_minimal()
     }
+=======
+  # Choose the variable to represent
+  fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
+  fill_label <- if (type == "sum") "Total" else "Mean"
+  
+  p <- ggplot(R0_stats) +
+    geom_sf(aes_string(fill = fill_var)) +
+    scale_fill_viridis_c(
+      option = "viridis",  # or "magma", "plasma", etc.
+      limits = c(0, 180),  
+      na.value = "grey90"
+    ) +
+    labs(title = plot_title, fill = fill_label) +
+    theme_minimal()
+  
+  # Save plot or display
+  if (!is.null(output_path)) {
+    png(output_path, width = 1200, height = 1000, res = 200)
+    print(p)
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(p)
+>>>>>>> Stashed changes
   }
 }
 

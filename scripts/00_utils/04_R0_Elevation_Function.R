@@ -26,7 +26,7 @@ R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output
   valid_diff_R0_values <- diff_R0_values[valid_indices]
   valid_elevation_values <- elevation_values[valid_indices]
   
-  # Creating datframe before plotting
+  # Creating dataframe before plotting
   dataframe_R0_elevation <- data.frame(
     diff_R0_values = valid_diff_R0_values,
     elevation_values = valid_elevation_values
@@ -35,7 +35,7 @@ R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output
   return(dataframe_R0_elevation)
 }
 
-# Construire le plot
+# Build the plot
 plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
   #the dataframe must have two columns : one for the R0 diff between 2 bins, and one for the elevation of points
   p <- ggplot(dataframe, aes(x = elevation_values, y = diff_R0_values)) +
@@ -48,7 +48,7 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
   ) +
   theme_minimal()
 
-  # Sauvegarde ou affichage local
+  # Save or display locally
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1200, res=150)
     print(p)

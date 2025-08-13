@@ -20,7 +20,7 @@ split_in_equal_bins <- function(raster, dates) {
   bin_years <- total_years / n_bins
   bins <- list()
   
-  #creating pre-indexing for each 10-years interval
+  #creating pre-indexing for each 10-year interval
   for (i in 1:n_bins) {
     start_year <- unique_years[1] + (i - 1) * bin_years
     end_year <- start_year + bin_years - 1
@@ -46,7 +46,7 @@ split_in_equal_bins <- function(raster, dates) {
     dates_second_last_bin = second_last_bin_dates))
 }
 
-#binnarize for each period and/or interval and computing the sum of days for which R0 >= 1 per pixel
+#binarize for each period and/or interval and compute the sum of days for which R0 >= 1 per pixel
 binary_sum_raster <- function(raster_subset) {
   binary_raster <- raster_subset >= 1
   sum(binary_raster, na.rm = TRUE)
@@ -59,7 +59,7 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
   sum_last <- binary_sum_raster(raster_last_bin)
   sum_second_last <- binary_sum_raster(raster_second_last_bin)
   
-  # Normalize by the number of year in each bin --> averaging by 10 years here
+  # Normalize by the number of years in each bin --> averaging by 10 years here
   nb_years_last <- as.numeric(difftime(max(dates_of_last_bin), min(dates_of_last_bin), units = "days")) / 365
   nb_years_second <- as.numeric(difftime(max(dates_of_second_last_bin), min(dates_of_second_last_bin), units = "days")) / 365
   
@@ -74,12 +74,23 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 }
 
 ### PLOTTING DIFF R0 ####
+<<<<<<< Updated upstream
 plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
   min_val <- min(values(diff_raster), na.rm = TRUE)
   max_val <- max(values(diff_raster), na.rm = TRUE)
   abs_max <- max(abs(min_val), abs(max_val))
   
   plt <- levelplot(
+=======
+plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
+  # Tricolour pallette : blue -> grey -> red
+  color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
+  
+  # Fixed scale from -150 to 150
+  breaks <- seq(-150, 150, length.out = 101)
+  
+  plt <- rasterVis::levelplot(
+>>>>>>> Stashed changes
     diff_raster,
     margin = FALSE,
     col.regions = colorRampPalette(c("blue", "grey", "red"))(100),
@@ -92,7 +103,11 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = NULL) {
     print(plt)
     dev.off()
   } else {
+<<<<<<< Updated upstream
     print(plt) #plot it locally if any output is specified
+=======
+    print(plt)  # Will display locally if no output_path
+>>>>>>> Stashed changes
   }
 }
 

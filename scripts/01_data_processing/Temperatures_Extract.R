@@ -7,13 +7,13 @@ rm(list=ls())
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 
-#importing .nc temp files 
-files <- c("data/raw/temperature/obs_temp_04_08.nc", 
-           "data/raw/temperature/obs_temp_09_13.nc", 
-           "data/raw/temperature/obs_temp_14_18.nc", 
-           "data/raw/temperature/obs_temp_19_23.nc")
+#importing .nc temp files
+files <- c("data/raw/climate/current_model/obs_temp_04_08.nc", 
+           "data/raw/climate/current_model/obs_temp_09_13.nc", 
+           "data/raw/climate/current_model/obs_temp_14_18.nc", 
+           "data/raw/climate/current_model/obs_temp_19_23.nc")
 
 #importing every raster each at the same time
 rasters <- lapply(files, rast)
