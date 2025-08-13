@@ -95,6 +95,7 @@ plot_summary_R0 <- function(R0_summary, years_range,
   
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     raster_to_plot <- R0_summary$sum
@@ -106,6 +107,8 @@ plot_summary_R0 <- function(R0_summary, years_range,
   
   #create the plot
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
   # select the raster to be displayed
@@ -130,6 +133,9 @@ plot_summary_R0 <- function(R0_summary, years_range,
   
   # Save plot or display
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
@@ -186,6 +192,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   #Select the type of plot and set the title accordingly
   if (type == "sum") {
     plot_title <- paste0("Number of days for which R0 ≥ ", threshold, " per location, years ", years_range)
@@ -229,6 +236,8 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
         theme_minimal()
     }
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
   # Choose the variable to represent
