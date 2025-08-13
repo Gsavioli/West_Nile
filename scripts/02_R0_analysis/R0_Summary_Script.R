@@ -21,7 +21,10 @@ library(dplyr)
 setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile/")
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 
