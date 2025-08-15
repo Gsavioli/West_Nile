@@ -53,6 +53,8 @@ gc()
 writeRaster(R0_raster_04_23, filename = "output/02_R0_analysis/rasters/R0_per_day_04_23.tif", overwrite = TRUE)
 
 #summarize in a list with $result, $sum, $avg on current period
+##reminder - summarise_R0 function will binarise the R0 values, sum them across
+#all layers ($sum) and then provide an average per year ($avg) for each pixel
 R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 
 #type = "sum" or "avg" for plotting different plot, saving if output_path mentioned, otherwise only plotting
@@ -127,6 +129,7 @@ ggplot(R0_stats_by_commune_04_23) +
   labs(fill = "R0 sum", title = "R0 Sum by Commune (Missing as Grey)")
 
 missing_communes <- R0_stats_by_commune_04_23[is.na(R0_stats_by_commune_04_23$R0_sum), ]
+missing_communes$NAME
 
 #4 communes are missing data, due to overlap issues with Lac Léman. Therefore,
 # we instead assign them R0 summary values which are the average of the communes
@@ -151,7 +154,7 @@ for (i in which(is.na(R0_stats_by_commune_04_23$R0_sum))) {
   }
 }
 
-#No longer uses thism because by assigning the statistics of the canton, we probably underestimate the risk in the missing communes
+#No longer uses this because by assigning the statistics of the canton, we probably underestimate the risk in the missing communes
 #(all of which are at low altitude and therefore probably have quite a high risk)
 
 #Reda old script:
@@ -189,10 +192,6 @@ plot_summary_by_location_R0(
 )
 
 
-
-
-
-
 # --- future period inputs (2030-2039 RCP scenarios) ---
 #summarize by municipalities : either canton or communes
 R0_stats_by_canton_rcp <- list()
@@ -207,26 +206,52 @@ for (rcp in rcp_scenarios) {
   # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
   R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
   
-  # Replace NaN values by the statistics of its Canton
-  R0_communes_clean[[rcp]] <- R0_communes_clean[[rcp]] %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(
-      R0_sum = ifelse(is.na(R0_sum),
-                      R0_stats_by_canton_rcp[[rcp]]$R0_sum[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
-                      R0_sum),
-      R0_avg = ifelse(is.na(R0_avg),
-                      R0_stats_by_canton_rcp[[rcp]]$R0_avg[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
-                      R0_avg)
-    ) %>%
-    ungroup()
-  
+  #replce the na R0 values for the missing communes with mean value from the neighbouring communes
+  for (i in which(is.na(R0_communes_clean[[rcp]]$R0_sum))) {
+    # Get touching communes (indices)
+    neighbors <- neighbor_idx[[i]]
+    # Remove neighbours with missing R0
+    valid_neighbors <- neighbors[!is.na( R0_communes_clean[[rcp]]$R0_sum[neighbors])]
+    # Compute average values and assign
+    if (length(valid_neighbors) > 0) {
+      R0_communes_clean[[rcp]]$R0_sum[i] <- mean(R0_communes_clean[[rcp]]$R0_sum[valid_neighbors], na.rm = TRUE)
+      R0_communes_clean[[rcp]]$R0_avg[i] <- mean(R0_communes_clean[[rcp]]$R0_avg[valid_neighbors], na.rm = TRUE)
+    }
+  }
   plot_summary_by_location_R0(
-    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg", 
+    R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg",
     output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
   )
   
   plot_summary_by_location_R0(
-    R0_communes_clean[[rcp]], years_range_rcp, type = "avg", 
+    R0_communes_clean[[rcp]], years_range_rcp, type = "avg",
     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }
+  
+  
+#No longer uses this because by assigning the statistics of the canton, we probably underestimate the risk in the missing communes
+#(all of which are at low altitude and therefore probably have quite a high risk)
+#   # Replace NaN values by the statistics of its Canton
+#   R0_communes_clean[[rcp]] <- R0_communes_clean[[rcp]] %>%
+#     dplyr::rowwise() %>%
+#     dplyr::mutate(
+#       R0_sum = ifelse(is.na(R0_sum),
+#                       R0_stats_by_canton_rcp[[rcp]]$R0_sum[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+#                       R0_sum),
+#       R0_avg = ifelse(is.na(R0_avg),
+#                       R0_stats_by_canton_rcp[[rcp]]$R0_avg[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
+#                       R0_avg)
+#     ) %>%
+#     ungroup()
+#   
+#   plot_summary_by_location_R0(
+#     R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg",
+#     output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
+#   )
+# 
+#   plot_summary_by_location_R0(
+#     R0_communes_clean[[rcp]], years_range_rcp, type = "avg",
+#     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
+#   )
+# }
