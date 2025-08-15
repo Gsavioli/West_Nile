@@ -33,8 +33,8 @@ calc_R0_psi <- function(x, pb, rb){
   #create an object "valid" for all non-NaN or NA values
   valid <- !is.na(x) & !is.nan(x)
   
-  #calcualte your temperature dependent variables base on the following
-  #equations (the euqations and variables come from Di Pol et al 2022)
+  #calculate your temperature dependent variables base on the following
+  #equations (the equations and variables come from Di Pol et al 2022)
   
   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
   #Linear: f(T) = -qT + c - used for 1/mt
@@ -56,9 +56,11 @@ compute_R0_raster <- function(mosquito_adults, temp_raster, bird_raster, pb = 0.
   
   #to speed up the script, the equation is separate into two parts, first we do
   #sqrt(M/B), and the rest we call R0_psi. R0 is the product of these two.
-  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
+  
   ##sqrt(M/B)----
   #calculate sqrt(M/B), to be used in R0 equation; first, deal with negative bird values, and also values <1
+
+  invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
   MB_ratio <- sqrt(mosquito_adults * invB)
   
   ##R0-psi----
@@ -68,7 +70,7 @@ compute_R0_raster <- function(mosquito_adults, temp_raster, bird_raster, pb = 0.
   R0_psi <- app(temp_raster, fun = calc_R0_psi, cores = cores, pb = pb, rb = rb)
   # Finish calculating R0
   R0_result_raster <- R0_psi * MB_ratio
-  # reset to sequential (stops any remanining parallel workers)
+  # reset to sequential (stops any remaining parallel workers)
   plan(sequential)
   
   return(R0_result_raster)
@@ -91,10 +93,10 @@ plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
                             output_path = NULL) {
   type <- match.arg(type)
   
-  # Sélection du raster à afficher
+  # Select raster to display
   raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
   
-  # Définir les coupures fixes et la palette viridis
+  # Define the limits and colour palette (viridis)
   breaks <- seq(0, 180, length.out = 100)
   viridis_cols <- viridis::viridis(length(breaks) - 1)
   
@@ -111,7 +113,7 @@ plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
     )
   )
   
-  # Sauvegarde ou affichage
+  # Save or display
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000, res = 200)
     print(plt)
@@ -146,7 +148,7 @@ R0_summary_by_location <- function(location_path, R0_summary){
   #Join it to the name of the canton
   R0_stats <- locations %>%
     dplyr::mutate(
-      R0_sum = R0_sum_by_location[, 2],   # 2e colonne = valeur extraite
+      R0_sum = R0_sum_by_location[, 2],   # 2nd column = extracted value
       R0_avg = R0_avg_by_location[, 2]
     )
   
@@ -162,21 +164,21 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
                                         output_path = NULL) {
   type <- match.arg(type)
   
-  # Choix de la variable à représenter
+  # Select the variable to represent
   fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
   fill_label <- if (type == "sum") "Total" else "Mean"
   
   p <- ggplot(R0_stats) +
     geom_sf(aes_string(fill = fill_var)) +
     scale_fill_viridis_c(
-      option = "viridis",  # ou "magma", "plasma", etc.
+      option = "viridis",  # or "magma", "plasma", etc.
       limits = c(0, 180),  
       na.value = "grey90"
     ) +
     labs(title = plot_title, fill = fill_label) +
     theme_minimal()
   
-  # Sauvegarde ou affichage
+  # Save or display
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1000, res = 200)
     print(p)

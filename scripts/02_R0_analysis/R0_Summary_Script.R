@@ -18,7 +18,7 @@ library(exactextractr)
 library(dplyr)
 
 #set working directory to project folder
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 terraOptions(memfrac = 0.1, memmax = 1, tempdir = "H:/")
 
