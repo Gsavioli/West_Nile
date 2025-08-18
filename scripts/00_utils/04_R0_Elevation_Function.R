@@ -10,7 +10,7 @@
 
 
 ### Plotting R0 diff vs Elevation
-# Function to create a Dataframe linking for each pixel, its R0 diff value and the Elevation value
+# Function to create a dataframe linking for each pixel, its R0 diff value and the Elevation value
 R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output_path = NULL) {
   # Importing processed altitude
   elevation_2km <- rast(elevation_raster_path)
@@ -25,7 +25,7 @@ R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output
   valid_diff_R0_values <- diff_R0_values[valid_indices]
   valid_elevation_values <- elevation_values[valid_indices]
   
-  # Creating datframe before plotting
+  # Creating dataframe before plotting
   dataframe_R0_elevation <- data.frame(
     diff_R0_values = valid_diff_R0_values,
     elevation_values = valid_elevation_values
@@ -34,7 +34,7 @@ R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output
   return(dataframe_R0_elevation)
 }
 
-# Construire le plot
+# Create the plot
 plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
   #the dataframe must have two columns : one for the R0 diff between 2 bins, and one for the elevation of points
   p <- ggplot(dataframe, aes(x = elevation_values, y = diff_R0_values)) +
@@ -46,14 +46,14 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
     y = "R0 difference"
   ) +
     coord_cartesian(xlim = c(0, 4000)) +
-    theme_minimal(base_size = 16) +  # Augmente la taille des textes
+    theme_minimal(base_size = 16) +  # Increases test size
     theme(
       plot.title = element_text(size = 20, face = "bold", hjust = 0.5),
       axis.title = element_text(size = 18),
       axis.text = element_text(size = 14)
     )
 
-  # Sauvegarde ou affichage local
+  # Save or display locally
   if (!is.null(output_path)) {
     png(output_path, width = 1200, height = 1200, res = 200)
     print(p)
