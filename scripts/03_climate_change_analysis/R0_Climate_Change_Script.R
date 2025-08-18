@@ -17,7 +17,7 @@ library(RColorBrewer)
 library(sf)
 
 #set working directory to project folder
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/03_R0_Climate_Change_Function.R")
@@ -61,15 +61,37 @@ communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET
 diff_canton <- diff_sum_by_location(cantons_path, diff_raster_04_23)
 diff_communes <- diff_sum_by_location(communes_path, diff_raster_04_23)
 
-# Same here, we replace the 4 NaN's value for the Lausanne's commune with its Canton's avg value
-diff_communes_clean <- diff_communes %>%
-  dplyr::rowwise() %>%
-  dplyr::mutate(
-    R0_diff = ifelse(is.na(R0_diff),
-                    diff_canton$R0_diff[which(diff_canton$KANTONSNUM == KANTONSNUM)],
-                    R0_diff)
-  ) %>%
-  ungroup()
+#Check if all communes are valid (no missing values)
+ggplot(diff_communes) +
+  geom_sf(aes(fill = R0_diff)) +
+  scale_fill_viridis_c(na.value = "grey90") +  # NA as light grey
+  theme_minimal() +
+  labs(fill = "R0 sum", title = "R0 Sum by Commune (Missing as Grey)")
+
+missing_communes <- diff_communes[is.na(diff_communes$R0_diff), ]
+missing_communes$NAME
+
+#4 communes are missing data, due to overlap issues with Lac Léman. Therefore,
+# we instead assign them R0 summary values which are the average of the communes
+# that they border.
+
+# Index of touching geometries i.e. all communes that touch
+neighbor_idx <- st_touches(diff_communes, diff_communes)
+
+# Use loop to replace assign each missing commune the mean of its neighbours
+
+diff_communes_clean <- diff_communes
+
+for (i in which(is.na(diff_communes$R0_diff))) {
+  # Get touching communes (indices)
+  neighbors <- neighbor_idx[[i]]
+  # Remove neighbours with missing R0
+  valid_neighbors <- neighbors[!is.na(diff_communes$R0_diff[neighbors])]
+  # Compute average values and assign
+  if (length(valid_neighbors) > 0) {
+    diff_communes_clean$R0_diff[i] <- mean(diff_communes$R0_diff[valid_neighbors], na.rm = TRUE)
+    }
+}
 
 #saving into shp files
 st_write(diff_communes_clean, "output/03_climate_change_analysis/shapefiles/diff_commune_04_23.shp", delete_layer = TRUE)
@@ -116,18 +138,28 @@ for (rcp in rcp_scenarios) {
   plot_diff_raster(diff_raster_rcp[[rcp]],
                    output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"))
   
+
   #doing the analysis per municipality
   diff_canton_rcp[[rcp]] <- diff_sum_by_location(cantons_path, diff_raster_rcp[[rcp]])
   diff_communes_rcp[[rcp]] <- diff_sum_by_location(communes_path, diff_raster_rcp[[rcp]])
   
-  diff_communes_clean_rcp[[rcp]] <- diff_communes_rcp[[rcp]] %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(
-      R0_diff = ifelse(is.na(R0_diff),
-                       diff_canton_rcp[[rcp]]$R0_diff[which(diff_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
-                       R0_diff)
-    ) %>%
-    ungroup()
+  # Index of touching geometries i.e. all communes that touch
+  neighbor_idx <- st_touches(diff_communes_rcp[[rcp]], diff_communes_rcp[[rcp]])
+  
+  # Use loop to replace each missing commune the mean of its neighbours
+  
+  diff_communes_clean_rcp[[rcp]] <- diff_communes_rcp[[rcp]]
+  
+  for (i in which(is.na(diff_communes_clean_rcp[[rcp]]$R0_diff))) {
+    # Get touching communes (indices)
+    neighbors <- neighbor_idx[[i]]
+    # Remove neighbours with missing R0
+    valid_neighbors <- neighbors[!is.na(diff_communes_rcp[[rcp]]$R0_diff[neighbors])]
+    # Compute average values and assign
+    if (length(valid_neighbors) > 0) {
+      diff_communes_clean_rcp[[rcp]]$R0_diff[i] <- mean(diff_communes_rcp[[rcp]]$R0_diff[valid_neighbors], na.rm = TRUE)
+    }
+  }
   
   #plotting and saving at municipality level
   plot_diff_raster_by_location(diff_canton_rcp[[rcp]],
@@ -136,7 +168,6 @@ for (rcp in rcp_scenarios) {
                                output_path = paste0(output_dir, "figures/communes/", "R0_avg_diff_39_30_vs_23_14_", rcp, "_Commune.png"))
   
 }
-
 
 
 
@@ -155,15 +186,18 @@ plot_trend_raster(trend_stats_04_23$slope,
 commune_trend <- R0_trend_by_location(communes_path, trend_stats_04_23)
 canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
 
-# same here, we replace the 4 NaNs (out of 21000 communes) by the Canton's avg value
-commune_trend_clean <- commune_trend %>%
-  dplyr::rowwise() %>%
-  dplyr::mutate(
-    R0_slope = ifelse(is.na(R0_slope),
-                     canton_trend$R0_slope[which(canton_trend$KANTONSNUM == KANTONSNUM)],
-                     R0_slope)
-  ) %>%
-  ungroup()
+commune_trend_clean <- commune_trend
+
+for (i in which(is.na(commune_trend$R0_slope))) {
+  # Get touching communes (indices)
+  neighbors <- neighbor_idx[[i]]
+  # Remove neighbours with missing R0
+  valid_neighbors <- neighbors[!is.na(commune_trend$R0_slope[neighbors])]
+  # Compute average values and assign
+  if (length(valid_neighbors) > 0) {
+    commune_trend_clean$R0_slope[i] <- mean(commune_trend$R0_slope[valid_neighbors], na.rm = TRUE)
+  }
+}
 
 #saving into shp files
 st_write(commune_trend_clean, "output/03_climate_change_analysis/shapefiles/trend_commune_04_23.shp", delete_layer = TRUE)
