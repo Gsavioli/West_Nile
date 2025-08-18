@@ -203,7 +203,7 @@ for (rcp in rcp_scenarios) {
   R0_stats_by_canton_rcp[[rcp]] <- R0_summary_by_location(cantons_path, R0_summary_rcp[[rcp]])
   R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
   
-  # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
+  # For 4 communes (all in Vaud), we get NAs value because of overlap issues with Léman lake
   R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
   
   #replace the na R0 values for the missing communes with mean value from the neighbouring communes
