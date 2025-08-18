@@ -206,7 +206,7 @@ for (rcp in rcp_scenarios) {
   # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Léman lake
   R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
   
-  #replce the na R0 values for the missing communes with mean value from the neighbouring communes
+  #replace the na R0 values for the missing communes with mean value from the neighbouring communes
   for (i in which(is.na(R0_communes_clean[[rcp]]$R0_sum))) {
     # Get touching communes (indices)
     neighbors <- neighbor_idx[[i]]
