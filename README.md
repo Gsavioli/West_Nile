@@ -1,2 +1,162 @@
-# West_Nile
-Repository for the project on West Nile risk-mapping for Switzerland (Savioli, Goepp, Zahri, Magouras).
+# West Nile Virus Risk Modeling in Switzerland
+Repository for the project on West Nile Risk-Mapping for Switzerland (Savioli, Zahri,Goepp, Guélat, Magouras). Project timeline: 2024-2025.
+
+This repository contains the full pipeline used for modeling and analysing the epidemic risk of West Nile Virus (WNV) in Switzerland based on climate data, mosquito abundance, bird population, and elevation. The analysis is structured into modular R scripts and produces both historical and climate projection-based insights.
+
+The structure of this repo is the following:
+```
+West_Nile/
+|
+├── scripts/
+│   ├── 00_utils/                       # General functions and helpers
+│   ├── 01_data_processing/             # Loading and pre-processing input data
+│   ├── 02_R0_analysis/                 # Calculation of R0 values from input data
+│   ├── 03_climate_change_analysis/     # Comparison of historical vs future scenarios
+│   ├── 04_elevation_analysis/          # Spatial correlation with elevation
+│   └── 05_metadata/                    # Metadata preparation and summary
+│
+├── output/                             # Outputs of corresponging R.script 
+│   ├── 02_R0_analysis/             
+│   ├── 03_climate_change_analysis/
+│   └── 04_elevation_analysis/
+│
+├── LICENSE                             # License regulation for using and sharing this project
+│
+├── .Rprofile/renv.lock/West_Nile.Rproj # Files for reproducing R environment
+│
+└── README.md                           # You're reading it!
+```
+
+## Requirements
+This project uses **R (≥ 4.3)** and the following R packages:
+- `terra`, `sf`
+- `dplyr`
+- `ggplot2`, `rasterVis`, `RColorBrewer`
+- `lubridate`
+- `magick`
+- `future`
+- `exactextractr`
+- `openxlsx`
+
+You can install all required packages using the [`renv`](https://rstudio.github.io/renv/) method below for reproducibility.
+
+## Reproducible Environment Setup
+We use [`renv`](https://rstudio.github.io/renv/) to snapshot and restore the R environment.
+
+#### Step 1: Clone the repository
+To clone the repository, install git bash and clone the repository into one of your local folders.
+```bash
+cd <your folder>
+git clone https://github.com/Gsavioli/West_Nile/.git
+cd West_Nile
+```
+
+#### Step 2: Open the R project
+Open the `West_Nile.Rproj` project in **RStudio**. Run this line in the R console to initialize the environment:
+```r
+install.packages("renv")
+renv::restore()
+```
+This will install all the packages required to run the scripts.
+
+---
+
+## Input Data
+**Input data (NetCDF, rasters, etc.) are not stored on GitHub** due to size limits. Please place your raw data in a separate `data/` folder **at the root** of the repository with this structure:
+
+```text
+data/
+│
+├── processed/
+│
+├── raw/
+│   ├── bird/
+│       ├── amsel.tif
+│       ├── elster.tif
+│       ├── haussperling.tif
+│       ├── nebelkrähe.tif
+│       └── stockente.tif
+├   ├── elevation/
+│       └── DHM200.asc
+├   ├── mosquito/
+│       ├── culex_2000_2023_modified_larvae_threshold0999.nc
+│       ├── culex_2025_2040_modified_larvae_threshold0999_RCP26.nc
+│       ├── culex_2025_2040_modified_larvae_threshold0999_RCP45.nc
+│       └── culex_2025_2040_modified_larvae_threshold0999_RCP85.nc
+├   ├── swiss_borders/
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.cpg
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.dbf
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.prj
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp
+│       ├── swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shx
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.cpg
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.dbf
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.prj
+│       ├── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp
+│       └── swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shx
+├   ├── temperature/
+│       ├── CH2018_2030_2040_avgr_RCP26.nc
+│       ├── CH2018_2030_2040_avgr_RCP45.nc
+│       ├── CH2018_2030_2040_avgr_RCP85.nc
+│       ├── obs_temp_04_08.nc
+│       ├── obs_temp_09_13.nc
+│       ├── obs_temp_14_18.nc
+└       └── obs_temp_19_23.nc
+```
+Where the subfolder `processed/` will contain the future pre-processed `raw/` data ready for the data analysis step.
+
+Modify paths in `01_data_processing` scripts if your structure differs.
+
+## How to Run the Analysis
+To run the full analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
+
+0. Start with the utility functions:
+*All the utility functions related to each step, are called one to another in each script*
+
+1. Preprocess input data:
+
+   ```r
+   source("scripts/01_data_processing/Elevation_Extract.R")
+   source("scripts/01_data_processing/Mosquito_Extract.R")
+   source("scripts/01_data_processing/Temperatures_Extract.R")
+   source("scripts/01_data_processing/Bird_Extract.R")
+   ```
+
+2. Compute R0 values:
+
+   ```r
+   source("scripts/02_R0_analysis/R0_Summary_Script.R")
+   ```
+
+3. Analyze climate change impact:
+
+   ```r
+   source("scripts/03_climate_change_analysis/R0_Climate_Change_Script.R")
+   ```
+
+4. Run elevation correlation:
+
+   ```r
+   source("scripts/04_elevation_analysis/R0_Elevation_Script.R")
+   ```
+   
+5. Create metadata tables
+
+   ```r
+   source("scripts/04_elevation_analysis/Metadata_Script.R")
+   ```
+
+Each script writes intermediate results to the `output/` folder and uses the structure under `data/`.
+
+## Outputs
+- R0 rasters and figures in `output/02_R0_analysis/rasters/` and `output/02_R0_analysis/figures/` respectively
+- Climate scenario comparisons rasters, tables and figures in `output/03_climate_change_analysis/rasters/`, `output/03_climate_change_analysis/tables/` and `output/03_climate_change_analysis/figures/` respectively
+- Elevation analysis plots in `output/04_elevation_analysis/plots/`
+- Metadata tables with the various R0 values per municipality (either canton or commune) in `output/05_metadata/`
+
+## License
+This project is licensed under the MIT License.
+You are free to use, modify, and distribute this code for academic or commercial purposes, provided that proper credit is given.
+
+See the LICENSE file for details.
+
