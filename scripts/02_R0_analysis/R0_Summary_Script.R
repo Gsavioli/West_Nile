@@ -18,7 +18,7 @@ library(exactextractr)
 library(dplyr)
 
 #set working directory to project folder
-setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
+setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
 
 terraOptions(memfrac = 0.1, memmax = 1, tempdir = "H:/")
 
@@ -34,8 +34,9 @@ source("scripts/00_utils/02_R0_Summary_Function.R")
 mosquito_path <- "data/processed/mosquito/mosquito_adults_2004_2023.nc"
 temp_path <- "data/processed/temperature/temperature_2004_2023.nc"
 bird_path <- "data/processed/bird/harmonised_bird.tif"
-output_dir <- "output/02_R0_analysis/"
 years_range <- "2004-2023"
+
+output_dir <- "output/02_R0_analysis/"
 
 #running the loading data function (take some time to import if big file as input)
 data_loaded_04_23 <- load_data(mosquito_path, 
@@ -154,29 +155,6 @@ for (i in which(is.na(R0_stats_by_commune_04_23$R0_sum))) {
   }
 }
 
-#No longer uses this because by assigning the statistics of the canton, we probably underestimate the risk in the missing communes
-#(all of which are at low altitude and therefore probably have quite a high risk)
-
-#Reda old script:
-# # For 4 communes (all in Lausanne), we get NAs value because of overlap issues with Lac Léman (Lake Geneva)
-# R0_communes_clean <- R0_stats_by_commune_04_23
-# R0_cantons <- R0_stats_by_canton_04_23
-# 
-# # Replace NaN values by the statistics of its Canton
-# R0_communes_clean <- R0_communes_clean %>%
-#   dplyr::rowwise() %>%
-#   dplyr::mutate(
-#     R0_sum = ifelse(is.na(R0_sum),
-#                     R0_cantons$R0_sum[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
-#                     R0_sum),
-#     R0_avg = ifelse(is.na(R0_avg),
-#                     R0_cantons$R0_avg[which(R0_cantons$KANTONSNUM == KANTONSNUM)],
-#                     R0_avg)
-#   ) %>%
-#   ungroup()
-
-
-
 #saving into shp files
 st_write(R0_communes_clean, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
 st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp", delete_layer = TRUE)
@@ -228,30 +206,3 @@ for (rcp in rcp_scenarios) {
     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
   )
 }
-  
-  
-#No longer uses this because by assigning the statistics of the canton, we probably underestimate the risk in the missing communes
-#(all of which are at low altitude and therefore probably have quite a high risk)
-#   # Replace NaN values by the statistics of its Canton
-#   R0_communes_clean[[rcp]] <- R0_communes_clean[[rcp]] %>%
-#     dplyr::rowwise() %>%
-#     dplyr::mutate(
-#       R0_sum = ifelse(is.na(R0_sum),
-#                       R0_stats_by_canton_rcp[[rcp]]$R0_sum[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
-#                       R0_sum),
-#       R0_avg = ifelse(is.na(R0_avg),
-#                       R0_stats_by_canton_rcp[[rcp]]$R0_avg[which(R0_stats_by_canton_rcp[[rcp]]$KANTONSNUM == KANTONSNUM)],
-#                       R0_avg)
-#     ) %>%
-#     ungroup()
-#   
-#   plot_summary_by_location_R0(
-#     R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg",
-#     output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
-#   )
-# 
-#   plot_summary_by_location_R0(
-#     R0_communes_clean[[rcp]], years_range_rcp, type = "avg",
-#     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
-#   )
-# }

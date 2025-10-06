@@ -17,7 +17,7 @@ library(RColorBrewer)
 library(sf)
 
 #set working directory to project folder
-setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
+setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/03_R0_Climate_Change_Function.R")
@@ -62,12 +62,6 @@ diff_canton <- diff_sum_by_location(cantons_path, diff_raster_04_23)
 diff_communes <- diff_sum_by_location(communes_path, diff_raster_04_23)
 
 #Check if all communes are valid (no missing values)
-ggplot(diff_communes) +
-  geom_sf(aes(fill = R0_diff)) +
-  scale_fill_viridis_c(na.value = "grey90") +  # NA as light grey
-  theme_minimal() +
-  labs(fill = "R0 sum", title = "R0 Sum by Commune (Missing as Grey)")
-
 missing_communes <- diff_communes[is.na(diff_communes$R0_diff), ]
 missing_communes$NAME
 
@@ -79,7 +73,6 @@ missing_communes$NAME
 neighbor_idx <- st_touches(diff_communes, diff_communes)
 
 # Use loop to replace assign each missing commune the mean of its neighbours
-
 diff_communes_clean <- diff_communes
 
 for (i in which(is.na(diff_communes$R0_diff))) {
