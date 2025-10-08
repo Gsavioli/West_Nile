@@ -129,13 +129,13 @@ ggsave(
   dpi = 300                   # Optional: set resolution
 )
 
-#Max R0 Temp----
+#(2) Max R0 Temp----
 #Finding the temperature at which R0 is maximum
 #Find index of overall max value
 max_index <- which.max(df_ratio_lon$value)
 
 # Extract max value and associated temperature
-max_value <- df_ratio$`0.5`[max_index]
+max_value <- df_ratio$`5.5`[max_index]
 max_value <- df_ratio_lon$value[max_index]
 temp_at_max <- df_ratio_lon$temp[max_index]
 
