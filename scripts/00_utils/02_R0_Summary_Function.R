@@ -171,14 +171,20 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   fill_label <- if (type == "sum") "Total" else "Mean"
   
   p <- ggplot(R0_stats) +
-    geom_sf(aes_string(fill = fill_var)) +
+    geom_sf(aes(fill = fill_var)) +
     scale_fill_viridis_c(
       option = "viridis",  # or "magma", "plasma", etc.
       limits = c(0, 180),  
       na.value = "grey90"
     ) +
     labs(title = plot_title, fill = fill_label) +
-    theme_minimal()
+    theme_minimal()+
+    guides(
+      fill = guide_colorbar(
+        barwidth = 2,    # Make the width larger
+        barheight = 10   # Increase the height for better visibility
+      )
+    )
   
   # Save or display
   if (!is.null(output_path)) {

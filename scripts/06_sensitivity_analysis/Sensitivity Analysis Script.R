@@ -75,7 +75,7 @@ ggsave(
 #Then, we investigate the effect of different Mosquito-Bird ratios on R0
 
 #set different M/B ratios to be analysed
-ratio_MtoB <- c(0.1, 0.2,(seq(0.50, 20.5, 5)))
+ratio_MtoB <- c(0.1, 0.2, 1,(seq(5, 20, 5)))
 
 #create a Dataframe, for the results of the R0 equation as a function of 
 #temperature, using different M/B ratios. 
@@ -131,13 +131,31 @@ ggsave(
 
 #(2) Max R0 Temp----
 #Finding the temperature at which R0 is maximum
-#Find index of overall max value
-max_index <- which.max(df_ratio_lon$value)
+#First, insert the M/B ratio you are intereseted in
+MtoB_ratio <- 1
 
-# Extract max value and associated temperature
-max_value <- df_ratio$`5.5`[max_index]
-max_value <- df_ratio_lon$value[max_index]
-temp_at_max <- df_ratio_lon$temp[max_index]
+# Filter rows for that M/B ratio and find the row with max value for R0
+max_row <- df_ratio_lon %>%
+  filter(name == MtoB_ratio) %>%
+  slice(which.max(value))
 
+# Extract the max value for R0 and corresponding temp
+max_value <- max_row$value
 max_value
+temp_at_max <- max_row$temp
 temp_at_max
+
+#Finding the values where R0 is 0
+# Subset rows where value > 0
+nonzero_rows <- df_ratio_lon$value > 0
+
+# Find minimum temp where value > 0
+min_temp_nonzero <- min(df_ratio_lon$temp[nonzero_rows])
+
+# Find maximum temp where value > 0
+max_temp_nonzero <- max(df_ratio_lon$temp[nonzero_rows])
+
+# Output results
+cat("Value is zero below temp =", min_temp_nonzero, "and above temp =", max_temp_nonzero, "\n")
+
+
