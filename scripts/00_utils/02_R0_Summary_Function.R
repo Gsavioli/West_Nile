@@ -48,6 +48,8 @@ calc_R0_psi <- function(x, pb, rb){
   result <- sqrt((at^2 * pb * bct * exp(-mt * EIPt)) / (rb * mt))
   result[!valid] <- NA
   
+  result[mt==0] = 0
+  
   return(result)
 }
 
