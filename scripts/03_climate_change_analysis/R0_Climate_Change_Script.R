@@ -1,11 +1,11 @@
-# ------------------------------------------------------------------------------
-# Script:     R0_Climate_Change_Script.R
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Script:     R0_Climate_Change_Script.R----
 # Author:     Reda Zahri
 # Date:       July 2025
 # Description:
 #   - Compute and analyze the trends of R0 over period of 2004-2023 and over future climate change RCP scenarios
 #   - Uses modular functions from 00_utils/03_R0_Climate_Change_Function.R
-# ------------------------------------------------------------------------------
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Initialisation
 library(terra)
@@ -17,7 +17,7 @@ library(RColorBrewer)
 library(sf)
 
 #set working directory to project folder
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/03_R0_Climate_Change_Function.R")
@@ -26,9 +26,10 @@ source("scripts/00_utils/03_R0_Climate_Change_Function.R")
 output_dir <- "output/03_climate_change_analysis/"
 
 
-### 1) Analyzing impact of climate change for 10-years period intervals ####
+### 1) Climate change 10 year intervals----
+#Analyzing impact of climate change for 10-years period intervals
 
-# --- current period inputs (2004-2023) ---
+####--- current period inputs (2004-2023)----
 # settings initial values
 start_date <- "2004-01-01"
 end_date <- "2023-12-31"
@@ -98,7 +99,7 @@ plot_diff_raster_by_location(diff_communes_clean,
 
 
 
-# --- future period inputs (2030-2039 RCP scenarios) ---
+#### --- future climate scenarios (2030-2039 RCP scenarios)----
 # comparing the RCP scenarios (2039-2030) with the last 10-years interval (2023-2014)
 #setting inital values
 start_date_rcp <- "2030-01-01"
@@ -162,10 +163,38 @@ for (rcp in rcp_scenarios) {
   
 }
 
+##2) Negative difference communes----
+#Some commmunes show a reduction in the number of days at risk in 2030-2039
+#compared to 2014-2023. We investigate why this might be the case here.
 
+#First, view the raster for one of the RCPs - here we use RCP85, as the worse case scenario
+plot_diff_raster_rcp <- ggplot(diff_communes_clean_rcp[["RCP85"]]) +
+    geom_sf(aes(fill = R0_diff)) +
+    scale_fill_gradient2(
+      low = "blue", mid = "grey", high = "red",
+      midpoint = 0,
+      limits = c(-60, 60),
+      oob = scales::squish
+    ) +
+    labs(
+      title = "Difference in R0 days",
+      fill = "R0_diff",
+        ) +
+    theme_minimal()
 
-### 2) Analyzing yearly trend of R0 doing a linear regression ####
-# --- current period inputs (2004-2023) ---
+#extract the communes with negative differences
+
+neg_communes <- diff_communes_clean_rcp[["RCP85"]][diff_communes_clean_rcp[["RCP85"]]$R0_diff<0, ]
+
+print(neg_communes[, c("NAME", "R0_diff")])
+
+#save and continue the analysis in a different script
+st_write(neg_communes, paste0(output_dir,"/shapefiles/negative_R0_difference_communes.shp"))
+
+##3)Yearly Trend in R0----
+#Analyzing yearly trend of R0 doing a linear regression
+
+### --- current period inputs (2004-2023)---
 # first, stacking the sum of R0 per year
 R0_per_year_04_23 <- sum_r0_per_year(R0_per_day_04_23, dates)
 # Doing the linear regression
