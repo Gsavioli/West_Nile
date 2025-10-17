@@ -113,7 +113,7 @@ diff_sum_by_location <- function(location_path, diff_raster){
   locations_vect <- vect(locations)
   
   #extract per polygon
-  diff_by_loc <- extract(diff_raster, locations_vect, fun = mean, na.rm = TRUE)
+  diff_by_loc <- terra::extract(diff_raster, locations_vect, fun = mean, na.rm = TRUE)
   
   #add the result to the SHP dataframe
   result <- locations %>%

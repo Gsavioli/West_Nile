@@ -131,7 +131,7 @@ ggsave(
 
 #(2) Max R0 Temp----
 #Finding the temperature at which R0 is maximum
-#First, insert the M/B ratio you are intereseted in
+#First, insert the M/B ratio you are interested in
 MtoB_ratio <- 1
 
 # Filter rows for that M/B ratio and find the row with max value for R0

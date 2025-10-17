@@ -16,6 +16,7 @@ library(rasterVis)
 library(RColorBrewer)
 library(sf)
 
+
 #set working directory to project folder
 setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
@@ -189,7 +190,7 @@ neg_communes <- diff_communes_clean_rcp[["RCP85"]][diff_communes_clean_rcp[["RCP
 print(neg_communes[, c("NAME", "R0_diff")])
 
 #save and continue the analysis in a different script
-st_write(neg_communes, paste0(output_dir,"/shapefiles/negative_R0_difference_communes.shp"))
+st_write(neg_communes, paste0(output_dir,"/shapefiles/negative_R0_difference_communes.shp"), append = FALSE)
 
 ##3)Yearly Trend in R0----
 #Analyzing yearly trend of R0 doing a linear regression
