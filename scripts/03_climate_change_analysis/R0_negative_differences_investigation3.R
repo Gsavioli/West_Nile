@@ -79,5 +79,176 @@ future_avg_daily_temp <- temp_future
 rm(temp_current, temp_future, mosquito_current, mosquito_future)
 gc()  
 
-#4. Calculate 
+#4. Calculate differences - future vs current ----
+
+diff_temp = future_avg_daily_temp - current_avg_daily_temp
+diff_mosq = future_avg_daily_mosq - current_avg_daily_mosq  
+
+#Calculate average daily difference per month
+
+diff_temp_avg_mth <- tapp(diff_temp, "month", fun = mean)
+diff_mosq_avg_mth <- tapp(diff_mosq, "month", fun = mean)
+
+#5. Summarise by commune----
+
+diff_by_commune_layers <- function(communes_path, diff_raster){
   
+  #importing the canton SHP file from SwissTopo
+  #Converting the correct projection coordinates for cantons (manually)
+  communes <- st_read(communes_path) %>%
+    st_make_valid() %>%
+    st_transform(crs = "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0") #creating manually the crs EPSG:2056 CRS
+  communes_vect <- vect(communes)
+  
+  #Extract value for each commune
+  diff_commune <- terra::extract(diff_raster, communes_vect, fun = mean, na.rm = T)
+  
+  # Remove ID column
+  diff_values <- diff_commune[, -1]
+  
+  # Rename columns depending on number of layers
+  if (nlyr(diff_raster) == 1) {
+    names(diff_values) <- "layer_1"
+  } else {
+    names(diff_values) <- paste0("M_", seq_len(nlyr(diff_raster)))
+  }
+  
+  # Bind extracted values to sf object
+  diff_commune_shp <- bind_cols(communes, diff_values)
+  
+  return(diff_commune_shp)
+  
+}
+
+diff_temp_avg_mth_communes <- diff_by_commune_layers(communes_path, diff_temp_avg_mth)
+diff_mosq_avg_mth_communes <- diff_by_commune_layers(communes_path, diff_mosq_avg_mth)
+
+#6. Plot difference by commune----
+
+plot_diff_by_commune_layers <- function(diff_commune_shp, layer_name, fill, title) {
+  
+  plot_diff_commune <- ggplot(diff_commune_shp) +
+    geom_sf(aes_string(fill = layer_name)) + 
+    scale_fill_gradient2(
+      name = fill,
+      low = "blue", mid = "white", high = "red", midpoint = 0,
+      na.value = "grey",
+      guide = guide_colorbar(barwidth = 2, barheight = 8)
+    ) +
+    theme_minimal() +
+    labs(fill = fill) +
+    ggtitle(title)
+  
+  return(plot_diff_commune)
+}
+
+#apply this plot function in a loop, to each month (layer)
+
+plot_diff_by_months <- function(diff_commune_shp, n_months = 12, col_prefix = "M_", 
+                                title_prefix = "Monthly Difference - Month", temp_or_mosq,
+                                plot_func) {
+ 
+  plots_list <- vector("list", n_months)
+  
+  for (i in seq_len(n_months)) {
+    layer_col <- paste0(col_prefix, i)
+    plot_title <- paste(title_prefix, i)
+    plots_list[[i]] <- plot_func(diff_commune_shp, layer_col, fill = paste0("Average Daily", temp_or_mosq, "Difference-"), title = plot_title)
+  }
+  
+  return(plots_list)
+}
+
+
+## Plot - Average daily temperature difference per month, all communes----
+plots_list_temp_diff_avg_mnth <- plot_diff_by_months(
+  diff_commune_shp = diff_temp_avg_mth_communes,
+  temp_or_mosq = "Temperature",
+  plot_func = plot_diff_by_commune_layers
+)
+
+print(plots_list_temp_diff_avg_mnth[[6]])
+# arrange plots using patchwork package
+plot_mnth_temp_diff_avg <- wrap_plots(plots_list_temp_diff_avg_mnth)
+
+
+## Plot - Average daily mosquito difference per month, all communes----
+
+plots_list_mosq_diff_avg_mnth <- plot_diff_by_months(
+  diff_commune_shp = diff_mosq_avg_mth_communes,
+  temp_or_mosq = "Mosquito",
+  plot_func = plot_diff_by_commune_layers
+)
+
+print(plots_list_mosq_diff_avg_mnth[[6]])
+# arrange plots using patchwork package
+wrap_plots(plots_list_mosq_diff_avg_mnth)
+
+#7. Join temperature and mosquito differences----
+
+# Select relevant columns
+cols_to_keep <- c("KANTONSNUM", "NAME", paste0("M_", 1:12), "geometry")
+
+temp_diff_join <-diff_temp_avg_mth_communes %>% select(all_of(cols_to_keep))
+mosq_diff_join <- diff_mosq_avg_mth_communes %>% select(all_of(cols_to_keep))
+
+# Rename monthly fields
+temp_diff_join <- temp_diff_join %>%
+  rename_with(~ paste0("temp_diff_", .), .cols = paste0("M_", 1:12))
+
+mosq_diff_join <- mosq_diff_join %>%
+  rename_with(~ paste0("mosq_diff_", .), .cols = paste0("M_", 1:12))
+
+# Join on unique identifier (e.g., KANTONSNUM)
+# Remove geometry from one before joining to avoid duplication
+mosq_diff_join <- mosq_diff_join %>%
+  st_set_geometry(NULL)  # remove geometry for join
+
+joined_diffs_sf <- temp_diff_join %>%
+  left_join(mosq_diff_join, by = c("KANTONSNUM", "NAME"))
+
+# The resulting 'joined_sf' is an sf object containing geometry and all desired renamed columns
+
+joined_diffs_neg_communes <- joined_diffs_sf %>%
+  filter(NAME %in% neg_communes)
+
+# Gather temp_diff and mosq_diff columns separately
+temp_cols <- paste0("temp_diff_M_", 1:12)
+mosq_cols <- paste0("mosq_diff_M_", 1:12)
+
+# Example: summarize mean per commune for temp_diff and mosq_diff
+diff_summary_df <- joined_diffs_neg_communes %>%
+  st_drop_geometry() %>%
+  select(NAME, all_of(temp_cols), all_of(mosq_cols)) %>%
+  rowwise() %>%
+  mutate(mean_temp_diff = mean(c_across(all_of(temp_cols)), na.rm = TRUE),
+         mean_mosq_diff = mean(c_across(all_of(mosq_cols)), na.rm = TRUE)) %>%
+  ungroup()
+
+# Plot side-by-side bar plot of means
+summary_long_temp <- diff_summary_df %>%
+  select(NAME, mean_temp_diff) %>%
+  pivot_longer(cols = mean_temp_diff,
+               names_to = "Type",
+               values_to = "MeanDiff")
+
+ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  labs(title = "Average Difference per Commune",
+       y = "Mean Difference",
+       x = "Commune Name")
+
+summary_long_mosq <- diff_summary_df %>%
+  select(NAME, mean_mosq_diff) %>%
+  pivot_longer(cols = mean_mosq_diff,
+               names_to = "Type",
+               values_to = "MeanDiff")
+
+ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  scale_y_log10() +         # Log10 transform of the y-axis
+  labs(title = "Log-scaled Average Difference per Commune",
+       y = "Log10(Mean Difference)",
+       x = "Commune Name")
