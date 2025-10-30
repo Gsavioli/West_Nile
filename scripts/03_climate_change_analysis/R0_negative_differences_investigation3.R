@@ -168,8 +168,8 @@ plots_list_temp_diff_avg_mnth <- plot_diff_by_months(
 )
 
 print(plots_list_temp_diff_avg_mnth[[6]])
-# arrange plots using patchwork package
-plot_mnth_temp_diff_avg <- wrap_plots(plots_list_temp_diff_avg_mnth)
+# arrange plots using patchwork package, if you want 
+#plot_mnth_temp_diff_avg <- wrap_plots(plots_list_temp_diff_avg_mnth)
 
 
 ## Plot - Average daily mosquito difference per month, all communes----
@@ -181,8 +181,8 @@ plots_list_mosq_diff_avg_mnth <- plot_diff_by_months(
 )
 
 print(plots_list_mosq_diff_avg_mnth[[6]])
-# arrange plots using patchwork package
-wrap_plots(plots_list_mosq_diff_avg_mnth)
+# arrange plots using patchwork package if you want
+#wrap_plots(plots_list_mosq_diff_avg_mnth)
 
 #7. Join temperature and mosquito differences----
 
@@ -200,15 +200,17 @@ mosq_diff_join <- mosq_diff_join %>%
   rename_with(~ paste0("mosq_diff_", .), .cols = paste0("M_", 1:12))
 
 # Join on unique identifier (e.g., KANTONSNUM)
-# Remove geometry from one before joining to avoid duplication
+# Remove geometry from one before joining to avoid duplication.
 mosq_diff_join <- mosq_diff_join %>%
   st_set_geometry(NULL)  # remove geometry for join
 
 joined_diffs_sf <- temp_diff_join %>%
   left_join(mosq_diff_join, by = c("KANTONSNUM", "NAME"))
 
-# The resulting 'joined_sf' is an sf object containing geometry and all desired renamed columns
+# Joined_diffs_sf'is an sf object containing geometry and all desired renamed columns of temp_diff and mosq_diff for each month 
 
+
+#isolate only the communes with negative R0 differences
 joined_diffs_neg_communes <- joined_diffs_sf %>%
   filter(NAME %in% neg_communes)
 
@@ -216,7 +218,7 @@ joined_diffs_neg_communes <- joined_diffs_sf %>%
 temp_cols <- paste0("temp_diff_M_", 1:12)
 mosq_cols <- paste0("mosq_diff_M_", 1:12)
 
-# Example: summarize mean per commune for temp_diff and mosq_diff
+# Summarise mean per commune for temp_diff and mosq_diff
 diff_summary_df <- joined_diffs_neg_communes %>%
   st_drop_geometry() %>%
   select(NAME, all_of(temp_cols), all_of(mosq_cols)) %>%
@@ -225,30 +227,49 @@ diff_summary_df <- joined_diffs_neg_communes %>%
          mean_mosq_diff = mean(c_across(all_of(mosq_cols)), na.rm = TRUE)) %>%
   ungroup()
 
-# Plot side-by-side bar plot of means
+# Plot bar plot of means for:
+
+#temp_diff
 summary_long_temp <- diff_summary_df %>%
   select(NAME, mean_temp_diff) %>%
   pivot_longer(cols = mean_temp_diff,
                names_to = "Type",
                values_to = "MeanDiff")
 
-ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+temp_diff_commune_plot <-
+  ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
-  labs(title = "Average Difference per Commune",
-       y = "Mean Difference",
+  labs(title = "Average Daily Temperature Difference per Commune",
+       y = "Mean Daily Temperature Difference",
        x = "Commune Name")
 
+#mosq_diff
 summary_long_mosq <- diff_summary_df %>%
   select(NAME, mean_mosq_diff) %>%
   pivot_longer(cols = mean_mosq_diff,
                names_to = "Type",
                values_to = "MeanDiff")
 
-ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+mosq_diff_df <- as.dataframe(summary_long_mosq)
+
+mosq_diff_commune_plot <- 
+  ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
   scale_y_log10() +         # Log10 transform of the y-axis
-  labs(title = "Log-scaled Average Difference per Commune",
-       y = "Log10(Mean Difference)",
+  labs(title = "Log-scaled Average Daily Mosquito Difference per Commune",
+       y = "Log10(Mean Daily Mosquito Difference)",
        x = "Commune Name")
+
+mosq_diff_commune_plot_lows <- 
+  ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  scale_y_log10() +         # Log10 transform of the y-axis
+  labs(title = "Log-scaled Average Daily Mosquito Difference per Commune",
+       y = "Log10(Mean Daily Mosquito Difference)",
+       x = "Commune Name")
+
+
+temp_diff_commune_plot + mosq_diff_commune_plot
