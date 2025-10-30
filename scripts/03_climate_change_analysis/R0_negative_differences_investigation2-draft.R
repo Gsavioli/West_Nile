@@ -121,7 +121,7 @@ diff_mosq  <- list(
 
 library(ggthemes)
 
-cp <- c("red", "blue", "white")
+cp <- c("blue", "red", "white")
 cpg <- paletteer_c("ggthemes::Red-Blue Diverging", 30)
 
 plot(diff_temp$yearly_avg, col=cpg)
