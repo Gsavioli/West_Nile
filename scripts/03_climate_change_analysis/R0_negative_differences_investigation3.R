@@ -240,9 +240,10 @@ temp_diff_commune_plot <-
   ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
-  labs(title = "Average Daily Temperature Difference per Commune",
-       y = "Mean Daily Temperature Difference",
-       x = "Commune Name")
+  labs(y = "Mean Daily Temperature Difference (°C)",
+       x = "Municipality") +
+  theme(legend.position = "none")
+
 
 #mosq_diff
 summary_long_mosq <- diff_summary_df %>%
@@ -251,25 +252,71 @@ summary_long_mosq <- diff_summary_df %>%
                names_to = "Type",
                values_to = "MeanDiff")
 
-mosq_diff_df <- as.dataframe(summary_long_mosq)
-
 mosq_diff_commune_plot <- 
   ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
   scale_y_log10() +         # Log10 transform of the y-axis
-  labs(title = "Log-scaled Average Daily Mosquito Difference per Commune",
-       y = "Log10(Mean Daily Mosquito Difference)",
-       x = "Commune Name")
-
-mosq_diff_commune_plot_lows <- 
-  ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
-  geom_col(position = "dodge") +
-  coord_flip() +
-  scale_y_log10() +         # Log10 transform of the y-axis
-  labs(title = "Log-scaled Average Daily Mosquito Difference per Commune",
-       y = "Log10(Mean Daily Mosquito Difference)",
-       x = "Commune Name")
+  labs(y = "Log10(Mean Daily Mosquito Difference)\n (number of adult mosquitoes)",
+       x = "Municipality")+
+  theme(legend.position = "none")
 
 
 temp_diff_commune_plot + mosq_diff_commune_plot
+
+
+#save plots
+
+ggsave(filename = "neg_communes_temp_diff.png", plot = temp_diff_commune_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+ggsave(filename = "neg_communes_mosq_diff.png", plot = mosq_diff_commune_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+
+
+#8. Elevation analysis----
+
+#importing the canton SHP file from SwissTopo
+#Converting the correct projection coordinates for cantons (manually)
+communes <- st_read(communes_path) %>%
+  st_make_valid() %>%
+  st_transform(crs = "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0") #creating manually the crs EPSG:2056 CRS
+communes_vect <- vect(communes)
+
+#Extract value for each commune
+elev_commune <- terra::extract(elev, communes_vect, fun = mean, na.rm = T)
+
+#Join it to the name of the commune
+elev_commune_shp <- communes %>%
+  dplyr::mutate(
+    elev = elev_commune[, 2]   # 2nd column = extracted value
+  )
+
+names(elev_commune_shp)
+
+elev_commune_shp <- elev_commune_shp %>% select(c("KANTONSNUM", "NAME", "elev"))
+
+elev_df <- data.frame(
+  kanton = elev_commune_shp$KANTONSNUM,
+  name = elev_commune_shp$NAME,
+  elevation = elev_commune_shp$elev)
+
+elev_neg_communes <- elev_df %>%
+  filter(name %in% neg_communes)
+
+elev_neg_communes_plot <-
+  ggplot(elev_neg_communes, aes(x = name, y = elevation)) +
+  geom_col() +                       # bar chart with heights = elevation
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +   # rotate labels
+  labs(x = "Municipality", y = "Elevation (m)")
+
+#save plot:
+
+ggsave(filename = "neg_communes_elevations.png", plot = elev_neg_communes_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+
