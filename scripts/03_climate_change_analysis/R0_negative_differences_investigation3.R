@@ -168,8 +168,8 @@ plots_list_temp_diff_avg_mnth <- plot_diff_by_months(
 )
 
 print(plots_list_temp_diff_avg_mnth[[6]])
-# arrange plots using patchwork package
-plot_mnth_temp_diff_avg <- wrap_plots(plots_list_temp_diff_avg_mnth)
+# arrange plots using patchwork package, if you want 
+#plot_mnth_temp_diff_avg <- wrap_plots(plots_list_temp_diff_avg_mnth)
 
 
 ## Plot - Average daily mosquito difference per month, all communes----
@@ -181,8 +181,8 @@ plots_list_mosq_diff_avg_mnth <- plot_diff_by_months(
 )
 
 print(plots_list_mosq_diff_avg_mnth[[6]])
-# arrange plots using patchwork package
-wrap_plots(plots_list_mosq_diff_avg_mnth)
+# arrange plots using patchwork package if you want
+#wrap_plots(plots_list_mosq_diff_avg_mnth)
 
 #7. Join temperature and mosquito differences----
 
@@ -200,15 +200,17 @@ mosq_diff_join <- mosq_diff_join %>%
   rename_with(~ paste0("mosq_diff_", .), .cols = paste0("M_", 1:12))
 
 # Join on unique identifier (e.g., KANTONSNUM)
-# Remove geometry from one before joining to avoid duplication
+# Remove geometry from one before joining to avoid duplication.
 mosq_diff_join <- mosq_diff_join %>%
   st_set_geometry(NULL)  # remove geometry for join
 
 joined_diffs_sf <- temp_diff_join %>%
   left_join(mosq_diff_join, by = c("KANTONSNUM", "NAME"))
 
-# The resulting 'joined_sf' is an sf object containing geometry and all desired renamed columns
+# Joined_diffs_sf'is an sf object containing geometry and all desired renamed columns of temp_diff and mosq_diff for each month 
 
+
+#isolate only the communes with negative R0 differences
 joined_diffs_neg_communes <- joined_diffs_sf %>%
   filter(NAME %in% neg_communes)
 
@@ -216,7 +218,7 @@ joined_diffs_neg_communes <- joined_diffs_sf %>%
 temp_cols <- paste0("temp_diff_M_", 1:12)
 mosq_cols <- paste0("mosq_diff_M_", 1:12)
 
-# Example: summarize mean per commune for temp_diff and mosq_diff
+# Summarise mean per commune for temp_diff and mosq_diff
 diff_summary_df <- joined_diffs_neg_communes %>%
   st_drop_geometry() %>%
   select(NAME, all_of(temp_cols), all_of(mosq_cols)) %>%
@@ -225,30 +227,96 @@ diff_summary_df <- joined_diffs_neg_communes %>%
          mean_mosq_diff = mean(c_across(all_of(mosq_cols)), na.rm = TRUE)) %>%
   ungroup()
 
-# Plot side-by-side bar plot of means
+# Plot bar plot of means for:
+
+#temp_diff
 summary_long_temp <- diff_summary_df %>%
   select(NAME, mean_temp_diff) %>%
   pivot_longer(cols = mean_temp_diff,
                names_to = "Type",
                values_to = "MeanDiff")
 
-ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+temp_diff_commune_plot <-
+  ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
-  labs(title = "Average Difference per Commune",
-       y = "Mean Difference",
-       x = "Commune Name")
+  labs(y = "Mean Daily Temperature Difference (°C)",
+       x = "Municipality") +
+  theme(legend.position = "none")
 
+
+#mosq_diff
 summary_long_mosq <- diff_summary_df %>%
   select(NAME, mean_mosq_diff) %>%
   pivot_longer(cols = mean_mosq_diff,
                names_to = "Type",
                values_to = "MeanDiff")
 
-ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
+mosq_diff_commune_plot <- 
+  ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
   coord_flip() +
   scale_y_log10() +         # Log10 transform of the y-axis
-  labs(title = "Log-scaled Average Difference per Commune",
-       y = "Log10(Mean Difference)",
-       x = "Commune Name")
+  labs(y = "Log10(Mean Daily Mosquito Difference)\n (number of adult mosquitoes)",
+       x = "Municipality")+
+  theme(legend.position = "none")
+
+
+temp_diff_commune_plot + mosq_diff_commune_plot
+
+
+#save plots
+
+ggsave(filename = "neg_communes_temp_diff.png", plot = temp_diff_commune_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+ggsave(filename = "neg_communes_mosq_diff.png", plot = mosq_diff_commune_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+
+
+#8. Elevation analysis----
+
+#importing the canton SHP file from SwissTopo
+#Converting the correct projection coordinates for cantons (manually)
+communes <- st_read(communes_path) %>%
+  st_make_valid() %>%
+  st_transform(crs = "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0") #creating manually the crs EPSG:2056 CRS
+communes_vect <- vect(communes)
+
+#Extract value for each commune
+elev_commune <- terra::extract(elev, communes_vect, fun = mean, na.rm = T)
+
+#Join it to the name of the commune
+elev_commune_shp <- communes %>%
+  dplyr::mutate(
+    elev = elev_commune[, 2]   # 2nd column = extracted value
+  )
+
+names(elev_commune_shp)
+
+elev_commune_shp <- elev_commune_shp %>% select(c("KANTONSNUM", "NAME", "elev"))
+
+elev_df <- data.frame(
+  kanton = elev_commune_shp$KANTONSNUM,
+  name = elev_commune_shp$NAME,
+  elevation = elev_commune_shp$elev)
+
+elev_neg_communes <- elev_df %>%
+  filter(name %in% neg_communes)
+
+elev_neg_communes_plot <-
+  ggplot(elev_neg_communes, aes(x = name, y = elevation)) +
+  geom_col() +                       # bar chart with heights = elevation
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +   # rotate labels
+  labs(x = "Municipality", y = "Elevation (m)")
+
+#save plot:
+
+ggsave(filename = "neg_communes_elevations.png", plot = elev_neg_communes_plot, 
+       path = paste0(output_dir, "/plots"),    # your output directory path here
+       width = 8, height = 6, units = "in", dpi = 300)
+
+
