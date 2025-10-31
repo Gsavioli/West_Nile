@@ -25,7 +25,7 @@ summary_path_canton <- "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23
 diff_path_canton    <- "output/03_climate_change_analysis/shapefiles/diff_canton_04_23.shp"
 trend_path_canton   <- "output/03_climate_change_analysis/shapefiles/trend_canton_04_23.shp"
 
-# Importing 3 coponents
+# Importing 3 components
 summary_sf_canton <- st_read(summary_path_canton, quiet = TRUE)
 diff_sf_canton    <- st_read(diff_path_canton, quiet = TRUE)
 trend_sf_canton   <- st_read(trend_path_canton, quiet = TRUE)
