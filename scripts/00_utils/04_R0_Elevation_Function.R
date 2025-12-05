@@ -34,7 +34,7 @@ R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output
   return(dataframe_R0_elevation)
 }
 
-# Create the plot
+# Create the simple plot
 plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
   #the dataframe must have two columns : one for the R0 diff between 2 bins, and one for the elevation of points
   p <- ggplot(dataframe, aes(x = elevation_values, y = diff_R0_values)) +
@@ -64,3 +64,7 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
   }
 }
 
+# Create the heat plot (bins)
+plot_R0_altitude_heatmap <- function(dataframe, title=NULL, output_path=NULL) {
+  #the dataframe must have two columns : one for the R0 diff between 2 bins, and one for the elevation of points
+}
