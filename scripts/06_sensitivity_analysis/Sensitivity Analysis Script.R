@@ -158,4 +158,8 @@ max_temp_nonzero <- max(df_ratio_lon$temp[nonzero_rows])
 # Output results
 cat("Value is zero below temp =", min_temp_nonzero, "and above temp =", max_temp_nonzero, "\n")
 
+#(3) Threshold M/B----
+#(R0_psi at temp 26.42°C)*(sqrt(M/B)) = 1, therefore, we solve ot find: 1/R0_psi at 26.42°C
 
+threshold_MB_ration <- (1/calc_R0_psi(temp_at_max, 0.81, 0.19))^2
+threshold_MB_ration
