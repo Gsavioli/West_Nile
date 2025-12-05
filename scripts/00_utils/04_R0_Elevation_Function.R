@@ -88,6 +88,10 @@ plot_R0_altitude_heatmap <- function(dataframe, title=NULL, output_path=NULL) {
     stat_bin2d(bins = 100) +
     scale_fill_viridis_c(name = "No. of \nMunicipalities", trans="log10") + #log scale makes it easier to interpret, adjust accordingly
     coord_cartesian(xlim = c(0, 2000)) + # Limits x to 0-2000m
+    labs(
+      x = "Altitude (m a.s.l.)",
+      y = "Change in Risk (days)"
+    )+
     
     # Add mean points + SD error bars per elevation bin
     geom_point(data = stats_df, 
@@ -103,6 +107,11 @@ plot_R0_altitude_heatmap <- function(dataframe, title=NULL, output_path=NULL) {
       panel.border = element_rect(fill = NA, color = "black", size = 1),  # Box frame
       axis.ticks = element_line(color = "black"),  # External tick marks
       axis.ticks.length = unit(0.2, "cm"),    # Longer ticks if desired
+      axis.title = element_text(size = 16),
+      axis.text = element_text(size = 14),
+      legend.title = element_text(size = 14),   # Legend title
+      legend.text = element_text(size = 14)     # Legend tick labels
+      
     ) +
     
     # 500m ticks on x-axis
