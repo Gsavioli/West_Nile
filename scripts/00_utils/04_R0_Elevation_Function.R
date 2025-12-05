@@ -67,4 +67,65 @@ plot_R0_altitude <- function(dataframe, title=NULL, output_path = NULL) {
 # Create the heat plot (bins)
 plot_R0_altitude_heatmap <- function(dataframe, title=NULL, output_path=NULL) {
   #the dataframe must have two columns : one for the R0 diff between 2 bins, and one for the elevation of points
+  
+  # Bin your dataframe by elevation: put each value in a bin of a certain width (e.g. 100m)
+  bin_width <- 50
+  df_binned <- dataframe %>%
+    mutate(elev_bin = cut(elevation_values, 
+                          breaks = seq(floor(min(elevation_values)), ceiling(max(elevation_values)), by = bin_width),
+                          include.lowest = TRUE))
+  
+  #for each bin, calculate summary stats to be plotted as points on the heat map later (mean and SD)
+  stats_df <- df_binned %>%
+    group_by(elev_bin) %>%
+    summarise(elev_mid = mean(elevation_values, na.rm = TRUE),
+              mean_R0_diff  = mean(diff_R0_values, na.rm = TRUE),
+              sd_R0_diff    = sd(diff_R0_values, na.rm = TRUE),
+              .groups = "drop")
+  
+  # Plot the heat map plus mean of R0 diff at each elevation bin
+  p <- ggplot(dataframe, aes(x = elevation_values, y = diff_R0_values)) +
+    stat_bin2d(bins = 100) +
+    scale_fill_viridis_c(name = "No. of \nMunicipalities", trans="log10") + #log scale makes it easier to interpret, adjust accordingly
+    coord_cartesian(xlim = c(0, 2000)) + # Limits x to 0-2000m
+    
+    # Add mean points + SD error bars per elevation bin
+    geom_point(data = stats_df, 
+               aes(x = elev_mid, y = mean_R0_diff),
+               color = "red", size = 2, inherit.aes = FALSE) +
+    geom_errorbar(data = stats_df,
+                  aes(x = elev_mid, ymin = mean_R0_diff - sd_R0_diff, ymax = mean_R0_diff + sd_R0_diff),
+                  width = 0, color = "red", inherit.aes = FALSE) +
+    
+    # Make a frame and external tick marks
+    theme_minimal() +
+    theme(
+      panel.border = element_rect(fill = NA, color = "black", size = 1),  # Box frame
+      axis.ticks = element_line(color = "black"),  # External tick marks
+      axis.ticks.length = unit(0.2, "cm"),    # Longer ticks if desired
+    ) +
+    
+    # 500m ticks on x-axis
+    scale_x_continuous(
+      breaks = seq(0, 2000, by = 500),
+      expand = c(0, 0)  # No padding around plot area
+    ) +
+    
+    # Make color scale longer/wider
+    guides(fill = guide_colorbar(
+      barwidth = 2,    # Width (horizontal size)
+      barheight = 15,  # Height (vertical length)
+      title.position = "top"
+    ))
+  
+  # Save or display locally
+  if (!is.null(output_path)) {
+    png(output_path, width = 1200, height = 1200, res = 200)
+    print(p)
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(p)
+  }
+  
 }

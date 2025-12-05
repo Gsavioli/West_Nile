@@ -1,12 +1,12 @@
-# ------------------------------------------------------------------------------
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Script:     R0_Elevation_Script.R
 # Author:     Reda Zahri
 # Date:       July 2025
 # Description:
 #   - Compute and analyze the link between the R0 increase over the 2004-2023 period and the elevation
-# ------------------------------------------------------------------------------
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-## Initialisation
+# 0) Initialisation----
 library(terra)
 library(ggplot2)
 library(exactextractr)
@@ -25,9 +25,9 @@ source("scripts/00_utils/04_R0_Elevation_Function.R")
 output_dir <- "output/04_elevation_analysis/"
 
 
-### 3) Comparing the increase of R0 vs the elevation ####
+# 1) Comparing R0 difference to elevation ####
 
-# --- current period inputs (2004-2023) ---
+### a) current period inputs (2004-2023)----
 #creating the dataframe having R0 diff values and the elevation
 elevation_raster_path <- "data/processed/elevation/elevation_2km.tif"
 diff_raster_path <- "output/03_climate_change_analysis/rasters/diff_raster_04_23.tif"
@@ -35,12 +35,18 @@ diff_raster_path <- "output/03_climate_change_analysis/rasters/diff_raster_04_23
 #creating dataframe of elevation value and R0 diff value for each pixel within Switzerland
 R0_diff_vs_elevation_04_23 <- R0_diff_vs_elevation(diff_raster_path, elevation_raster_path)
 
+
 #plotting the plot of R0 diff vs elevation and saving
 plot_R0_altitude(R0_diff_vs_elevation_04_23,
                  output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_04_23.png"))
 
+#plot the heatmap heatmap of this information and save
 
-# --- future period inputs (2030-2039 RCP scenarios) ---
+plot_R0_altitude_heatmap(R0_diff_vs_elevation_04_23,
+                         output_path = paste0(output_dir,"plots/R0_diff_vs_elevation_04_23_heatmap.png"))
+
+
+### b) future period inputs (2030-2039 RCP scenarios)----
 rcp_scenarios <- c("RCP26", "RCP45", "RCP85")
 
 #create lists to stacks the results
@@ -56,17 +62,18 @@ for (rcp in rcp_scenarios) {
   R0_diff_vs_elevation_rcp[[rcp]] <- R0_diff_vs_elevation(diff_raster_path = diff_raster_rcp_path[[rcp]],
                                                           elevation_raster_path = elevation_raster_path)
   
-  #plotting
+  #plot the simple plot
   plot_R0_altitude(R0_diff_vs_elevation_rcp[[rcp]], 
                    output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_", rcp, ".png"))
+  
+  #plot the heatmap heatmap of this information and save
+  
+  plot_R0_altitude_heatmap(R0_diff_vs_elevation_rcp[[rcp]], 
+                           output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_heatmpa_", rcp, ".png"))
 }
 
 
-
-
-
-
-#Elevation threshold----
+#2) Elevation threshold----
 #above which elevation is the risk always negligible?
 
 #first, need to get a raster with summarised R0 values per pixel, this is what
