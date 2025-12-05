@@ -95,7 +95,7 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 elevation_raster <- rast("data/processed/elevation/elevation_2km.tif")
 
 # Extract pixel values from R0 raster
-avg_vals <- values(R0_summary_04_23$avg)
+avg_vals <- values(R0_summary_04_23$sum)
 
 # Extract elevation values
 elev_vals <- values(elevation_raster)
@@ -127,7 +127,7 @@ R0_raster_RCP8.5 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP85.tif")
 R0_summary_RCP8.8 <- summarise_R0(R0_raster_04_23)
 
 # Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP8.8$avg)
+avg_vals <- values(R0_summary_RCP8.8$sum)
 
 # Combine into one data frame
 df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
