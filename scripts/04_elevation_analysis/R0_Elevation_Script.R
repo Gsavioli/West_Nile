@@ -43,7 +43,13 @@ plot_R0_altitude(R0_diff_vs_elevation_04_23,
 #plot the heatmap heatmap of this information and save
 
 plot_R0_altitude_heatmap(R0_diff_vs_elevation_04_23,
-                         output_path = paste0(output_dir,"plots/R0_diff_vs_elevation_04_23_heatmap.png"))
+                         x_min = 0, x_max = 2200, x_width = 25,
+                         y_min = -15, y_max = 45, y_width = 1,
+                         x_tick_divisions=10,
+                         y_tick_divisions=12,
+                         # title = ""
+                         output_path = paste0(output_dir,"plots/R0_diff_vs_elevation_04_23_heatmap.png")
+                         )
 
 
 ### b) future period inputs (2030-2039 RCP scenarios)----
@@ -69,7 +75,13 @@ for (rcp in rcp_scenarios) {
   #plot the heatmap heatmap of this information and save
   
   plot_R0_altitude_heatmap(R0_diff_vs_elevation_rcp[[rcp]], 
-                           output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_heatmpa_", rcp, ".png"))
+                           x_min = 0, x_max = 2500, x_width = 50,
+                           y_min = -100, y_max = 150, y_width = 3.5,
+                           x_tick_divisions = 5,
+                           y_tick_divisions = 10,
+                           # title = "",
+                           output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_heatmap_", rcp, ".png")
+                           )
 }
 
 
