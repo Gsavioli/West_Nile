@@ -101,7 +101,7 @@ df_ratio_lon$name <- factor(df_ratio_lon$name, levels = as.character(ratio_MtoB)
 #create plot:
 
 #create a Colour-blind friendly palette
-cbPalette <- c("#000000", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
+cbPalette <- c("#000000", "#E69F00", "#56B4E9", "#009E73", "purple", "#0072B2", "#D55E00", "#CC79A7")
 
 #To place a value label on each line, find max value per line and the corresponding temp
 label_points <- df_ratio_lon %>%
@@ -111,14 +111,25 @@ label_points <- df_ratio_lon %>%
 
 sens_MtoB_plot <- ggplot(df_ratio_lon,aes(x=temp,y=value,color=name)) + 
   geom_line(linewidth = 1) +
-  labs(title = "R0 as a function of temperature", x = "Temperature (°C)", y = "R0") +
+  labs(x = "Temperature (°C)", y = "R0") +
   labs(color = "M/B Ratio") +
   scale_colour_manual(values = cbPalette)+
   guides(color = guide_legend(reverse = TRUE)) + #so that the legend is in descending order, corresponding to the plot.
   scale_y_continuous(breaks = seq(0, ceiling(max(df_ratio_lon$value)), by = 2), limits = c(0, NA)) + #so that y-axis scale goes up by 2
   geom_text(data = label_points, aes(label = paste0("M/B=", name)), hjust = 0.5, vjust = -0.5, size = 3, show.legend = FALSE) +
-  theme(legend.position = "none") #(to remove the legend if you want)  
+  theme(legend.position = "none") + #(to remove the legend if you want)  
 
+  theme(
+    axis.title = element_text(size = 14),     # Axis labels
+    plot.title = element_text(size = 20, hjust = 0.5),  # Centered title
+    axis.text = element_text(size = 12)       # Axis tick numbers
+  ) +
+  
+  # Landscape aspect ratio (width:height)
+  coord_cartesian(clip = "off") +
+  theme(aspect.ratio = 1)  # Taller = more portrait, smaller = more landscape
+  
+  
 #save plot
 ggsave(
   filename = "Sensitivty_R0_MtoB_ratio.png",
