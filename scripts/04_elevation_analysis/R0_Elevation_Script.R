@@ -84,6 +84,7 @@ for (rcp in rcp_scenarios) {
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/02_R0_Summary_Function.R")
 
+##a) current scenario----
 R0_raster_04_23 <- rast("output/02_R0_analysis/rasters/R0_per_day_04_23.tif")
   
 #summarize in a list with $result, $sum, $avg on current period
@@ -95,7 +96,7 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 elevation_raster <- rast("data/processed/elevation/elevation_2km.tif")
 
 # Extract pixel values from R0 raster
-avg_vals <- values(R0_summary_04_23$sum)
+avg_vals <- values(R0_summary_04_23$avg)
 
 # Extract elevation values
 elev_vals <- values(elevation_raster)
@@ -122,12 +123,13 @@ max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
 
 max_elev_nonzero
 
-#Repeat the process for RCP 8.5 (the'worst case' future scenario
+##b) future scenario RCP 8.5----
+#Repeat the process for RCP 8.5 (the'worst case' future scenario)
 R0_raster_RCP8.5 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP85.tif")
-R0_summary_RCP8.8 <- summarise_R0(R0_raster_04_23)
+R0_summary_RCP8.5 <- summarise_R0(R0_raster_RCP8.5)
 
 # Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP8.8$sum)
+avg_vals <- values(R0_summary_RCP8.5$sum)
 
 # Combine into one data frame
 df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
@@ -138,7 +140,6 @@ df <- na.omit(df)
 # Plot average raster values vs elevation
 ggplot(df, aes(x = DHM200, y = sum)) +
   geom_point(alpha = 0.3, size = 0.5) +
-  geom_smooth(method = "loess") +
   labs(x = "Elevation (m)", y = "Average Value") +
   theme_minimal()
 
@@ -150,3 +151,33 @@ nonzero_rows <- df[df$sum > 0, ]
 max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
 
 max_elev_nonzero
+
+##c) future scenario RCP 2.6----
+#Repeat the process for RCP 2.6 (the'best case' future scenario
+R0_raster_RCP2.6 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP26.tif")
+R0_summary_RCP2.6 <- summarise_R0(R0_raster_RCP2.6)
+
+# Extract pixel values from average raster
+avg_vals <- values(R0_summary_RCP2.6$sum)
+
+# Combine into one data frame
+df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
+
+# Remove NAs
+df <- na.omit(df)
+
+# Plot average raster values vs elevation
+ggplot(df, aes(x = DHM200, y = sum)) +
+  geom_point(alpha = 0.3, size = 0.5) +
+  labs(x = "Elevation (m)", y = "Average Value") +
+  theme_minimal()
+
+# Find the maximum elevation at which risk is non-zero:
+#Filter rows where avg_value is greater than zero
+nonzero_rows <- df[df$sum > 0, ]
+
+# Find the maximum elevation among these pixels
+max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
+
+max_elev_nonzero
+

@@ -38,7 +38,7 @@ years_range <- "2004-2023"
 
 output_dir <- "output/02_R0_analysis/"
 
-#running the loading data function (take some time to import if big file as input)
+#running the loading data function (takes some time to import if big file as input)
 data_loaded_04_23 <- load_data(mosquito_path, 
                                temp_path, 
                                bird_path)
