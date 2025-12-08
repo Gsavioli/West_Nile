@@ -122,7 +122,6 @@ df <- na.omit(df)
 # Plot average raster values vs elevation
 ggplot(df, aes(x = DHM200, y = sum)) +
   geom_point(alpha = 0.3, size = 0.5) +
-  geom_smooth(method = "loess") +
   labs(x = "Elevation (m)", y = "Average Value") +
   theme_minimal()
 
@@ -141,7 +140,7 @@ R0_raster_RCP8.5 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP85.tif")
 R0_summary_RCP8.5 <- summarise_R0(R0_raster_RCP8.5)
 
 # Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP8.5$sum)
+avg_vals <- values(R0_summary_RCP8.5$avg)
 
 # Combine into one data frame
 df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
@@ -170,7 +169,7 @@ R0_raster_RCP2.6 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP26.tif")
 R0_summary_RCP2.6 <- summarise_R0(R0_raster_RCP2.6)
 
 # Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP2.6$sum)
+avg_vals <- values(R0_summary_RCP2.6$avg)
 
 # Combine into one data frame
 df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
