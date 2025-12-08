@@ -11,24 +11,31 @@
 
 ### Plotting R0 diff vs Elevation
 # Function to create a dataframe linking for each pixel, its R0 diff value and the Elevation value
-R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, output_path = NULL) {
+R0_diff_vs_elevation <- function(diff_raster_path, elevation_raster_path, R0_per_day_path, output_path = NULL) {
   # Importing processed altitude
   elevation_2km <- rast(elevation_raster_path)
   diff_raster <- rast(diff_raster_path)
+  R0_per_day <- rast(R0_per_day_path)
   
   # Extracting values of raster
   diff_R0_values <- values(diff_raster)
   elevation_values <- values(elevation_2km)
   
+  R0_summary <- summarise_R0(R0_per_day)
+  names(R0_summary$avg) <- "avg" #to avoid confusion, ensure the avg values are named avg.
+  R0_summary_values <- values(R0_summary$avg)
+  
   # Filtering values to discard the NAs
-  valid_indices <- !is.na(diff_R0_values) & !is.na(elevation_values)
+  valid_indices <- !is.na(diff_R0_values) & !is.na(elevation_values) & !is.na(R0_summary_values)
   valid_diff_R0_values <- diff_R0_values[valid_indices]
   valid_elevation_values <- elevation_values[valid_indices]
+  valid_R0_summary_values <- R0_summary_values[valid_indices]
   
   # Creating dataframe before plotting
   dataframe_R0_elevation <- data.frame(
     diff_R0_values = valid_diff_R0_values,
-    elevation_values = valid_elevation_values
+    elevation_values = valid_elevation_values,
+    R0_summary_values = valid_R0_summary_values
   )
   
   return(dataframe_R0_elevation)
