@@ -1,7 +1,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Script:     R0_Elevation_Script.R
-# Author:     Reda Zahri
-# Date:       July 2025
+# Author:     Reda Zahri & Giulia Savioli
+# Date:       July 2025, revised December 2025
 # Description:
 #   - Compute and analyze the link between the R0 increase over the 2004-2023 period and the elevation
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -20,6 +20,7 @@ setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/04_R0_Elevation_Function.R")
+source("scripts/00_utils/02_R0_Summary_Function.R")
 
 #setting output directory to save results
 output_dir <- "output/04_elevation_analysis/"
@@ -28,24 +29,37 @@ output_dir <- "output/04_elevation_analysis/"
 # 1) Comparing R0 difference to elevation ####
 
 ### a) current period inputs (2004-2023)----
-#creating the dataframe having R0 diff values and the elevation
+#creating the dataframe with R0 diff values, Average days with R0>=1 in 04-23 period (="avg R0 days") and elevation
 elevation_raster_path <- "data/processed/elevation/elevation_2km.tif"
 diff_raster_path <- "output/03_climate_change_analysis/rasters/diff_raster_04_23.tif"
+R0_per_day_path <- "output/02_R0_analysis/rasters/R0_per_day_04_23.tif"
 
-#creating dataframe of elevation value and R0 diff value for each pixel within Switzerland
-R0_diff_vs_elevation_04_23 <- R0_diff_vs_elevation(diff_raster_path, elevation_raster_path)
+#creating dataframe of elevation value, R0 diff value and avg R0 days in 04-23 period for each pixel within Switzerland
+R0_diff_vs_elevation_04_23 <- R0_diff_vs_elevation(diff_raster_path, elevation_raster_path, R0_per_day_path)
 
+#creating a column with ratio of Change in Risk vs avg R0 days in 04-23 period.
+R0_diff_vs_elevation_04_23 <- R0_diff_vs_elevation_04_23 %>% 
+                                mutate(R0_diff_to_risk_ratio = diff_R0_values / R0_summary_values )
 
-#plotting the plot of R0 diff vs elevation and saving
+#plot to understand increase in risk relative to avg R0 days 04-23 period
+ggplot(R0_diff_vs_elevation_04_23, aes(x = elevation_values, y = R0_diff_to_risk_ratio)) +
+  geom_point(alpha = 0.7, size = 2) +
+  labs(
+    x = "Elevation (m)",
+    y = "R0 difference to base risk ratio"
+  )
+
+#plotting the plot of R0 diff vs elevation and save
 plot_R0_altitude(R0_diff_vs_elevation_04_23,
                  output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_04_23.png"))
 
-#plot the heatmap heatmap of this information and save
 
+
+#plot the heatmap of R0 diff vs elevation and save
 plot_R0_altitude_heatmap(R0_diff_vs_elevation_04_23,
-                         x_min = 0, x_max = 2200, x_width = 25,
+                         x_min = 0, x_max = 2500, x_width = 25,
                          y_min = -15, y_max = 45, y_width = 1,
-                         x_tick_divisions=10,
+                         x_tick_divisions=5,
                          y_tick_divisions=12,
                          # title = ""
                          output_path = paste0(output_dir,"plots/R0_diff_vs_elevation_04_23_heatmap.png")
@@ -66,7 +80,12 @@ for (rcp in rcp_scenarios) {
   
   #creating dataframe of elevation value and R0 diff value for each pixel within Switzerland
   R0_diff_vs_elevation_rcp[[rcp]] <- R0_diff_vs_elevation(diff_raster_path = diff_raster_rcp_path[[rcp]],
-                                                          elevation_raster_path = elevation_raster_path)
+                                                          elevation_raster_path = elevation_raster_path,
+                                                          R0_per_day_path = R0_per_day_path)
+  
+  #creating a column with ratio of Change in Risk vs avg R0 days in 04-23 period.
+  R0_diff_vs_elevation_rcp[[rcp]] <- R0_diff_vs_elevation_rcp[[rcp]] %>% 
+    mutate(R0_diff_to_risk_ratio = diff_R0_values / R0_summary_values )
   
   #plot the simple plot
   plot_R0_altitude(R0_diff_vs_elevation_rcp[[rcp]], 
@@ -84,111 +103,113 @@ for (rcp in rcp_scenarios) {
                            )
 }
 
+#plot to understand increase in risk in each rcp scenario relative to avg R0 days 04-23 period
+ggplot(R0_diff_vs_elevation_rcp$RCP45 , aes(x = elevation_values, y = R0_diff_to_risk_ratio)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_y_log10() +
+  labs(
+    title = "Relative Change in Risk, RCP45",
+    x = "Elevation (m)",
+    y = "R0 difference to base risk ratio"
+  )
+
+ggplot(R0_diff_vs_elevation_rcp$RCP26 , aes(x = elevation_values, y = R0_diff_to_risk_ratio)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_y_log10() +
+  labs(
+    title = "Relative Change in Risk, RCP26",
+    x = "Elevation (m)",
+    y = "R0 difference to base risk ratio"
+  )
+
+ggplot(R0_diff_vs_elevation_rcp$RCP85 , aes(x = elevation_values, y = R0_diff_to_risk_ratio)) +
+  geom_point(alpha = 0.7, size = 2) +
+  labs(
+    title = "Relative Change in Risk, RCP85",
+    x = "Elevation (m)",
+    y = "R0 difference to base risk ratio"
+  )
+
 
 #2) Elevation threshold----
 #above which elevation is the risk always negligible?
 
-#first, need to get a raster with summarised R0 values per pixel, this is what
-#was done in the R0_Summary script (see file 02_R0_analysis)
-
-#retrieve the data providing a summary of R0 per pixel in Switzerland (copied from R_Summary_Script):
-
-#source external functions for loading data, computing R0, summarizing and plotting
-source("scripts/00_utils/02_R0_Summary_Function.R")
-
 ##a) current scenario----
-R0_raster_04_23 <- rast("output/02_R0_analysis/rasters/R0_per_day_04_23.tif")
+
+elevation_threshold <- function(df, title){
+  # Plot average raster values vs elevation
+  p <- ggplot(df, aes(x = elevation_values, y = R0_summary_values)) +
+    geom_point(alpha = 0.3, size = 0.5) +
+    labs(title = title, x = "Elevation (m)", y = "Average Value") +
+    theme_minimal()
   
-#summarize in a list with $result, $sum, $avg on current period
-##reminder - summarise_R0 function will binarise the R0 values, sum them across
-#all layers ($sum) and then provide an average per year ($avg) for each pixel
-R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
+  print(p)
+  
+  # Find the maximum elevation at which risk is non-zero:
+  # Filter rows where avg_value is greater than zero
+  nonzero_rows <- df[df$R0_summary_values > 0, ]
+  
+  # Find the maximum elevation among these pixels
+  max_elev_nonzero <- max(nonzero_rows$elevation_values, na.rm = TRUE)
+  print(paste("Max elevation where R0 is non-zero in", title,"=", max_elev_nonzero,"m"))  
+}
+  
+#current 04-23 period
+elevation_threshold(R0_diff_vs_elevation_04_23, title= "Current 2004-2023")
+  
+#each RCP scenario
+elevation_threshold(R0_diff_vs_elevation_rcp$RCP26, title = "RCP2.6")
+elevation_threshold(R0_diff_vs_elevation_rcp$RCP45, title = "RCP4.5")
+elevation_threshold(R0_diff_vs_elevation_rcp$RCP85, title = "RCP8.5")
 
-# Load elevation data
-elevation_raster <- rast("data/processed/elevation/elevation_2km.tif")
-
-# Extract pixel values from R0 raster
-avg_vals <- values(R0_summary_04_23$avg)
-
-# Extract elevation values
-elev_vals <- values(elevation_raster)
-
-# Combine into one data frame
-df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
-
-# Remove NAs
-df <- na.omit(df)
-
-# Plot average raster values vs elevation
-ggplot(df, aes(x = DHM200, y = sum)) +
-  geom_point(alpha = 0.3, size = 0.5) +
-  labs(x = "Elevation (m)", y = "Average Value") +
-  theme_minimal()
-
-# Find the maximum elevation at which risk is non-zero:
-# Filter rows where avg_value is greater than zero
-nonzero_rows <- df[df$sum > 0, ]
-
-# Find the maximum elevation among these pixels
-max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
-
-max_elev_nonzero
 
 ##b) future scenario RCP 8.5----
-#Repeat the process for RCP 8.5 (the'worst case' future scenario)
-R0_raster_RCP8.5 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP85.tif")
-R0_summary_RCP8.5 <- summarise_R0(R0_raster_RCP8.5)
 
-# Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP8.5$avg)
+elevation_threshold_rcp <- function(R0_per_day_path, title){
+  
+  #load elevation data:
+  elevation_raster <- rast("data/processed/elevation/elevation_2km.tif")
+  # Extract elevation values
+  elev_vals <- values(elevation_raster)
+  
+  #get R0 data for rcp scenario
+  R0_raster <- rast(R0_per_day_path)
+  R0_summary <- summarise_R0(R0_raster)
+  names(R0_summary$avg) <- "avg" #to avoid confusion, ensure the avg values are named avg.
+  
+  # Extract pixel values from average raster
+  avg_vals <- values(R0_summary$avg)
+  
+  # Combine into one data frame
+  df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
+  
+  # Remove NAs
+  df <- na.omit(df)
+  
+  # Plot average raster values vs elevation
+  p_rcp <- ggplot(df, aes(x = DHM200, y = avg)) +
+    geom_point(alpha = 0.3, size = 0.5) +
+    labs(title = title, x = "Elevation (m)", y = "Average annual risk days") +
+    theme_minimal()
+  
+  print(p_rcp)
+  
+  # Find the maximum elevation at which risk is non-zero:
+  #Filter rows where avg_value is greater than zero
+  nonzero_rows <- df[df$avg > 0, ]
+  
+  # Find the maximum elevation among these pixels
+  max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
+  
+  print(paste("Max elevation where R0 is non-zero in", title,"=", max_elev_nonzero,"m"))  
+  
+}
 
-# Combine into one data frame
-df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
+elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_day_RCP26.tif",
+                        title = "RCP 2.6")
+elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_day_RCP45.tif",
+                        title = "RCP 4.5")
+elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_day_RCP85.tif",
+                        title = "RCP 8.5")
 
-# Remove NAs
-df <- na.omit(df)
-
-# Plot average raster values vs elevation
-ggplot(df, aes(x = DHM200, y = sum)) +
-  geom_point(alpha = 0.3, size = 0.5) +
-  labs(x = "Elevation (m)", y = "Average Value") +
-  theme_minimal()
-
-# Find the maximum elevation at which risk is non-zero:
-#Filter rows where avg_value is greater than zero
-nonzero_rows <- df[df$sum > 0, ]
-
-# Find the maximum elevation among these pixels
-max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
-
-max_elev_nonzero
-
-##c) future scenario RCP 2.6----
-#Repeat the process for RCP 2.6 (the'best case' future scenario
-R0_raster_RCP2.6 <- rast("output/02_R0_analysis/rasters/R0_per_day_RCP26.tif")
-R0_summary_RCP2.6 <- summarise_R0(R0_raster_RCP2.6)
-
-# Extract pixel values from average raster
-avg_vals <- values(R0_summary_RCP2.6$avg)
-
-# Combine into one data frame
-df <- data.frame(elevation = elev_vals, avg_value = avg_vals)
-
-# Remove NAs
-df <- na.omit(df)
-
-# Plot average raster values vs elevation
-ggplot(df, aes(x = DHM200, y = sum)) +
-  geom_point(alpha = 0.3, size = 0.5) +
-  labs(x = "Elevation (m)", y = "Average Value") +
-  theme_minimal()
-
-# Find the maximum elevation at which risk is non-zero:
-#Filter rows where avg_value is greater than zero
-nonzero_rows <- df[df$sum > 0, ]
-
-# Find the maximum elevation among these pixels
-max_elev_nonzero <- max(nonzero_rows$DHM200, na.rm = TRUE)
-
-max_elev_nonzero
 
