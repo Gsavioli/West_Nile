@@ -163,7 +163,11 @@ st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_
 
 #plotting and saving the plots, for both cantons and communes
 plot_summary_by_location_R0(
-  R0_stats_by_canton_04_23, "2004-2023", type = "avg",
+  R0_stats_by_canton_04_23,
+  years_range = "2004-2023",
+  plot_title = "",
+  type = "avg", 
+  threshold = 1, 
   output_path = paste0(output_dir, "figures/cantons/","R0_summary_by_canton_04_23.png"))
 
 plot_summary_by_location_R0(

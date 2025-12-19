@@ -176,7 +176,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   fill_label <- if (type == "sum") "Total" else "Mean"
   
   p <- ggplot(R0_stats) +
-    geom_sf(aes(fill = fill_var)) +
+    geom_sf(aes(fill = !!sym(fill_var))) +
     scale_fill_viridis_c(
       option = "viridis",  # or "magma", "plasma", etc.
       limits = c(0, 180),  
