@@ -89,7 +89,7 @@ summarise_R0 <- function(R0_raster, threshold = 1) {
   return(list(result = R0_raster, sum = sum_raster, avg = avg_per_year))
 }
 
-plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
+plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_title,
                             type = c("sum", "avg"), 
                             threshold = 1, 
                             output_path = NULL) {
@@ -106,19 +106,24 @@ plot_summary_R0 <- function(R0_summary, years_range, plot_title = "",
     raster_to_plot,
     margin = FALSE,
     main = list(label = plot_title, cex = 2),
+    xlab = list("Longitude", cex = 1.2),    # <- X axis title + size
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
     col.regions = viridis_cols,
     at = breaks,
     colorkey = list(
-      labels = list(cex = 1),
-      width = 1.5,
+      labels = list(cex = 1.2),
+      width = 2,
       height = 1
     )
   )
   
   # Save or display
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1750, height = 1000, res = 200)
     print(plt)
+    grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
+                    gp = grid::gpar(fontsize = 16))
     dev.off()
     message("Plot saved to: ", output_path)
   } else {

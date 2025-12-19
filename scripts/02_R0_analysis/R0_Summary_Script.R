@@ -61,6 +61,7 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 #type = "sum" or "avg" for plotting different plot, saving if output_path mentioned, otherwise only plotting
 plot_summary_R0(R0_summary_04_23, 
                 years_range, 
+                legend_title = expression(Mean~Days~per~Year~with~R[0]~ ">= 1"),
                 type = "avg",
                 output_path = paste0(output_dir, "figures/pixel/", "R0_summary_04_23.png"))
 
@@ -105,6 +106,7 @@ for (rcp in rcp_scenarios) {
   plot_summary_R0(
     R0_summary_rcp[[rcp]],
     years_range = years_range_rcp,
+    legend_title = expression(Mean~Days~per~Year~with~R[0]~ ">= 1"),
     type = "avg",
     output_path = paste0(output_dir, "figures/pixel/", "R0_summary_", rcp, ".png")
   )
