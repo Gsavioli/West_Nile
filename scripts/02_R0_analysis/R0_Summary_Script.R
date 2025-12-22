@@ -61,6 +61,7 @@ R0_summary_04_23 <- summarise_R0(R0_raster_04_23)
 #type = "sum" or "avg" for plotting different plot, saving if output_path mentioned, otherwise only plotting
 plot_summary_R0(R0_summary_04_23, 
                 years_range, 
+                legend_title = expression(Mean~Days~per~Year~with~R[0]~ ">= 1"),
                 type = "avg",
                 output_path = paste0(output_dir, "figures/pixel/", "R0_summary_04_23.png"))
 
@@ -105,6 +106,7 @@ for (rcp in rcp_scenarios) {
   plot_summary_R0(
     R0_summary_rcp[[rcp]],
     years_range = years_range_rcp,
+    legend_title = expression(Mean~Days~per~Year~with~R[0]~ ">= 1"),
     type = "avg",
     output_path = paste0(output_dir, "figures/pixel/", "R0_summary_", rcp, ".png")
   )
@@ -161,7 +163,11 @@ st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_
 
 #plotting and saving the plots, for both cantons and communes
 plot_summary_by_location_R0(
-  R0_stats_by_canton_04_23, "2004-2023", type = "avg",
+  R0_stats_by_canton_04_23,
+  years_range = "2004-2023",
+  plot_title = "",
+  type = "avg", 
+  threshold = 1, 
   output_path = paste0(output_dir, "figures/cantons/","R0_summary_by_canton_04_23.png"))
 
 plot_summary_by_location_R0(

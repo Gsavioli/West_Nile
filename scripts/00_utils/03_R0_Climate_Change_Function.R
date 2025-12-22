@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # Script:     R0 and Climate Change Trend Analysis Functions
-# Authors:    Reda Zahri
-# Date:       May 2025
+# Authors:    Reda Zahri, upadated Giulia Savioli
+# Date:       May 2025, December 2025
 # Description:
 #   - Split the 2004-2023 period in two 10-years intervals (2004-2013 and 2014-2023) and check for trends in R0 per pixel, commune and canton
 #   - Analyzing trend of R0 per pixel per year
@@ -74,11 +74,11 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 }
 
 ### PLOTTING DIFF R0 ####
-plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
-  # Palette tricolore : bleu -> gris -> rouge
+plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend_title) {
+  # Set colour palette
   color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  # Échelle fixée de -150 à 150
+  # Fixed colour scale with value range from -150 to 150
   breaks <- seq(-150, 150, length.out = 101)
   
   plt <- rasterVis::levelplot(
@@ -87,22 +87,29 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
     col.regions = color_palette,
     at = breaks,
     main = list(label = title, cex = 2),
+    xlab = list("Longitude", cex = 1.2),    
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
+    
     colorkey = list(
-      labels = list(cex = 1),
+      labels = list(cex = 1.2),
       width = 1.5,
       height = 1
     )
   )
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(plt)
-    dev.off()
+    grid::grid.text(legend_title, rot=90, y=unit(0.55, "npc"), x=unit(0.98, "npc"),
+                    gp = grid::gpar(fontsize = 14))
+        dev.off()
     message("Plot saved to: ", output_path)
   } else {
-    print(plt)  # Affiche localement si pas d'output_path
+    print(plt)  # Display locally if no output_path
   }
 }
+
 
 ### Try to do it per location : either canton or commune
 diff_sum_by_location <- function(location_path, diff_raster){
@@ -196,31 +203,36 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 
 # Plotting locally or saving it if output path is mentionned
 plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
-  # Définir la palette centrée sur 0 : bleu (val. négatives), gris (0), rouge (val. positives)
+  # Define the palette centred around 0: blue (negative values), grey (0), red (positive values)
   my_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  # Définir les coupures fixes
+  # Define the breaks
   breaks <- seq(-4, 4, length.out = 101)
   
-  # Création du plot
+  # Create plot
   plt <- rasterVis::levelplot(
     raster_obj,
     margin = FALSE,
     col.regions = my_palette,
     at = breaks,
+    xlab = list("Longitude", cex = 1.2),    
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
     colorkey = list(
       space = "right",
-      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4")),
+      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4"), cex = 1.2),   
       width = 1.5,
       height = 1
     ),
     main = list(label = title, cex = 1.5)
   )
   
-  # Sauvegarde ou affichage
+  # Save or diplay
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1300, height = 1000, res = 200)
     print(plt)
+    grid::grid.text("Slope", y=unit(0.92, "npc"), x=unit(0.95, "npc"),
+                    gp = grid::gpar(fontsize = 14))
     dev.off()
     message("Plot saved to: ", output_path)
   } else {

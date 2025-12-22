@@ -50,9 +50,10 @@ writeRaster(diff_raster_04_23, filename = "output/03_climate_change_analysis/ras
 
 # plotting the results, 
 plot_diff_raster(diff_raster_04_23,
-                 output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_23_14_vs_13_04.png"
-                 ))
-
+                 output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_23_14_vs_13_04.png"),
+                 title = "",
+                 legend_title = expression(Difference~"in"~Mean~Days~per~Year~with~R[0]~ ">= 1")
+                 )
 
 ###computing the diff result per cantons and communes
 #setting path to swiss borders
@@ -131,7 +132,10 @@ for (rcp in rcp_scenarios) {
   
   #Save the figure
   plot_diff_raster(diff_raster_rcp[[rcp]],
-                   output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"))
+                   output_path = paste0(output_dir, "figures/pixel/", "R0_avg_diff_39_30_vs_23_14_", rcp, ".png"),
+                   title = "",
+                   legend_title = expression(Difference~"in"~Mean~Days~per~Year~with~R[0]~ ">= 1")
+  )
   
 
   #doing the analysis per municipality
