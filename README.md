@@ -13,12 +13,15 @@ West_Nile/
 │   ├── 02_R0_analysis/                 # Calculation of R0 values from input data
 │   ├── 03_climate_change_analysis/     # Comparison of historical vs future scenarios
 │   ├── 04_elevation_analysis/          # Spatial correlation with elevation
-│   └── 05_metadata/                    # Metadata preparation and summary
+│   ├── 05_metadata/                    # Metadata preparation and summary
+│   └── 06_sensitivity_analysis/        # Perform sensitivity analysis (Temperaturea and M/B ratio)
 │
-├── output/                             # Outputs of corresponging R.script 
+├── output/                             # Outputs of corresponding R.script 
 │   ├── 02_R0_analysis/             
 │   ├── 03_climate_change_analysis/
-│   └── 04_elevation_analysis/
+│   ├── 04_elevation_analysis/
+│   ├── 05_metadata/                    # Store the metadata
+│   └── 06_sensitivity_analysis/       # Store sensitivtiy analysis plots
 │
 ├── LICENSE                             # License regulation for using and sharing this project
 │
@@ -143,9 +146,14 @@ To run the full analysis pipeline, follow the numerical order of the script fold
 5. Create metadata tables
 
    ```r
-   source("scripts/04_elevation_analysis/Metadata_Script.R")
+   source("scripts/05_metadata/Metadata_Script.R")
    ```
 
+6. Perform sensitivity analysis
+
+   ```r
+   source("scripts/06_sensitivity_analysis/Sensitivity Analysis Script.R")
+   ``
 Each script writes intermediate results to the `output/` folder and uses the structure under `data/`.
 
 ## Outputs
