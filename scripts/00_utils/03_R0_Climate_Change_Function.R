@@ -111,51 +111,6 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend
 }
 
 
-#DELETE ME LATER:----
-plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_title,
-                            type = c("sum", "avg"), 
-                            threshold = 1, 
-                            output_path = NULL) {
-  type <- match.arg(type)
-  
-  # Select raster to display
-  raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
-  
-  # Define the limits and colour palette (viridis)
-  breaks <- seq(0, 180, length.out = 100)
-  viridis_cols <- viridis::viridis(length(breaks) - 1)
-  
-  plt <- rasterVis::levelplot(
-    raster_to_plot,
-    margin = FALSE,
-    main = list(label = plot_title, cex = 2),
-    xlab = list("Longitude", cex = 1.2),    # <- X axis title + size
-    ylab = list("Latitude", cex = 1.2),
-    scales = list(cex = 1.2),
-    col.regions = viridis_cols,
-    at = breaks,
-    colorkey = list(
-      labels = list(cex = 1.2),
-      width = 2,
-      height = 1
-    )
-  )
-  
-  # Save or display
-  if (!is.null(output_path)) {
-    png(output_path, width = 1750, height = 1000, res = 200)
-    print(plt)
-    grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
-                    gp = grid::gpar(fontsize = 16))
-    dev.off()
-    message("Plot saved to: ", output_path)
-  } else {
-    print(plt)
-  }
-}
-  
-  #END OF DELETE----
-
 ### Try to do it per location : either canton or commune
 diff_sum_by_location <- function(location_path, diff_raster){
   # import the SHP file
@@ -248,31 +203,36 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 
 # Plotting locally or saving it if output path is mentionned
 plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
-  # Définir la palette centrée sur 0 : bleu (val. négatives), gris (0), rouge (val. positives)
+  # Define the palette centred around 0: blue (negative values), grey (0), red (positive values)
   my_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  # Définir les coupures fixes
+  # Define the breaks
   breaks <- seq(-4, 4, length.out = 101)
   
-  # Création du plot
+  # Create plot
   plt <- rasterVis::levelplot(
     raster_obj,
     margin = FALSE,
     col.regions = my_palette,
     at = breaks,
+    xlab = list("Longitude", cex = 1.2),    
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
     colorkey = list(
       space = "right",
-      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4")),
+      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4"), cex = 1.2),   
       width = 1.5,
       height = 1
     ),
     main = list(label = title, cex = 1.5)
   )
   
-  # Sauvegarde ou affichage
+  # Save or diplay
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1300, height = 1000, res = 200)
     print(plt)
+    grid::grid.text("Slope", y=unit(0.92, "npc"), x=unit(0.95, "npc"),
+                    gp = grid::gpar(fontsize = 14))
     dev.off()
     message("Plot saved to: ", output_path)
   } else {
