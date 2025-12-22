@@ -295,8 +295,33 @@ plot_trend_by_location <- function(trend_stats, years_range,
     p <- ggplot(trend_stats) +
       geom_sf(aes_string(fill = fill_var)) +
       my_palette +
-      labs(title = plot_title) +
-      theme_minimal()
+      labs(title = plot_title,
+           fill = fill_label,
+           x= "Longitude",
+           y = "Latitude") +
+      theme_minimal()+
+      guides(
+        fill = guide_colorbar(
+          barwidth = 1.5,    # Make the width larger
+          barheight = 20,   # Increase the height for better visibility
+          # Box around the entire scale + external ticks
+          frame.colour = "black",        # border around scale
+          frame.linewidth = 0.5,
+          ticks.colour = "black"        # tick mark color
+        )
+      ) +
+      theme(
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12),
+        axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        axis.title.y = element_text(hjust = 0.5, vjust = 2),
+        panel.grid = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5),
+        axis.ticks = element_line(colour = "black", linewidth = 0.5),
+        axis.ticks.length = unit(0.2, "cm")
+        
+      )
     
   } else {  # type == "pval"
     plot_title <- title
@@ -306,13 +331,38 @@ plot_trend_by_location <- function(trend_stats, years_range,
     p <- ggplot(trend_stats) +
       geom_sf(aes_string(fill = fill_var)) +
       scale_fill_viridis_c(option = "plasma", direction = -1, name = fill_label) +
-      labs(title = plot_title) +
-      theme_minimal()
-  }
+      labs(title = plot_title,
+           fill = fill_label,
+           x= "Longitude",
+           y = "Latitude") +
+      theme_minimal()+
+      guides(
+        fill = guide_colorbar(
+          barwidth = 1.5,    # Make the width larger
+          barheight = 20,   # Increase the height for better visibility
+          # Box around the entire scale + external ticks
+          frame.colour = "black",        # border around scale
+          frame.linewidth = 0.5,
+          ticks.colour = "black"        # tick mark color
+        )
+      ) +
+      theme(
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12),
+        axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        axis.title.y = element_text(hjust = 0.5, vjust = 2),
+        panel.grid = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5),
+        axis.ticks = element_line(colour = "black", linewidth = 0.5),
+        axis.ticks.length = unit(0.2, "cm")
+        
+      )
+      }
   
   # Export ou affichage
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(p)
     dev.off()
     message("Plot saved to: ", output_path)
@@ -320,3 +370,66 @@ plot_trend_by_location <- function(trend_stats, years_range,
     print(p)
   }
 }
+
+#DELETE ME LATER----
+plot_summary_by_location_R0 <- function(R0_stats, years_range,
+                                        plot_title = "",
+                                        type = c("sum", "avg"), 
+                                        threshold = 1, 
+                                        output_path = NULL) {
+  type <- match.arg(type)
+  
+  # Select the variable to represent
+  fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
+  fill_label <- if (type == "sum") expression(Sum~of~Days~per~Year~with~R[0]~ ">= 1") else expression(Mean~Days~per~Year~with~R[0]~ ">= 1")
+  
+  p <- ggplot(R0_stats) +
+    geom_sf(aes(fill = !!sym(fill_var))) +
+    scale_fill_viridis_c(
+      option = "viridis",  # or "magma", "plasma", etc.
+      limits = c(0, 180),  
+      breaks = seq(0,180, by = 20),
+      na.value = "grey90"
+    ) +
+    labs(title = plot_title,
+         fill = fill_label,
+         x= "Longitude",
+         y = "Latitude") +
+    theme_minimal()+
+    guides(
+      fill = guide_colorbar(
+        barwidth = 1.5,    # Make the width larger
+        barheight = 20,   # Increase the height for better visibility
+        title.position = "top",  # Move title to right of bar
+        label.position = "top",   # Keep labels on right too
+        # Box around the entire scale + external ticks
+        frame.colour = "black",        # border around scale
+        frame.linewidth = 0.5,
+        ticks.colour = "black"        # tick mark color
+      )
+    )+
+    theme(
+      legend.position = "right",
+      legend.title    = element_text(angle = 90,vjust = -0.5, hjust = 0.6, size = 14),
+      legend.text = element_text(size = 12),
+      axis.text = element_text(size = 12),
+      axis.title = element_text(size = 14),
+      axis.title.y = element_text(hjust = 0.5, vjust = 2),
+      panel.grid = element_blank(),
+      panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5),
+      axis.ticks = element_line(colour = "black", linewidth = 0.5),
+      axis.ticks.length = unit(0.2, "cm")
+      
+    )
+  
+  # Save or display
+  if (!is.null(output_path)) {
+    png(output_path, width = 1720, height = 1000, res = 200)
+    print(p)
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(p)
+  }
+}
+#END OF DELETE
