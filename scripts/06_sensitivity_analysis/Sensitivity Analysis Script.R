@@ -111,12 +111,16 @@ label_points <- df_ratio_lon %>%
 
 sens_MtoB_plot <- ggplot(df_ratio_lon,aes(x=temp,y=value,color=name)) + 
   geom_line(linewidth = 1) +
-  labs(x = "Temperature (°C)", y = "R0") +
+  labs(x = "Temperature (°C)", y = expression(R[0]~"Value")) +
   labs(color = "M/B Ratio") +
   scale_colour_manual(values = cbPalette)+
   guides(color = guide_legend(reverse = TRUE)) + #so that the legend is in descending order, corresponding to the plot.
-  scale_y_continuous(breaks = seq(0, ceiling(max(df_ratio_lon$value)), by = 2), limits = c(0, NA)) + #so that y-axis scale goes up by 2
-  #geom_text(data = label_points, aes(label = paste0("M/B=", name)), hjust = -1, vjust = -0.5, size = 6, show.legend = FALSE) +
+  scale_x_continuous(limits = c(0, max(df_ratio_lon$temp)), expand = expansion(mult = c(0, 0.05))) +
+  scale_y_continuous(breaks = seq(0, ceiling(max(df_ratio_lon$value)), by = 2), 
+                     limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  #geom_text(data = label_points, aes(label = paste0("M/B=", name)), hjust = -1, vjust = -0.5, size = 6, show.legend = FALSE) + #if you want the labels to be directly above each line in the plot
+  
+  theme_minimal()+
   theme(
     legend.position = "right",
     legend.key.size = unit(1.5, "cm"),      # makes legend keys longer/taller
@@ -129,12 +133,15 @@ sens_MtoB_plot <- ggplot(df_ratio_lon,aes(x=temp,y=value,color=name)) +
   theme(
     axis.title = element_text(size = 18),     # Axis labels
     plot.title = element_text(size = 20, hjust = 0.5),  # Centered title
-    axis.text = element_text(size = 18)       # Axis tick numbers
+    axis.text = element_text(size = 18),       # Axis tick numbers
+    # Remove grid, add axis lines
+    panel.grid = element_blank(),           # No grid lines
+    axis.line = element_line(colour = "black", linewidth = 0.5)  # Black x/y axis lines
   ) +
   
   # Landscape aspect ratio (width:height)
   coord_cartesian(clip = "off") +
-  theme(aspect.ratio = 0.7)  # Taller = more portrait, smaller = more landscape
+  theme(aspect.ratio = 1.5)  # Taller = more portrait, smaller = more landscape
   
   
 #save plot
@@ -142,8 +149,8 @@ ggsave(
   filename = "Sensitivty_R0_MtoB_ratio.png",
   plot = sens_MtoB_plot,
   path = output_dir,
-  width = 4,                  # Optional: set width
-  height = 6,                 # Optional: set height
+  width = 6,                  # Optional: set width
+  height = 8,                 # Optional: set height
   dpi = 300                   # Optional: set resolution
 )
 
