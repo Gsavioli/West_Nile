@@ -120,7 +120,7 @@ plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_tit
   
   # Save or display
   if (!is.null(output_path)) {
-    png(output_path, width = 1750, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(plt)
     grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
                     gp = grid::gpar(fontsize = 16))
@@ -216,7 +216,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   
   # Save or display
   if (!is.null(output_path)) {
-    png(output_path, width = 1750, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(p)
     dev.off()
     message("Plot saved to: ", output_path)

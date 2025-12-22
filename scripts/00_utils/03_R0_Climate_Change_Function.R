@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # Script:     R0 and Climate Change Trend Analysis Functions
-# Authors:    Reda Zahri
-# Date:       May 2025
+# Authors:    Reda Zahri, upadated Giulia Savioli
+# Date:       May 2025, December 2025
 # Description:
 #   - Split the 2004-2023 period in two 10-years intervals (2004-2013 and 2014-2023) and check for trends in R0 per pixel, commune and canton
 #   - Analyzing trend of R0 per pixel per year
@@ -87,22 +87,26 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend
     col.regions = color_palette,
     at = breaks,
     main = list(label = title, cex = 2),
+    xlab = list("Longitude", cex = 1.2),    
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
+    
     colorkey = list(
-      labels = list(cex = 1),
+      labels = list(cex = 1.2),
       width = 1.5,
       height = 1
     )
   )
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1750, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(plt)
-    grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
-                    gp = grid::gpar(fontsize = 16))
+    grid::grid.text(legend_title, rot=90, y=unit(0.55, "npc"), x=unit(0.98, "npc"),
+                    gp = grid::gpar(fontsize = 14))
         dev.off()
     message("Plot saved to: ", output_path)
   } else {
-    print(plt)  # Affiche localement si pas d'output_path
+    print(plt)  # Display locally if no output_path
   }
 }
 
