@@ -21,7 +21,7 @@ West_Nile/
 │   ├── 03_climate_change_analysis/
 │   ├── 04_elevation_analysis/
 │   ├── 05_metadata/                    # Store the metadata
-│   └── 06_sensitivity_analysis/       # Store sensitivtiy analysis plots
+│   └── 06_sensitivity_analysis/        # Store sensitivtiy analysis plots
 │
 ├── LICENSE                             # License regulation for using and sharing this project
 │
