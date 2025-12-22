@@ -74,11 +74,11 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 }
 
 ### PLOTTING DIFF R0 ####
-plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
-  # Palette tricolore : bleu -> gris -> rouge
+plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend_title) {
+  # Set colour palette
   color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
   
-  # Échelle fixée de -150 à 150
+  # Fixed colour scale with value range from -150 to 150
   breaks <- seq(-150, 150, length.out = 101)
   
   plt <- rasterVis::levelplot(
@@ -95,14 +95,62 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "") {
   )
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1750, height = 1000, res = 200)
     print(plt)
-    dev.off()
+    grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
+                    gp = grid::gpar(fontsize = 16))
+        dev.off()
     message("Plot saved to: ", output_path)
   } else {
     print(plt)  # Affiche localement si pas d'output_path
   }
 }
+
+
+#DELETE ME LATER:----
+plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_title,
+                            type = c("sum", "avg"), 
+                            threshold = 1, 
+                            output_path = NULL) {
+  type <- match.arg(type)
+  
+  # Select raster to display
+  raster_to_plot <- if (type == "sum") R0_summary$sum else R0_summary$avg
+  
+  # Define the limits and colour palette (viridis)
+  breaks <- seq(0, 180, length.out = 100)
+  viridis_cols <- viridis::viridis(length(breaks) - 1)
+  
+  plt <- rasterVis::levelplot(
+    raster_to_plot,
+    margin = FALSE,
+    main = list(label = plot_title, cex = 2),
+    xlab = list("Longitude", cex = 1.2),    # <- X axis title + size
+    ylab = list("Latitude", cex = 1.2),
+    scales = list(cex = 1.2),
+    col.regions = viridis_cols,
+    at = breaks,
+    colorkey = list(
+      labels = list(cex = 1.2),
+      width = 2,
+      height = 1
+    )
+  )
+  
+  # Save or display
+  if (!is.null(output_path)) {
+    png(output_path, width = 1750, height = 1000, res = 200)
+    print(plt)
+    grid::grid.text(legend_title, rot=90, y=unit(0.5, "npc"), x=unit(0.98, "npc"),
+                    gp = grid::gpar(fontsize = 16))
+    dev.off()
+    message("Plot saved to: ", output_path)
+  } else {
+    print(plt)
+  }
+}
+  
+  #END OF DELETE----
 
 ### Try to do it per location : either canton or commune
 diff_sum_by_location <- function(location_path, diff_raster){
