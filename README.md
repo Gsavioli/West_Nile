@@ -225,7 +225,7 @@ Click the **"Cite this repository"** button at the top of the GitHub page, or us
 #### BibTeX (Software)
 ```bibtex
 @software{Savioli_West_Nile_2025,
-  author = {Savioli, Giulia and Zahri, Reda and Goepp, Lilian and Guélat, Jérôme and Magouras, Ioannis},
+  author = {Savioli, Giulia and Zahri, Reda},
   title = {Risk Mapping of West Nile Virus for Switzerland},
   year = {2025},
   url = {https://github.com/Gsavioli/West_Nile},
@@ -235,7 +235,7 @@ Click the **"Cite this repository"** button at the top of the GitHub page, or us
 
 #### APA (Software)
 ```
-Savioli, G., Zahri, R., Goepp, L., Guélat, J., & Magouras, I. (2025). Risk Mapping of West Nile Virus for Switzerland (Version 1.0.0) [Computer software]. https://github.com/Gsavioli/West_Nile
+Savioli, G. & Zahri, R. (2025). Risk Mapping of West Nile Virus for Switzerland (Version 1.0.0) [Computer software]. https://github.com/Gsavioli/West_Nile
 ```
 
 ### Citing the Manuscript (Preferred Citation)
