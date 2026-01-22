@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Risk Mapping of West Nile Virus for Switzerland"
+authors:
+  - family-names: "Savioli"
+    given-names: "Giulia"
+    email: "giulia.savioli@unibe.ch"
+    affiliation: "Federal Food Safety and Veterinary Office, Liebefeld, Switzerland; Veterinary Public Health Institute, Vetsuisse Faculty, University of Bern, Switzerland"
+  - family-names: "Zahri"
+    given-names: "Reda"
+    email: "reda.zahri@unibe.ch"
+    affiliation: "Veterinary Public Health Institute, Vetsuisse Faculty, University of Bern, Switzerland"
+  - family-names: "Goepp"
+    given-names: "Lilian"
+    email: "lilian.goepp@unibe.ch"
+    affiliation: "Veterinary Public Health Institute, Vetsuisse Faculty, University of Bern, Switzerland"
+  - family-names: "Guélat"
+    given-names: "Jérôme"
+    email: "jerome.guelat@vogelwarte.ch"
+    affiliation: "Swiss Ornithological Institute, Sempach, Switzerland"
+  - family-names: "Magouras"
+    given-names: "Ioannis"
+    email: "ioannis.magouras@unibe.ch"
+    affiliation: "Veterinary Public Health Institute, Vetsuisse Faculty, University of Bern, Switzerland"
+repository-code: "https://github.com/Gsavioli/West_Nile"
+abstract: "This repository contains R code for modelling the risk of West Nile Virus (WNV) establishment and outbreaks in Switzerland. The model estimates the basic reproduction number (R0) for WNV transmission in the bird-mosquito cycle based on temperature, mosquito abundance, and bird density data. Risk maps are generated showing the average number of days per year where R0 ≥ 1, for both current conditions (2004-2023) and future climate change scenarios (2030-2039). The study identifies high-risk areas concentrated in low-altitude regions including the Swiss Plateau, Canton Ticino, and major valleys, with risk forecast to increase due to climate change, particularly at elevations between 1000-1300m above sea level."
+keywords:
+  - West Nile Virus
+  - vector-borne disease
+  - epidemiology
+  - disease modelling
+  - climate change
+  - Switzerland
+  - basic reproduction number
+  - Culex pipiens
+  - risk mapping
+  - spatial modelling
+  - public health
+license: MIT
+date-released: "2025-01-22"
+version: "1.0.0"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Savioli"
+      given-names: "Giulia"
+    - family-names: "Zahri"
+      given-names: "Reda"
+    - family-names: "Goepp"
+      given-names: "Lilian"
+    - family-names: "Guélat"
+      given-names: "Jérôme"
+    - family-names: "Magouras"
+      given-names: "Ioannis"
+  title: "Risk Mapping of West Nile Virus for Switzerland"
+  year: 2025
+  status: "submitted"
+  # Once published, update with:
+  # journal: "Journal Name"
+  # volume: X
+  # issue: X
+  # doi: "10.xxxx/xxxxx"
