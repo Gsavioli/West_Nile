@@ -7,7 +7,7 @@ rm(list=ls())
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #importing .nc temp files 
 files <- c("data/raw/temperature/obs_temp_04_08.nc", 
