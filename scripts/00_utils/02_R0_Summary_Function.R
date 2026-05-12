@@ -45,7 +45,7 @@ calc_R0_psi <- function(x, pb, rb){
   mt <- pmax(1 / (-5.24 * x + 178.32), 0)
   EIPt <- pmax(-0.14 * (x - 5.43) * (x - 34.36), 0)
   
-  result <- sqrt((at^2 * pb * bct * exp(-mt * EIPt)) / (rb * mt))
+  result <- sqrt((at^2 * pb^2 * bct * exp(-mt * EIPt)) / (rb * mt))
   result[!valid] <- NA
   
   result[mt==0] = 0
