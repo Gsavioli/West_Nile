@@ -12,7 +12,7 @@ library(paletteer)
 library(patchwork)
 
 #set working directory to project folder
-setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #setting output directory to save results
 output_dir <- "output/03_climate_change_analysis/"

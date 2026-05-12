@@ -18,7 +18,7 @@ library(sf)
 
 
 #set working directory to project folder
-setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #source external functions for loading data, computing R0, summarizing and plotting
 source("scripts/00_utils/03_R0_Climate_Change_Function.R")
