@@ -15,7 +15,7 @@ library(dplyr)
 library(openxlsx)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 
 
