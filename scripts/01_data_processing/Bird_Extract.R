@@ -6,7 +6,7 @@
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 # Load bird data (in nesting pairs, 1x1 km resolution)
 amsel <- rast("data/raw/bird/amsel.tif")

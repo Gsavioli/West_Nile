@@ -12,7 +12,7 @@ library(paletteer)
 library(patchwork)
 
 #set working directory to project folder
-setwd("C:/Users/Giulia/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #setting output directory to save results
 output_dir <- "output/03_climate_change_analysis/"
@@ -239,7 +239,18 @@ summary_long_temp <- diff_summary_df %>%
 temp_diff_commune_plot <-
   ggplot(summary_long_temp, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = "dodge") +
+  
+  geom_text(
+    aes(label = round(MeanDiff,1)),
+    position = position_dodge(0.9),
+    hjust = 1.1,
+    size = 3
+  )+
+  
   coord_flip() +
+  
+  scale_y_continuous(limits = c(-3, 0)) +
+  
   labs(y = "Mean Daily Temperature Difference (°C)",
        x = "Municipality") +
   theme(legend.position = "none")
@@ -254,10 +265,18 @@ summary_long_mosq <- diff_summary_df %>%
 
 mosq_diff_commune_plot <- 
   ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
-  geom_col(position = "dodge") +
+  geom_col(position = position_dodge(0.9)) +
+  geom_text(
+    aes(label = round(MeanDiff,1)),
+    position = position_dodge(0.9),
+    hjust = 1.1,
+    size = 3
+  )+
   coord_flip() +
-  scale_y_log10() +         # Log10 transform of the y-axis
-  labs(y = "Log10(Mean Daily Mosquito Difference)\n (number of adult mosquitoes)",
+  
+  scale_y_continuous(limits = c(-2800, 0)) +
+  
+  labs(y = "Mean Daily Mosquito Difference\n (number of adult mosquitoes)",
        x = "Municipality")+
   theme(legend.position = "none")
 
@@ -310,6 +329,13 @@ elev_neg_communes <- elev_df %>%
 elev_neg_communes_plot <-
   ggplot(elev_neg_communes, aes(x = name, y = elevation)) +
   geom_col() +                       # bar chart with heights = elevation
+  
+  scale_x_discrete(labels = function(x) #use this to split the longer municipality names over two lines (looks better on plot)
+    gsub("Comunanza Cadenazzo/Monteceneri",
+         "Comunanza Cadenazzo/\nMonteceneri",
+         x)
+  ) +
+  
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +   # rotate labels
   labs(x = "Municipality", y = "Elevation (m)")
 

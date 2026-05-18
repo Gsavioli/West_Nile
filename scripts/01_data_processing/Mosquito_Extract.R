@@ -4,9 +4,10 @@
 
 #importing modules
 library(terra)
+library(ncdf4)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #setting the path of the mosquito data
 mosquito_path <- "data/raw/mosquito/culex_2000_2023_modified_larvae_threshold0999.nc"

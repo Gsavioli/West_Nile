@@ -7,7 +7,7 @@ rm(list=ls())
 library(terra)
 
 #setting working directory
-setwd("~/Uni/Master/Fourth Semester/Master Thesis/GitHub/West_Nile/")
+setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #Load the 200m elevation raster (.asc format)
 elev_200m <- rast("data/raw/elevation/DHM200.asc")
