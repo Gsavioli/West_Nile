@@ -227,9 +227,9 @@ plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
     main = list(label = title, cex = 1.5)
   )
   
-  # Save or diplay
+  # Save or display
   if (!is.null(output_path)) {
-    png(output_path, width = 1300, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(plt)
     grid::grid.text("Slope", y=unit(0.92, "npc"), x=unit(0.95, "npc"),
                     gp = grid::gpar(fontsize = 14))
