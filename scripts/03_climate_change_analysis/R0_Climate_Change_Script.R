@@ -168,6 +168,15 @@ for (rcp in rcp_scenarios) {
   
 }
 
+#saving into shp files for the metadata
+for (rcp in names(diff_communes_clean_rcp)) {
+  st_write(
+    diff_communes_clean_rcp[[rcp]],
+    paste0(output_dir, "shapefiles/diff_commune_", rcp, ".shp"),
+    delete_layer = TRUE
+  )
+}
+
 ##2) Negative difference communes----
 #Some commmunes show a reduction in the number of days at risk in 2030-2039
 #compared to 2014-2023. We investigate why this might be the case here.

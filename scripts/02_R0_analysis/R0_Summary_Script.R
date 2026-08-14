@@ -119,7 +119,7 @@ cantons_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.
 communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp"
 
 
-# --- current period inputs (2004-2023) ---
+#####a.current period inputs (2004-2023)----
 #summarize by municipalities : either canton or communes
 R0_stats_by_canton_04_23 <- R0_summary_by_location(cantons_path, R0_summary_04_23)
 R0_stats_by_commune_04_23 <- R0_summary_by_location(communes_path, R0_summary_04_23)
@@ -157,7 +157,7 @@ for (i in which(is.na(R0_stats_by_commune_04_23$R0_sum))) {
   }
 }
 
-#saving into shp files
+#saving into shp files for the metadata
 st_write(R0_communes_clean, "output/02_R0_analysis/shapefiles/R0_summary_commune_04_23.shp", delete_layer = TRUE)
 st_write(R0_stats_by_canton_04_23, "output/02_R0_analysis/shapefiles/R0_summary_canton_04_23.shp", delete_layer = TRUE)
 
@@ -176,7 +176,7 @@ plot_summary_by_location_R0(
 )
 
 
-# --- future period inputs (2030-2039 RCP scenarios) ---
+####b.future period inputs (2030-2039 RCP scenarios)----
 #summarize by municipalities : either canton or communes
 R0_stats_by_canton_rcp <- list()
 R0_stats_by_commune_rcp <- list()
@@ -188,27 +188,39 @@ for (rcp in rcp_scenarios) {
   R0_stats_by_commune_rcp[[rcp]] <- R0_summary_by_location(communes_path, R0_summary_rcp[[rcp]])
   
   # For 4 communes (all in Vaud), we get NAs value because of overlap issues with Léman lake
-  R0_communes_clean[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
+  R0_communes_clean_rcp[[rcp]] <- R0_stats_by_commune_rcp[[rcp]]
   
   #replace the na R0 values for the missing communes with mean value from the neighbouring communes
-  for (i in which(is.na(R0_communes_clean[[rcp]]$R0_sum))) {
+  for (i in which(is.na(R0_communes_clean_rcp[[rcp]]$R0_sum))) {
     # Get touching communes (indices)
     neighbors <- neighbor_idx[[i]]
     # Remove neighbours with missing R0
-    valid_neighbors <- neighbors[!is.na( R0_communes_clean[[rcp]]$R0_sum[neighbors])]
+    valid_neighbors <- neighbors[!is.na( R0_communes_clean_rcp[[rcp]]$R0_sum[neighbors])]
     # Compute average values and assign
     if (length(valid_neighbors) > 0) {
-      R0_communes_clean[[rcp]]$R0_sum[i] <- mean(R0_communes_clean[[rcp]]$R0_sum[valid_neighbors], na.rm = TRUE)
-      R0_communes_clean[[rcp]]$R0_avg[i] <- mean(R0_communes_clean[[rcp]]$R0_avg[valid_neighbors], na.rm = TRUE)
+      R0_communes_clean_rcp[[rcp]]$R0_sum[i] <- mean(R0_communes_clean[[rcp]]$R0_sum[valid_neighbors], na.rm = TRUE)
+      R0_communes_clean_rcp[[rcp]]$R0_avg[i] <- mean(R0_communes_clean[[rcp]]$R0_avg[valid_neighbors], na.rm = TRUE)
     }
   }
+  
   plot_summary_by_location_R0(
     R0_stats_by_canton_rcp[[rcp]], years_range_rcp, type = "avg",
     output_path = paste0(output_dir, "figures/cantons/", "R0_summary_by_canton_", rcp, ".png")
   )
   
   plot_summary_by_location_R0(
-    R0_communes_clean[[rcp]], years_range_rcp, type = "avg",
+    R0_communes_clean_rcp[[rcp]], years_range_rcp, type = "avg",
     output_path = paste0(output_dir, "figures/communes/", "R0_summary_by_commune_", rcp, ".png")
+  )
+}
+
+
+
+#saving into shp files for the metadata
+for (rcp in names(R0_communes_clean_rcp)) {
+  st_write(
+    R0_communes_clean_rcp[[rcp]],
+    paste0("output/02_R0_analysis/shapefiles/R0_summary_commune_", rcp, ".shp"),
+    delete_layer = TRUE
   )
 }
