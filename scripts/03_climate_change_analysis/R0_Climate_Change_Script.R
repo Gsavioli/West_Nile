@@ -181,8 +181,9 @@ for (rcp in names(diff_communes_clean_rcp)) {
 #Some commmunes show a reduction in the number of days at risk in 2030-2039
 #compared to 2014-2023. We investigate why this might be the case here.
 
-#First, view the raster for one of the RCPs - here we use RCP85, as the worse case scenario
-plot_diff_raster_rcp <- ggplot(diff_communes_clean_rcp[["RCP85"]]) +
+#First, view the raster for one of the RCPs - here we use RCP26, as the best case scenario
+#(further checks have shown that under RCP45 and 85, the negative communes are a subset of those found under RCP26)
+plot_diff_raster_rcp <- ggplot(diff_communes_clean_rcp[["RCP26"]]) +
     geom_sf(aes(fill = R0_diff)) +
     scale_fill_gradient2(
       low = "blue", mid = "grey", high = "red",
@@ -198,7 +199,7 @@ plot_diff_raster_rcp <- ggplot(diff_communes_clean_rcp[["RCP85"]]) +
 
 #extract the communes with negative differences
 
-neg_communes <- diff_communes_clean_rcp[["RCP85"]][diff_communes_clean_rcp[["RCP85"]]$R0_diff<0, ]
+neg_communes <- diff_communes_clean_rcp[["RCP26"]][diff_communes_clean_rcp[["RCP26"]]$R0_diff<0, ]
 
 print(neg_communes[, c("NAME", "R0_diff")])
 
