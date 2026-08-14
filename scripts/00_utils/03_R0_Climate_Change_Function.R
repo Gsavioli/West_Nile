@@ -76,7 +76,7 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 ### PLOTTING DIFF R0 ####
 plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend_title) {
   # Set colour palette
-  color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
+  color_palette <- colorRampPalette(c("blue", "beige", "red"))(100)
   
   # Fixed colour scale with value range from -150 to 150
   breaks <- seq(-150, 150, length.out = 101)
@@ -135,7 +135,7 @@ plot_diff_raster_by_location <- function(diff_location, output_path = NULL, titl
   plt <- ggplot(diff_location) +
     geom_sf(aes(fill = R0_diff)) +
     scale_fill_gradient2(
-      low = "blue", mid = "grey", high = "red",
+      low = "blue", mid = "beige", high = "red",
       midpoint = 0,
       limits = c(-60, 60),
       oob = scales::squish) +
@@ -232,8 +232,8 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 
 # Plotting locally or saving it if output path is mentioned
 plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
-  # Define the palette centred around 0: blue (negative values), grey (0), red (positive values)
-  my_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
+  # Define the palette centred around 0: blue (negative values), beige (0), red (positive values)
+  my_palette <- colorRampPalette(c("blue", "beige", "red"))(100)
   
   # Define the breaks
   breaks <- seq(-4, 4, length.out = 101)
@@ -310,11 +310,11 @@ plot_trend_by_location <- function(trend_stats, years_range,
     fill_var <- "R0_slope"
     fill_label <- "Slope"
     
-    # Palette symétrique centrée à 0
+    # Symmetric palette centred around 0
     color_limits <- c(-4, 4)
     my_palette <- scale_fill_gradient2(
       low = "blue",
-      mid = "grey",
+      mid = "beige",
       high = "red",
       midpoint = 0,
       limits = color_limits,
@@ -389,7 +389,7 @@ plot_trend_by_location <- function(trend_stats, years_range,
       )
       }
   
-  # Export ou affichage
+  # Save or display
   if (!is.null(output_path)) {
     png(output_path, width = 1300, height = 1000, res = 200)
     print(p)
