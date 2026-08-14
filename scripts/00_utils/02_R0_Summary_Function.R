@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # Script:     R0 Risk Map Functions
-# Authors:    Reda Zahri, Giulia Savioli, Lilian Goepp
+# Authors:   Giulia Savioli, Reda Zahri, Lilian Goepp
 # Date:       May 2025
 # Description:
 #   - Computes the basic reproduction number (R0) for WNV at pixel level

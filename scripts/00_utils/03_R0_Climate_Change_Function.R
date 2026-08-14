@@ -46,7 +46,7 @@ split_in_equal_bins <- function(raster, dates) {
     dates_second_last_bin = second_last_bin_dates))
 }
 
-#binnarize for each period and/or interval and computing the sum of days for which R0 >= 1 per pixel
+#binarize for each period and/or interval and computing the sum of days for which R0 >= 1 per pixel
 binary_sum_raster <- function(raster_subset) {
   binary_raster <- raster_subset >= 1
   sum(binary_raster, na.rm = TRUE)
@@ -76,7 +76,7 @@ diff_sum_r0_last_bins <- function(raster_last_bin, raster_second_last_bin, dates
 ### PLOTTING DIFF R0 ####
 plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend_title) {
   # Set colour palette
-  color_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
+  color_palette <- colorRampPalette(c("blue", "beige", "red"))(100)
   
   # Fixed colour scale with value range from -150 to 150
   breaks <- seq(-150, 150, length.out = 101)
@@ -135,19 +135,48 @@ plot_diff_raster_by_location <- function(diff_location, output_path = NULL, titl
   plt <- ggplot(diff_location) +
     geom_sf(aes(fill = R0_diff)) +
     scale_fill_gradient2(
-      low = "blue", mid = "grey", high = "red",
+      low = "blue", mid = "beige", high = "red",
       midpoint = 0,
       limits = c(-60, 60),
-      oob = scales::squish
-    ) +
+      oob = scales::squish) +
+    
     labs(
       title = title,
-      fill = "Difference"
-    ) +
-    theme_minimal()
+      fill = expression(Difference~"in"~Mean~Days~per~Year~with~R[0]~ ">= 1"),
+      x= "Longitude",
+      y = "Latitude") +
+    
+    theme_minimal()+
+    guides(
+      fill = guide_colorbar(
+        barwidth = 1.5,    # Make the width larger
+        barheight = 20,   # Increase the height for better visibility
+        title.position = "right",  # Move title to right of bar
+        label.position = "right",   # Keep labels on right too
+        # Box around the entire scale + external ticks
+        frame.colour = "black",        # border around scale
+        frame.linewidth = 0.5,
+        ticks.colour = "black"        # tick mark color
+      )
+    )+
+    theme(
+      legend.position = "right",
+      legend.title    = element_text(angle = 90,vjust = -0.5, hjust = 0.6, size = 14),
+      legend.text = element_text(size = 12),
+      axis.text = element_text(size = 12),
+      axis.title = element_text(size = 14),
+      axis.title.y = element_text(hjust = 0.5, vjust = 2),
+      panel.grid = element_blank(),
+      panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5),
+      axis.ticks = element_line(colour = "black", linewidth = 0.5),
+      axis.ticks.length = unit(0.2, "cm")
+      
+    )
+  
+  #save or display
   
   if (!is.null(output_path)) {
-    png(output_path, width = 1200, height = 1000, res = 200)
+    png(output_path, width = 1720, height = 1000, res = 200)
     print(plt)
     dev.off()
     message("Plot saved to: ", output_path)
@@ -203,8 +232,8 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 
 # Plotting locally or saving it if output path is mentioned
 plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
-  # Define the palette centred around 0: blue (negative values), grey (0), red (positive values)
-  my_palette <- colorRampPalette(c("blue", "grey", "red"))(100)
+  # Define the palette centred around 0: blue (negative values), beige (0), red (positive values)
+  my_palette <- colorRampPalette(c("blue", "beige", "red"))(100)
   
   # Define the breaks
   breaks <- seq(-4, 4, length.out = 101)
@@ -281,11 +310,11 @@ plot_trend_by_location <- function(trend_stats, years_range,
     fill_var <- "R0_slope"
     fill_label <- "Slope"
     
-    # Palette symétrique centrée à 0
+    # Symmetric palette centred around 0
     color_limits <- c(-4, 4)
     my_palette <- scale_fill_gradient2(
       low = "blue",
-      mid = "grey",
+      mid = "beige",
       high = "red",
       midpoint = 0,
       limits = color_limits,
@@ -360,7 +389,7 @@ plot_trend_by_location <- function(trend_stats, years_range,
       )
       }
   
-  # Export ou affichage
+  # Save or display
   if (!is.null(output_path)) {
     png(output_path, width = 1300, height = 1000, res = 200)
     print(p)

@@ -107,7 +107,7 @@ plot_R0_altitude_heatmap <- function(dataframe,
     coord_cartesian(xlim = c(floor(x_min), ceiling(x_max)), ylim = c(floor(y_min), ceiling(y_max))) +
 
     labs(x = "Altitude (m a.s.l.)",
-         y = "Change in Risk (days)") +
+         y = "Change in Suitability (days)") +
     
     # Add mean points + SD error bars per elevation bin
     geom_point(data = stats_df, 

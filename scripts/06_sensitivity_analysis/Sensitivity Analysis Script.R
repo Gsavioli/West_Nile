@@ -31,7 +31,7 @@ output_dir <- "output/06_sensitivity_analysis/"
 #first, we apply the function using a range of temperature values, with M and B
 #remaining constant , such that M/B = 1 (i.e. applying the function only to R0_psi)
 
-#create a vector of temperatures to be modeled
+#create a vector of temperatures to be modelled
 temp_vec <- seq(0,40,0.01)
 
 #apply the R0 function to this vector, setting your constants pb = 0.81 and rb= 0.19

@@ -263,6 +263,10 @@ summary_long_mosq <- diff_summary_df %>%
                names_to = "Type",
                values_to = "MeanDiff")
 
+#exclude Morcote from the plot for readability, due to extremey high value for mosquitoes (Almost 6,000,000)
+summary_long_mosq <- summary_long_mosq %>%
+  filter(NAME != "Morcote")
+
 mosq_diff_commune_plot <- 
   ggplot(summary_long_mosq, aes(x = reorder(NAME, MeanDiff), y = MeanDiff, fill = Type)) +
   geom_col(position = position_dodge(0.9)) +
@@ -274,10 +278,11 @@ mosq_diff_commune_plot <-
   )+
   coord_flip() +
   
-  scale_y_continuous(limits = c(-2800, 0)) +
+  scale_y_continuous(limits = c(-2800, 100)) +
   
   labs(y = "Mean Daily Mosquito Difference\n (number of adult mosquitoes)",
-       x = "Municipality")+
+       x = "Municipality",
+       caption = "Note: Municipality ;Morcote excluded from plot (value ≈ 5,652,280) for readability.")+
   theme(legend.position = "none")
 
 
