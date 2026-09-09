@@ -207,7 +207,7 @@ print(neg_communes[, c("NAME", "R0_diff")])
 st_write(neg_communes, paste0(output_dir,"/shapefiles/negative_R0_difference_communes.shp"), append = FALSE)
 
 ##3)Yearly Trend in R0----
-#Analyzing yearly trend of R0 doing a linear regression
+#Analysing yearly trend of R0 doing a linear regression
 
 ### --- current period inputs (2004-2023)---
 # first, stacking the sum of R0 per year
@@ -218,8 +218,8 @@ trend_stats_04_23 <- calculate_trend_stats(R0_per_year_04_23)
 plot_trend_raster(trend_stats_04_23$slope,
             output_path = paste0(output_dir, "figures/trend/", "R0_trends_04_23.png"))
 
-# Analyzing the yearly trend per municipality
-# Apply to function to summary it per location
+# Analysing the yearly trend per municipality
+# Apply function to summarise it per location
 commune_trend <- R0_trend_by_location(communes_path, trend_stats_04_23)
 canton_trend <- R0_trend_by_location(cantons_path, trend_stats_04_23)
 
