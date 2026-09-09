@@ -232,11 +232,30 @@ calculate_trend_stats <- function(r0_per_year_stack) {
 
 # Plotting locally or saving it if output path is mentioned
 plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
-  # Define the palette centred around 0: blue (negative values), beige (0), red (positive values)
+  
+  # Palette: blue (negative) -> beige (0) -> red (positive), 100 colors total
   my_palette <- colorRampPalette(c("blue", "beige", "red"))(100)
   
-  # Define the breaks
-  breaks <- seq(-4, 4, length.out = 101)
+  # Get actual min/max of the raster
+  rng <- if (inherits(raster_obj, "SpatRaster")) {
+    as.numeric(terra::minmax(raster_obj))
+  } else {
+    raster::cellStats(raster_obj, range)
+  }
+  min_val <- rng[1]
+  max_val <- rng[2]
+  
+  # Build breaks: 50 bins from min -> 0, and 50 bins from 0 -> max
+  # This keeps 0 aligned with the beige midpoint of the palette,
+  # while letting each side stretch to its own true extreme.
+  breaks <- c(
+    seq(min_val, 0, length.out = 51),
+    seq(0, max_val, length.out = 51)[-1]  # drop duplicate 0
+  )
+  
+  # Tick labels: true values at min/0/max, but rounded for display
+  label_at     <- c(min_val, 0, max_val)
+  label_text   <- c(as.character(round(min_val, 1)), "0", as.character(ceiling(max_val)))
   
   # Create plot
   plt <- rasterVis::levelplot(
@@ -249,7 +268,7 @@ plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
     scales = list(cex = 1.2),
     colorkey = list(
       space = "right",
-      labels = list(at = c(-4, 0, 4), labels = c("-4", "0", "4"), cex = 1.2),   
+      labels = list(at = label_at, labels = label_text, cex = 1.2),
       width = 1.5,
       height = 1
     ),
@@ -260,7 +279,7 @@ plot_trend_raster <- function(raster_obj, title = "", output_path = NULL) {
   if (!is.null(output_path)) {
     png(output_path, width = 1300, height = 1000, res = 200)
     print(plt)
-    grid::grid.text("Slope", y=unit(0.92, "npc"), x=unit(0.95, "npc"),
+    grid::grid.text("Slope", y = unit(0.92, "npc"), x = unit(0.95, "npc"),
                     gp = grid::gpar(fontsize = 14))
     dev.off()
     message("Plot saved to: ", output_path)
@@ -310,14 +329,21 @@ plot_trend_by_location <- function(trend_stats, years_range,
     fill_var <- "R0_slope"
     fill_label <- "Slope"
     
-    # Symmetric palette centred around 0
-    color_limits <- c(-4, 4)
+    # Get min/max from the data
+    vals <- trend_stats[[fill_var]]
+    min_val <- min(vals, na.rm = TRUE)
+    max_val <- max(vals, na.rm = TRUE)
+    
+    # Scale extends across the data range, with ticks/labels at 0 and 2
+    color_limits <- c(min_val, max_val)
     my_palette <- scale_fill_gradient2(
       low = "blue",
       mid = "beige",
       high = "red",
       midpoint = 0,
       limits = color_limits,
+      breaks = c(0,1,2),
+      labels = c("0", "1", "2"),
       name = fill_label
     )
     
