@@ -3,10 +3,10 @@
 # Author:     Reda Zahri
 # Date:       July 2025
 # Description:
-#   - Create Metadata for each commune and canton with our three Analysis at municipality level (only targetting the historical period 2004-2023)
-#   - Components are : Summary of Avg number of days where R0 >= 1 (Summary)
-#   -                  Increase of R0 over the historical period   (Climate Change)
-#   -                  Pattern of the R0 behavior over the years   (Trend Analysis)
+#   - Create Metadata for each commune and canton with our three Analysis at municipality level (only targeting the historical period 2004-2023)
+#   - Components are : Summary of Avg number of days where R0 >= 1               (Transmission suitability)
+#                      Increase of transmission suitability between time periods (Climate Change)
+#                      Trend in number of days with of R0 >=1 in past 20 years   (Trend Analysis)
 # ------------------------------------------------------------------------------
 
 #importing modules
@@ -37,16 +37,16 @@ summary_df_canton <- summary_sf_canton %>%
 
 diff_df_canton <- diff_sf_canton %>%
   st_drop_geometry() %>%
-  select(ID_Canton = KANTONSNUM, R0_diff = R0_diff)
+  select(ID_Canton = KANTONSNUM, Canton_Name = NAME, R0_diff = R0_diff)
 
 trend_df_canton <- trend_sf_canton %>%
   st_drop_geometry() %>%
-  select(ID_Canton = KANTONSNUM, R0_trend = R0_slope)
+  select(ID_Canton = KANTONSNUM, Canton_Name = NAME, R0_trend = R0_slope)
 
 #Merge into one metadata table
 metadata_canton <- summary_df_canton %>%
-  left_join(diff_df_canton, by = "ID_Canton") %>%
-  left_join(trend_df_canton, by = "ID_Canton")
+  left_join(diff_df_canton, by = c("ID_Canton", "Canton_Name")) %>%
+  left_join(trend_df_canton, by = c("ID_Canton", "Canton_Name"))
 
 #Saving Canton's Metada
 output_excel <- "output/05_metadata/metadata_canton_2004_2023.xlsx"
@@ -114,6 +114,17 @@ trend_df_commune_04_23 <- trend_sf_commune_04_23 %>%
   select(ID_Commune = BFS_NUMMER, R0_trend = R0_slope)
 
 
+# To get the canton names, read the canton shapefile
+cantons <- st_read("data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp")
+
+# Extract just the lookup table: number <-> name, drop geometry, drop duplicates
+canton_lookup <- cantons %>%
+  st_drop_geometry() %>%
+  select(KANTONSNUM, NAME) %>%
+  distinct() %>%
+  rename(ID_Canton = KANTONSNUM,
+         Canton_Name = NAME)
+
 #Merge into one metadata table
 metadata_commune <- summary_df_commune_04_23 %>%
   left_join(summary_df_commune_rcp26, by = "ID_Commune") %>% 
@@ -123,8 +134,12 @@ metadata_commune <- summary_df_commune_04_23 %>%
   left_join(diff_sf_commune_rcp26, by = "ID_Commune") %>% 
   left_join(diff_sf_commune_rcp45, by = "ID_Commune") %>% 
   left_join(diff_sf_commune_rcp85, by = "ID_Commune") %>% 
-  left_join(trend_df_commune_04_23, by = "ID_Commune")
+  left_join(trend_df_commune_04_23, by = "ID_Commune") %>%
+  left_join(canton_lookup, by = "ID_Canton")
 
+#put canton name as fourth column
+metadata_commune <- metadata_commune %>%
+  relocate(Canton_Name, .after = 3)
 
 # /!\Post-processing duplicates names in communes
 # --> can be from separated shapes from the same communes, various different communes with same name
