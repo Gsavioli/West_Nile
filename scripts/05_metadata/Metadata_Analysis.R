@@ -3,7 +3,7 @@
 # Author:     Giulia Savioli
 # Date:       September 2026
 # Description:
-#   - Provide some plots and summary values for the reuslts section based on the metadata
+#   - Provide some plots and summary values for the results section based on the metadata
 # ------------------------------------------------------------------------------
 
 #importing modules
@@ -88,7 +88,7 @@ plot_top_decile_by_canton <- function(df,
   }
   
   # Plot: raw counts, ordered descending
-  p <- ggplot(summary_df, aes(x = reorder(.data[[group_var]], n_top), y = n_top)) +
+  p1 <- ggplot(summary_df, aes(x = reorder(.data[[group_var]], n_top), y = n_top)) +
     geom_col(fill = "firebrick", alpha = 0.8) +
     geom_text(aes(label = n_top), hjust = -0.2, size = 3.5) +
     coord_flip() +
@@ -102,7 +102,23 @@ plot_top_decile_by_canton <- function(df,
       plot.title = element_text(size = 13, face = "bold")
     )
   
-  return(list(plot = p, summary = summary_df, threshold = threshold))
+  # Plot percentage of canton in top 10%
+  
+  p2 <- ggplot(summary_df, aes(x = reorder(.data[[group_var]], pct_of_canton), y = pct_of_canton)) +
+    geom_col(fill = "firebrick", alpha = 0.8) +
+    geom_text(aes(label = paste0(sprintf("%.2f", pct_of_canton), "%")), hjust = -0.2, size = 3.5) +
+    coord_flip() +
+    labs(title = title,
+         x = "Canton",
+         y = paste0("Percentage of municipalities per canton in the top ", top_pct * 100, "%")) +
+    theme_minimal() +
+    theme(
+      axis.text = element_text(size = 10),
+      axis.title = element_text(size = 12),
+      plot.title = element_text(size = 13, face = "bold")
+    )
+  
+  return(list(plot1 = p1, plot2 = p2, summary = summary_df, threshold = threshold))
 }
 
 
