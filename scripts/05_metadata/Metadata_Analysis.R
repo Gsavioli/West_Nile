@@ -122,7 +122,7 @@ plot_top_decile_by_canton <- function(df,
 }
 
 
-canton_suitability_plot <- canton_box_plot(metadata,
+canton_suitability_boxplot <- canton_box_plot(metadata,
                                            group_var = "Canton_Name", 
                                            value_var = "R0_days_04_23", 
                                            title = "", 
@@ -130,12 +130,26 @@ canton_suitability_plot <- canton_box_plot(metadata,
                                            y_label = NULL,
                                            fill_color = "steelblue",
                                            flip = FALSE)
-canton_suitability_plot
+canton_suitability_boxplot
 
 
-cantons_in_top_10perc_suitbaility <- plot_top_decile_by_canton(metadata, 
+cantons_in_top_10perc_suitability <- plot_top_decile_by_canton(metadata, 
                                                                value_var = "R0_days_04_23", 
                                                                group_var = "Canton_Name",
                                                                top_pct = 0.10,
                                                                title = NULL)
-cantons_in_top_10perc_suitbaility
+cantons_in_top_10perc_suitability
+
+ft <- flextable(cantons_in_top_10perc_suitability$summary) %>%
+  set_header_labels(
+    Canton_Name = "Canton",
+    n_total = "Municipalities (n)",
+    n_top = "Municipalities in Top 10% (n)",
+    pct_of_canton  = "Percentage of municipalities in Canton (%)",
+    pct_of_top_group = "Percentage of municipalities in Top 10% (%)"
+  ) %>%
+  colformat_double(j = c("pct_of_canton", "pct_of_top_group"), digits = 1) %>%
+  autofit()
+
+ft
+save_as_docx(ft, path = "output/05_metadata/rankings_summary_table.docx")

@@ -14,7 +14,7 @@ library(dplyr)
 library(rasterVis)
 library(RColorBrewer)
 library(sf)
-
+library(flextable)
 #set working directory to project folder
 setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
@@ -206,5 +206,77 @@ elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_
                         title = "RCP 4.5")
 elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_day_RCP85.tif",
                         title = "RCP 8.5")
+
+#3) Summary and correlation by elevation ----
+
+##a) summary table----
+summary_df <- R0_diff_vs_elevation_04_23 %>%
+  mutate(elevation_bin = cut_width(elevation_values, width = 250, boundary = 0, dig.lab = 5)) %>%
+  group_by(elevation_bin) %>%
+  summarise(
+    mean = mean(R0_summary_values, na.rm = TRUE),
+    median = median(R0_summary_values, na.rm = TRUE),
+    max = max(R0_summary_values, na.rm = TRUE),
+    min = min(R0_summary_values, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  )
+
+summary_df
+
+ft <- flextable(summary_df) %>%
+  set_header_labels(
+    elevation_bin = "Elevation (m)",
+    mean = "Mean", median = "Median",
+    max = "Max", min = "Min", n = "N"
+  ) %>%
+  colformat_double(j = c("mean", "median", "max", "min"), digits = 2) %>%
+  autofit()
+
+ft
+save_as_docx(ft, path = "output/04_elevation_analysis/tables/R0_elevation_summary.docx")
+
+
+##b) boxplot----
+
+summary_boxplot <- R0_diff_vs_elevation_04_23 %>%
+  mutate(
+    elevation_bin = cut(
+      elevation_values,
+      breaks = c(seq(0, 1750, by = 250), Inf),
+      right = FALSE,
+      labels = c(
+        paste0(seq(0, 1500, by = 250), "-", seq(250, 1750, by = 250)),
+        "1750+"
+      )
+    )
+  ) %>%
+  ggplot(aes(x = elevation_bin, y = R0_summary_values)) +
+  geom_boxplot(fill = "firebrick", alpha = 0.2, coef = NULL) +
+  theme_bw() +
+  xlab("Elevation (m a.s.l.)") +
+  ylab(expression(paste("Days with R"[0] >= 1))) +
+  theme(
+    axis.title.x = element_text(size = 10),
+    axis.title.y = element_text(size = 10),
+    axis.text.x  = element_text(size = 8, angle = 45, hjust = 1),
+    axis.text.y  = element_text(size = 8),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+
+
+summary_boxplot
+
+ggsave(
+  filename = "output/04_elevation_analysis/plots/summary_boxplot.png",
+  plot = summary_boxplot,
+  width = 1200,
+  height = 900,     # pick a height that keeps a sensible aspect ratio
+  units = "px",
+  dpi = 300,
+  bg = "white"
+)
+
 
 
