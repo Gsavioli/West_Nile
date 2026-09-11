@@ -20,7 +20,7 @@ rasters <- lapply(files, rast)
 temp_raster<-do.call(c, rasters)
 dates<-seq(as.Date("2004-01-01"), as.Date("2023-12-31"), by = "day")
 
-#add mannually the dates to temp_raster
+#add manually the dates to temp_raster
 time(temp_raster) <- dates
 nlyr(temp_raster) == length(dates) #check if the dates is corresponding to the number of layers (number of daily temp observation)
 
