@@ -132,7 +132,7 @@ ggplot(R0_diff_vs_elevation_rcp$RCP85 , aes(x = elevation_values, y = R0_diff_to
 
 
 #2) Elevation threshold----
-#above which elevation is the risk always negligible?
+#above which elevation is the risk always negligible in the 2004-2023 period?
 
 ##a) current scenario----
 
@@ -156,11 +156,6 @@ elevation_threshold <- function(df, title){
   
 #current 04-23 period
 elevation_threshold(R0_diff_vs_elevation_04_23, title= "Current 2004-2023")
-  
-#each RCP scenario
-elevation_threshold(R0_diff_vs_elevation_rcp$RCP26, title = "RCP2.6")
-elevation_threshold(R0_diff_vs_elevation_rcp$RCP45, title = "RCP4.5")
-elevation_threshold(R0_diff_vs_elevation_rcp$RCP85, title = "RCP8.5")
 
 
 ##b) future scenario RCP 8.5----
