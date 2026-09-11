@@ -255,7 +255,7 @@ summary_boxplot <- R0_diff_vs_elevation_04_23 %>%
   geom_boxplot(fill = "firebrick", alpha = 0.2, coef = NULL) +
   theme_bw() +
   xlab("Elevation (m a.s.l.)") +
-  ylab(expression(paste("Days with R"[0] >= 1))) +
+  ylab(expression(paste("Mean Days per Year with R"[0] >= 1))) +
   theme(
     axis.title.x = element_text(size = 10),
     axis.title.y = element_text(size = 10),
