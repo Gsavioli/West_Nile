@@ -143,7 +143,7 @@ plot_diff_raster_by_location <- function(diff_location, output_path = NULL, titl
     
     labs(
       title = title,
-      fill = expression(Difference~"in"~Mean~Days~per~Year~with~R[0]~ ">= 1"),
+      fill = expression(paste("Difference in Mean Days per Year with R"[0] >= 1)),
       x= "Longitude",
       y = "Latitude") +
     
