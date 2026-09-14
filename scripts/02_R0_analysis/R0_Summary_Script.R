@@ -113,7 +113,7 @@ for (rcp in rcp_scenarios) {
 }
 
 
-#2. Summary analysis by location: cantons and munipialities (communes)----
+#2. Summary analysis by location: cantons and municipalities (communes)----
 #setting path for cantons and communes SHP files
 cantons_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp"
 communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp"

@@ -178,7 +178,7 @@ plot_summary_by_location_R0 <- function(R0_stats, years_range,
   
   # Select the variable to represent
   fill_var <- if (type == "sum") "R0_sum" else "R0_avg"
-  fill_label <- if (type == "sum") expression(Sum~of~Days~per~Year~with~R[0]~ ">= 1") else expression(Mean~Days~per~Year~with~R[0]~ ">= 1")
+  fill_label <- if (type == "sum") expression(paste("Sum of Days per Year with R"[0] >= 1)) else expression(paste("Mean Days per Year with R"[0] >= 1))
   
   p <- ggplot(R0_stats) +
     geom_sf(aes(fill = !!sym(fill_var))) +
