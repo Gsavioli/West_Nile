@@ -1,18 +1,18 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     R0 Risk Map Functions
 # Authors:   Giulia Savioli, Reda Zahri, Lilian Goepp
 # Date:       May 2025
 # Description:
 #   - Computes the basic reproduction number (R0) for WNV at pixel level
-#   - Aggregates results to summary risk maps by geographic location (commune/canton)
+#   - Aggregates results to summary risk maps by geographic location (municipality/canton)
 #   - Designed for reproducible analysis using modular functions
-# ------------------------------------------------------------------------------
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 
-##Data Sources
+# Data Sources----
 #equations for R0 and temperature dependent variable from Di Pol et al. 2022
 
-### LOADING THE DATA ####
+# 0. Data loading----
 load_data <- function(mosquito_path, temperature_path, bird_path) {
   
   #Load all the necessary data for R0 calculation
@@ -26,14 +26,21 @@ load_data <- function(mosquito_path, temperature_path, bird_path) {
   return(list(mosquito = mosquito, temperature = temperature, bird = bird))
 }
 
-### CALCULATING R0_Psi, R0_raster & Summary_R0 ####
+# 1. Calculate R0_Psi, R0_raster & Summary_R0----
+#The equation for R0 is taken from Di Pol et al 2022:
+#R0 = sqrt((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))
+
+#to speed up the script, the equation is separated into two parts; sqrt(M/B),
+#and the rest we call R0_psi. R0 is the product of these two.
+
+#First, set-up the R0_psi function
 calc_R0_psi <- function(x, pb, rb){
   #create a vector called result, filled with NaN, with same length as x
   result <- rep(NA, length(x))
   #create an object "valid" for all non-NaN or NA values
   valid <- !is.na(x) & !is.nan(x)
   
-  #calculate your temperature dependent variables base on the following
+  #calculate your temperature dependent variables based on the following
   #equations (the equations and variables come from Di Pol et al 2022)
   
   #Quadratic: f(T) = -q(T-Tmin)(T-Tmax) - used for at and EIPt
@@ -53,14 +60,14 @@ calc_R0_psi <- function(x, pb, rb){
   return(result)
 }
 
+#Define the function to compute the R0_raster (product of R0_psi and sqrt(M/B))
+
 compute_R0_raster <- function(mosquito_adults, temp_raster, bird_raster, pb = 0.81, rb = 0.19, cores = 16) {
-  #R0 = sqrt((at^2*pb*bct*exp(-mt*EIPt)*M)/(rb*B*mt))   (from Di Pol et al 20222)
-  
-  #to speed up the script, the equation is separate into two parts, first we do
-  #sqrt(M/B), and the rest we call R0_psi. R0 is the product of these two.
+
   
   ##sqrt(M/B)----
-  #calculate sqrt(M/B), to be used in R0 equation; first, deal with negative bird values, and also values <1
+  #calculate sqrt(M/B), to be used in R0 equation; first, deal with negative
+  #bird values, and also values <1
 
   invB <- ifel(bird_raster < 1, 0, 1 / bird_raster)
   MB_ratio <- sqrt(mosquito_adults * invB)
@@ -89,6 +96,7 @@ summarise_R0 <- function(R0_raster, threshold = 1) {
   return(list(result = R0_raster, sum = sum_raster, avg = avg_per_year))
 }
 
+# 2. Plots----
 plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_title,
                             type = c("sum", "avg"), 
                             threshold = 1, 
@@ -130,9 +138,6 @@ plot_summary_R0 <- function(R0_summary, years_range, plot_title = "", legend_tit
     print(plt)
   }
 }
-#trying to summarise R0 raster
-#R0_raster <- compute_R0_raster(data_loaded_10_23$mosquito, data_loaded_10_23$temperature, data_loaded_10_23$bird)
-#R0_summary <- summarise_R0(R0_raster)
 
 ### Summarize per location : canton/commune
 R0_summary_by_location <- function(location_path, R0_summary){

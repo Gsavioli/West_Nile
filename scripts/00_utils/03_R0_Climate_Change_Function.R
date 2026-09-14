@@ -1,13 +1,14 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     R0 and Climate Change Trend Analysis Functions
-# Authors:    Reda Zahri, upadated Giulia Savioli
+# Authors:    Reda Zahri, updated Giulia Savioli
 # Date:       May 2025, December 2025
 # Description:
-#   - Split the 2004-2023 period in two 10-years intervals (2004-2013 and 2014-2023) and check for trends in R0 per pixel, commune and canton
-#   - Analyzing trend of R0 per pixel per year
-#   - Compare last 10-years interval (2014-2023) with future temperature RCP scenario (2030-2039)
-# ------------------------------------------------------------------------------
-
+#   - Split the 2004-2023 period in two 10-years intervals (2004-2013 and
+# 2014-2023) and check for trends in R0 per pixel, municipality and canton
+#   - Analysing trend of R0 per pixel per year (linear regression)
+#   - Compare last 10-years interval (2014-2023) with future temperature RCP
+#scenario (2030-2039)
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 # Splitting the 2004-2023 period into two 10-years intervals
 split_in_equal_bins <- function(raster, dates) {
@@ -111,7 +112,7 @@ plot_diff_raster <- function(diff_raster, output_path = NULL, title = "", legend
 }
 
 
-### Try to do it per location : either canton or commune
+### Try to do it per location : either canton or municipality
 diff_sum_by_location <- function(location_path, diff_raster){
   # import the SHP file
   locations <- st_read(location_path) %>%

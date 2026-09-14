@@ -1,11 +1,11 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     R0 Trend and links to Elevation Functions
 # Authors:    Reda Zahri, updated by Giulia Savioli
 # Date:       July 2025, December 2025
 # Description:
 #   - Create a dataframe for each pixel with its values : R0 diff and Elevation Value
 #   - Plot a Graph of R0 diff vs the Elevation Value
-# ------------------------------------------------------------------------------
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 
 
