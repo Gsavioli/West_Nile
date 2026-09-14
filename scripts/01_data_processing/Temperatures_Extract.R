@@ -1,6 +1,11 @@
-#### Master's thesis R code
-#### Reda Zahri 21.03.25
-#### Preprocessing of the 4 daily temperatures files in Switzerland
+#BACKGROUND---------------------------------------------------------------------
+# Script:     Temperature Extract
+# Authors:    Reda Zahri
+# Date:       March 2025
+# Description:
+#   - Preprocessing of the 4 average daily temperature files for 2004-2023
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
 rm(list=ls())
 
 #importing modules
@@ -26,5 +31,3 @@ nlyr(temp_raster) == length(dates) #check if the dates is corresponding to the n
 
 #saving file
 writeCDF(temp_raster, filename = "data/processed/temperature/temperature_2004_2023.nc", varname = "daily_temp", overwrite = TRUE)
-#saving also as a R object
-#saveRDS(temp_raster_2004_2023, file = "raw/Input_Data/temperature_2004_2023.rds")

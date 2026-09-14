@@ -1,6 +1,11 @@
-#### Master's thesis R code
-#### Reda Zahri 21.03.25
-#### Preprocessing of the bird abundance files (from nesting pairs to adult bird density)
+#BACKGROUND---------------------------------------------------------------------
+# Script:     Bird_Extract - Bird data pre-processing
+# Authors:    Giulia Savioli and Reda Zahri
+# Date:       July 2024, March 2025, August 2026
+# Description:
+#   - pre-processing the bird abundance files (from nesting pairs to adult bird density)
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
 
 #0.Initialisation----
 # Load required library
@@ -9,7 +14,7 @@ library(terra)
 #setting working directory
 setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
-# Load bird data (in nesting pairs, 1x1 km resolution)
+# Load bird data (in nesting pairs, 1x1 km resolution, supplied by Vogelwarte)
 amsel <- rast("data/raw/bird/amsel.tif")
 elster <- rast("data/raw/bird/elster.tif")
 haussperling <- rast("data/raw/bird/haussperling.tif")

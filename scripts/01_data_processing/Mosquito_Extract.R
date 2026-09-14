@@ -1,6 +1,10 @@
-#### Master's thesis R code
-#### Reda Zahri 21.03.25
-#### Preprocessing of the mosquito abundance file
+#BACKGROUND---------------------------------------------------------------------
+# Script:     Mosquito Extract
+# Authors:    Reda Zahri, Giulia Savioli
+# Date:       March 2025, August 2026
+# Description:
+#   - Preprocessing of the mosquito abundance file
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 #0. Initialisation----
 #importing modules
@@ -66,7 +70,7 @@ for (scenario in names(rcp_files)) {
   mosquito_path <- rcp_files[[scenario]]
   mosquito <- rast(mosquito_path)
   
-  #selecting only active vectors, i.e. adults (adults that are not in diapause)
+  #selecting only active vectors, i.e. adults (adult females that are not in diapause)
   mosquito_adults <- mosquito[[which(grepl("adult", names(mosquito)) & !grepl("diap", names(mosquito)))]]
   
   #generate a full sequence of dates from the raster start date to end of 2040
@@ -78,7 +82,7 @@ for (scenario in names(rcp_files)) {
   #subset the raster to only include selected dates
   mosquito_adults_selected <- mosquito_adults[[target_indices]]
   
-  #define output filename
+  #define output file name
   output_filename <- paste0("data/processed/mosquito/mosquito_adults_2030_2039_", scenario, ".nc")
   
   # Write the processed raster to NetCDF
@@ -168,60 +172,3 @@ mosquito_plot(r45, "RCP45", output_dir = "output/01_data_processing/mosquito", l
 
 mosquito_plot(r85, "RCP85", output_dir = "output/01_data_processing/mosquito", legend_title = "Adults",
               width = 1720, height = 1000, dpi = 200)
-
-#REARRANGE AND DELETE EVERYTHING AFTER THIS POINT LATER----
-
-# Sanity check: time should be recognized as dates
-head(time(r))
-
-# Check total NA count and where it happens across the full stack
-na_frac <- app(r, function(x) mean(is.na(x)))
-plot(na_frac, main = "Fraction of days with NA per cell")
-
-na_frac <- app(mosquito_adults, function(x) mean(is.na(x)))
-plot(na_frac, main = "Fraction of days with NA per cell")
-
-na_frac <- app(mosquito_adults_selected, function(x) mean(is.na(x)))
-plot(na_frac, main = "Fraction of days with NA per cell")
-
-
-# Load your data
-elev <- rast("data/processed/elevation/elevation_2km.tif")
-
-# Check CRS and extent match — this is the most common source of silent bugs
-crs(r)
-crs(elev)
-ext(r)
-ext(elev)
-res(r)
-res(elev)
-
-# Reproject if CRS differs
-if (!same.crs(elev, r)) {
-  elev <- project(elev, r)
-}
-
-# Resample onto the exact grid of r (so cells line up 1-to-1)
-elev_aligned <- resample(elev, r[[1]], method = "bilinear")
-
-# NA mask from a single day (or use the na_frac approach for the whole stack)
-na_mask <- is.na(r[[1]])
-
-# Visual comparison
-plot(elev_aligned, main = "Elevation")
-plot(na_mask, main = "NA mask (day 1)")
-
-# Quantitative comparison
-df <- data.frame(
-  elev = values(elev_aligned)[,1],
-  is_na = values(na_mask)[,1]
-)
-df <- df[!is.na(df$elev), ]  # drop cells where elevation itself is NA (outside your DEM's coverage)
-
-boxplot(elev ~ is_na, data = df,
-        names = c("Has data", "NA"),
-        ylab = "Elevation (m)",
-        main = "Elevation by NA status in mosquito raster")
-
-# Look for a threshold
-tapply(df$elev, df$is_na, function(x) quantile(x, c(0.01, 0.05, 0.5, 0.95, 0.99)))
