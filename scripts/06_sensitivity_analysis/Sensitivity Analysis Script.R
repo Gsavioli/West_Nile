@@ -1,4 +1,4 @@
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#BACKGROUND---------------------------------------------------------------------
 #Script:     Sensitivity Analysis of R0 
 # Authors:    Lilian Goepp, Giulia Savioli, Reda Zahri
 # Date:       October 2025
@@ -8,7 +8,7 @@
 #         2. sqrt(M/B)
 #   - see the 01_R0_Summary_Function script for info on how the R0 equation is 
 #     separated into these two parts.
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 #(0) Initialisation----
 
@@ -170,7 +170,7 @@ max_value
 temp_at_max <- max_row$temp
 temp_at_max
 
-#Finding the values where R0 is 0
+# Finding the values where R0 is 0
 # Subset rows where value > 0
 nonzero_rows <- df_ratio_lon$value > 0
 
@@ -184,7 +184,7 @@ max_temp_nonzero <- max(df_ratio_lon$temp[nonzero_rows])
 cat("Value is zero below temp =", min_temp_nonzero, "and above temp =", max_temp_nonzero, "\n")
 
 #(3) Threshold M/B----
-#(R0_psi at temp 26.42°C)*(sqrt(M/B)) = 1, therefore, we solve ot find: 1/R0_psi at 26.42°C
+#(R0_psi at temp 26.42°C)*(sqrt(M/B)) = 1, therefore, we solve to find: 1/R0_psi at 26.42°C
 
-threshold_MB_ration <- (1/calc_R0_psi(temp_at_max, 0.81, 0.19))^2
-threshold_MB_ration
+threshold_MB_ratio <- (1/calc_R0_psi(temp_at_max, 0.81, 0.19))^2
+threshold_MB_ratio

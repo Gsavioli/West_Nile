@@ -1,13 +1,13 @@
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Script:     R0_Climate_Change_Script.R----
-# Author:     Reda Zahri
-# Date:       July 2025
+#BACKGROUND---------------------------------------------------------------------
+# Script:     R0_Climate_Change_Script.R
+# Author:     Reda Zahri, Giulia Savioli & Lilian Goepp
+# Date:       July 2025, August 2026
 # Description:
-#   - Compute and analyze the trends of R0 over period of 2004-2023 and over future climate change RCP scenarios
+#   - Compute and analyse the trends of R0 over period of 2004-2023 and over future climate change RCP scenarios
 #   - Uses modular functions from 00_utils/03_R0_Climate_Change_Function.R
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
-## Initialisation
+#0. Initialisation----
 library(terra)
 library(ggplot2)
 library(exactextractr)
@@ -27,18 +27,18 @@ source("scripts/00_utils/03_R0_Climate_Change_Function.R")
 output_dir <- "output/03_climate_change_analysis/"
 
 
-### 1) Climate change 10 year intervals----
-#Analyzing impact of climate change for 10-years period intervals
+#1. Climate change 10 year intervals----
+#Analysing impact of climate change for 10-years period intervals
 
-####--- current period inputs (2004-2023)----
-# settings initial values
+##a.Current period inputs (2004-2023)----
+# setting initial values
 start_date <- "2004-01-01"
 end_date <- "2023-12-31"
 years_range <- "2004-2023"
 dates <- seq(as.Date(start_date), as.Date(end_date), by = "day")
 R0_per_day_04_23 <- rast("output/02_R0_analysis/rasters/R0_per_day_04_23.tif")
 
-#creating equally distant bins and make the difference of the two last bins created
+#creating equally distant bins and create the difference of the two last bins
 R0_bins_04_23 <- split_in_equal_bins(R0_per_day_04_23, dates)
 diff_raster_04_23 <- diff_sum_r0_last_bins(raster_last_bin = R0_bins_04_23$raster_last_bin,
                                            raster_second_last_bin = R0_bins_04_23$raster_second_last_bin,
@@ -55,7 +55,7 @@ plot_diff_raster(diff_raster_04_23,
                  legend_title = expression(Difference~"in"~Mean~Days~per~Year~with~R[0]~ ">= 1")
                  )
 
-###computing the diff result per cantons and communes
+###computing the diff result per cantons and municipality (commune)
 #setting path to swiss borders
 cantons_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp"
 communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp"
@@ -101,9 +101,9 @@ plot_diff_raster_by_location(diff_communes_clean,
 
 
 
-#### --- future climate scenarios (2030-2039 RCP scenarios)----
+##b. Future climate scenarios (2030-2039 RCP scenarios)----
 # comparing the RCP scenarios (2039-2030) with the last 10-years interval (2023-2014)
-#setting inital values
+#setting initial values
 start_date_rcp <- "2030-01-01"
 end_date_rcp <- "2039-12-31"
 years_range_rcp <- "2030-2039"
@@ -177,8 +177,8 @@ for (rcp in names(diff_communes_clean_rcp)) {
   )
 }
 
-##2) Negative difference communes----
-#Some commmunes show a reduction in the number of days at risk in 2030-2039
+#2. Negative difference communes----
+#Some municipalities (communes) show a reduction in the number of days at risk in 2030-2039
 #compared to 2014-2023. We investigate why this might be the case here.
 
 #First, view the raster for one of the RCPs - here we use RCP26, as the best case scenario
@@ -198,18 +198,17 @@ plot_diff_raster_rcp <- ggplot(diff_communes_clean_rcp[["RCP26"]]) +
     theme_minimal()
 
 #extract the communes with negative differences
-
 neg_communes <- diff_communes_clean_rcp[["RCP26"]][diff_communes_clean_rcp[["RCP26"]]$R0_diff<0, ]
 
 print(neg_communes[, c("NAME", "R0_diff")])
 
-#save and continue the analysis in a different script
+#save and continue the analysis in a different script (see : scripts/"R0_negative_differences_investigation.R")
 st_write(neg_communes, paste0(output_dir,"/shapefiles/negative_R0_difference_communes.shp"), append = FALSE)
 
-##3)Yearly Trend in R0----
-#Analysing yearly trend of R0 doing a linear regression
+#3.Yearly Trend in R0----
+#Analysing the yearly trend of R0 using linear regression
 
-### --- current period inputs (2004-2023)---
+##a. current period inputs (2004-2023)----
 # first, stacking the sum of R0 per year
 R0_per_year_04_23 <- sum_r0_per_year(R0_per_day_04_23, dates)
 # Doing the linear regression

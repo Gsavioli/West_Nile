@@ -1,10 +1,11 @@
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#BACKGROUND---------------------------------------------------------------------
 # Script:     R0_Elevation_Script.R
-# Author:     Reda Zahri & Giulia Savioli
+# Author:     Reda Zahri, Giulia Savioli
 # Date:       July 2025, revised December 2025
 # Description:
-#   - Compute and analyze the link between the R0 increase over the 2004-2023 period and the elevation
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#   - Compute and analyse the link between the R0 increase over the 2004-2023 period and the elevation
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
 
 # 0) Initialisation----
 library(terra)
@@ -15,6 +16,7 @@ library(rasterVis)
 library(RColorBrewer)
 library(sf)
 library(flextable)
+
 #set working directory to project folder
 setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
@@ -91,7 +93,7 @@ for (rcp in rcp_scenarios) {
   plot_R0_altitude(R0_diff_vs_elevation_rcp[[rcp]], 
                    output_path = paste0(output_dir, "plots/R0_diff_vs_elevation_", rcp, ".png"))
   
-  #plot the heatmap heatmap of this information and save
+  #plot the heatmap of this information and save
   
   plot_R0_altitude_heatmap(R0_diff_vs_elevation_rcp[[rcp]], 
                            x_min = 0, x_max = 2500, x_width = 50,
@@ -190,7 +192,7 @@ elevation_threshold_rcp <- function(R0_per_day_path, title){
   print(p_rcp)
   
   # Find the maximum elevation at which risk is non-zero:
-  #Filter rows where avg_value is greater than zero
+  # Filter rows where avg_value is greater than zero
   nonzero_rows <- df[df$avg > 0, ]
   
   # Find the maximum elevation among these pixels
@@ -207,7 +209,7 @@ elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_
 elevation_threshold_rcp(R0_per_day_path = "output/02_R0_analysis/rasters/R0_per_day_RCP85.tif",
                         title = "RCP 8.5")
 
-#3) Summary and correlation by elevation ----
+#3) Summary by elevation ----
 
 ##a) summary table----
 summary_df <- R0_diff_vs_elevation_04_23 %>%

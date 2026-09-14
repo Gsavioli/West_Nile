@@ -1,13 +1,13 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     R0_Summary_Script.R
 # Author:     Reda Zahri, Giulia Savioli & Lilian Goepp
 # Date:       July 2025
 # Description:
 #   - Compute and summarize R0 for WNV under current and future conditions
 #   - Uses modular functions from 00_utils/02_R0_Summary_Function.R
-# ------------------------------------------------------------------------------
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
-## Initialisation
+##0. Initialisation----
 library(terra)
 library(ggplot2)
 library(future)
@@ -27,7 +27,7 @@ terraOptions(memfrac = 0.1, memmax = 1, tempdir = "H:/")
 source("scripts/00_utils/02_R0_Summary_Function.R")
 
 
-### 1) R0 Summary analysis ####
+#1. R0 Summary analysis----
 
 # --- current period inputs (2004-2023) ---
 #setting the appropriate path
@@ -83,14 +83,14 @@ for (rcp in rcp_scenarios) {
   temp_path_rcp <- paste0("data/processed/temperature/CH2018_2030_2040_avgr_", rcp, ".nc")
   print(c(mosquito_path_rcp, temp_path_rcp))
   
-  #running the loading data function (take some time to import if big file as input)
+  #running the loading data function (takeS some time to import if big file as input)
   data_loaded_rcp[[rcp]] <- load_data(
     mosquito_path = mosquito_path_rcp,
     temperature_path = temp_path_rcp,
     bird_path = bird_path
   )
   
-  #applying Di Pol et a. 2022 formula on basic reproduction number R0. Compute R0 raster for each RCP scenario
+  #applying Di Pol et aL. 2022 formula on basic reproduction number R0. Compute R0 raster for each RCP scenario
   R0_raster_rcp[[rcp]] <- compute_R0_raster(
     mosquito_adults = data_loaded_rcp[[rcp]]$mosquito,
     temp_raster = data_loaded_rcp[[rcp]]$temperature,
@@ -99,7 +99,7 @@ for (rcp in rcp_scenarios) {
   #saving each RCP raster
   writeRaster(R0_raster_rcp[[rcp]], filename = paste0("output/02_R0_analysis/rasters/R0_per_day_", rcp, ".tif"), overwrite = TRUE)
   
-  #summarize in a list with $result, $sum, $avg on each RCP scenario
+  #summarise in a list with $result, $sum, $avg on each RCP scenario
   R0_summary_rcp[[rcp]] <- summarise_R0(R0_raster_rcp[[rcp]])
   
   #type = "sum" or "avg" for plotting different plot, saving if output_path mentioned, otherwise only plotting
@@ -113,7 +113,7 @@ for (rcp in rcp_scenarios) {
 }
 
 
-### 2) Summary analysis by municipalities: cantons and communes ####
+#2. Summary analysis by location: cantons and munipialities (communes)----
 #setting path for cantons and communes SHP files
 cantons_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_KANTONSGEBIET.shp"
 communes_path <- "data/raw/swiss_borders/swissBOUNDARIES3D_1_5_TLM_HOHEITSGEBIET.shp"
@@ -177,7 +177,7 @@ plot_summary_by_location_R0(
 
 
 ####b.future period inputs (2030-2039 RCP scenarios)----
-#summarize by municipalities : either canton or communes
+#summarise by location : either canton or municipality (commune)
 R0_stats_by_canton_rcp <- list()
 R0_stats_by_commune_rcp <- list()
 R0_communes_clean_rcp <- list()

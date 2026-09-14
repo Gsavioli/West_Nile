@@ -1,3 +1,13 @@
+#BACKGROUND---------------------------------------------------------------------
+# Script:     R0_Climate_Change_Script.R
+# Author:     Giulia Savioli
+# Date:       July 2026
+# Description:
+#   - assessing the difference in average daily temperature and adult mosquito
+# abundance and the altitude of municipalities with negative difference (i.e.
+# reduction) in risk between 2024-2023 and the future climate scenarios.
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
 #0. Initialisation----
 library(terra)
 library(ggplot2)
@@ -280,9 +290,9 @@ mosq_diff_commune_plot <-
   
   scale_y_continuous(limits = c(-2800, 100)) +
   
-  labs(y = "Mean Daily Mosquito Difference\n (number of adult mosquitoes)",
+  labs(y = "Mean Daily Mosquito Difference\n (number of adult female mosquitoes)",
        x = "Municipality",
-       caption = "Note: Municipality ;Morcote excluded from plot (value ≈ 5,652,280) for readability.")+
+       caption = "Note: Municipality Morcote excluded from plot (value ≈ 5,652,280) for readability.")+
   theme(legend.position = "none")
 
 
