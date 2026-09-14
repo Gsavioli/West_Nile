@@ -1,6 +1,12 @@
-#### Master's thesis R code
-#### Reda Zahri 21.03.25
-#### Preprocessing of the 200m resolution patches got from Swisstopo ASCII DHM into a 2km resolution TIFF raster
+#BACKGROUND---------------------------------------------------------------------
+# Script:     Elevation Extract
+# Authors:    Reda Zahri
+# Date:       March 2025
+# Description:
+#   - Preprocessing the 200m resolution patches got from Swisstopo ASCII DHM into a 2km resolution TIFF raster
+#<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+# 0. Initialisation----
 rm(list=ls())
 
 #importing modules
@@ -9,6 +15,7 @@ library(terra)
 #setting working directory
 setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
+# 1. Load data----
 #Load the 200m elevation raster (.asc format)
 elev_200m <- rast("data/raw/elevation/DHM200.asc")
 crs(elev_200m) <- "EPSG:21781" #setting CRS from Swisstopo info : <<Système de coordonnées : MN03 NF02>>
@@ -16,6 +23,7 @@ crs(elev_200m) <- "EPSG:21781" #setting CRS from Swisstopo info : <<Système de 
 #Load the temperature raster (2km resolution)
 temp_2km <- rast("data/raw/temperature/CH2018_2030_2040_avgr_RCP26.nc")
 
+# 2. Processing and save----
 #project the elev raster
 elev_200m_proj <- project(elev_200m, temp_2km)
 

@@ -1,10 +1,10 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     Metadata_Analysis.R
 # Author:     Giulia Savioli
 # Date:       September 2026
 # Description:
 #   - Provide some plots and summary values for the results section based on the metadata
-# ------------------------------------------------------------------------------
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 #importing modules
 library(dplyr)

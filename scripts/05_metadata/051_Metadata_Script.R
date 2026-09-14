@@ -1,13 +1,13 @@
-# ------------------------------------------------------------------------------
+#BACKGROUND---------------------------------------------------------------------
 # Script:     Metadata_Script.R
 # Author:     Reda Zahri
 # Date:       July 2025
 # Description:
-#   - Create Metadata for each commune and canton with our three Analysis at municipality level (only targeting the historical period 2004-2023)
-#   - Components are : Summary of Avg number of days where R0 >= 1               (Transmission suitability)
-#                      Increase of transmission suitability between time periods (Climate Change)
-#                      Trend in number of days with of R0 >=1 in past 20 years   (Trend Analysis)
-# ------------------------------------------------------------------------------
+#   - Create Metadata for each municipality (commune) and canton with our three analyses at municipality level (only targeting the historical period 2004-2023)
+#   - Components are : 1.Summary of Avg number of days where R0 >= 1               (Transmission suitability)
+#                      2.Increase of transmission suitability between time periods (Climate Change)
+#                      3.Trend in number of days with of R0 >=1 in past 20 years   (Trend Analysis)
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 #importing modules
 library(sf)
