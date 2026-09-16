@@ -19,7 +19,7 @@ library(scales)      # for scientific notation legend labels
 setwd("C:/Users/gs20v219/Documents/1.PROJECTS/West Nile GitHub/West_Nile")
 
 #setting the path of the mosquito data
-mosquito_path <- "data/raw/mosquito/culex_2000_2023_modified_larvae_threshold0999.nc"
+mosquito_path <- "data/raw/mosquito/culex_adults_2000_2023_modified_altitude0s.nc"
 
 #importing the corresponding raster
 mosquito <- rast(mosquito_path)
