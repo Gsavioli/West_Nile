@@ -42,6 +42,7 @@ West_Nile/
 │   ├── 04_elevation_analysis/          # Spatial correlation with elevation
 │   ├── 05_metadata/                    # Metadata preparation and summary
 │   └── 06_sensitivity_analysis/        # Perform sensitivity analysis (Temperature and M/B ratio)
+│   └── mosquito_population_model/      # Modelling the abundance of adult female mosquitoes
 │
 ├── output/                             # Outputs of corresponding R scripts
 │   ├── 02_R0_analysis/             
@@ -106,7 +107,11 @@ This will install all the packages required to run the scripts.
 
 ## Input Data
 
-**Input data (NetCDF, rasters, etc.) are not stored on GitHub** due to size limits. Please place your raw data in a separate `data/` folder **at the root** of the repository with this structure:
+**Input data (NetCDF, rasters, etc.) are not stored on GitHub** due to size limits. Please place your raw data for use in the R0 model in a separate `data/` folder **at the root** of the repository with this structure:
+Please note that in the structure below, the mosquito and temperature data files are created in the mosquito population model, and by processing raw data from MeteoSwiss, respectively.
+Scripts for the mosquito model are found here: scripts/mosquito_population_model/
+Scripts for processing temperature data are found here: scripts/01_data_processing/
+
 
 ```text
 data/
@@ -154,9 +159,12 @@ Modify paths in `01_data_processing` scripts if your structure differs.
 
 ---
 
-## How to Run the Analysis
+## How to Run the R0 Analysis
 
-To run the full analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
+Before running the R0 analysis, the mosquito model should be run to provide a dataset with adult female mosquito abundance for each period of interest.
+The script used for this can be found in scripts/mosquito_population_model/. 
+
+Then, to run the full R0 analysis pipeline, follow the numerical order of the script folders. Each step builds upon the output of the previous one. You should:
 
 **0. Start with the utility functions:**
 
@@ -192,7 +200,8 @@ source("scripts/04_elevation_analysis/R0_Elevation_Script.R")
 **5. Create metadata tables:**
 
 ```r
-source("scripts/05_metadata/Metadata_Script.R")
+source("scripts/05_metadata/051_Metadata_Script.R")
+source("scripts/05_metadata/052_Metadata_Analysis.R")
 ```
 
 **6. Perform sensitivity analysis:**
@@ -225,9 +234,9 @@ Click the **"Cite this repository"** button at the top of the GitHub page, or us
 #### BibTeX (Software)
 ```bibtex
 @software{Savioli_West_Nile_2025,
-  author = {Savioli, Giulia and Zahri, Reda},
+  author = {Savioli, Giulia, Zahri, Reda and Goepp, Lilian},
   title = {Risk Mapping of West Nile Virus for Switzerland},
-  year = {2025},
+  year = {2026},
   url = {https://github.com/Gsavioli/West_Nile},
   version = {1.0.0}
 }
@@ -235,17 +244,17 @@ Click the **"Cite this repository"** button at the top of the GitHub page, or us
 
 #### APA (Software)
 ```
-Savioli, G. & Zahri, R. (2025). Risk Mapping of West Nile Virus for Switzerland (Version 1.0.0) [Computer software]. https://github.com/Gsavioli/West_Nile
+Savioli, G., Zahri, R. & Goepp, L. (2026). Risk Mapping of West Nile Virus for Switzerland (Version 1.0.0) [Computer software]. https://github.com/Gsavioli/West_Nile
 ```
 
 ### Citing the Manuscript (Preferred Citation)
 
 #### BibTeX (Manuscript)
 ```bibtex
-@article{Savioli_WNV_2025,
+@article{Savioli_WNV_2026,
   author = {Savioli, Giulia and Zahri, Reda and Goepp, Lilian and Guélat, Jérôme and Magouras, Ioannis},
   title = {Risk Mapping of West Nile Virus for Switzerland},
-  year = {2025},
+  year = {2026},
   note = {Manuscript submitted for publication}
 }
 ```
@@ -302,7 +311,7 @@ For major changes, please open an issue first to discuss what you would like to 
 **Corresponding Author:** Giulia Savioli
 
 - Email: giulia.savioli@unibe.ch
-- Affiliation: Federal Food Safety and Veterinary Office & University of Bern
+- Affiliation: University of Bern
 
 For questions about the methodology, data, or collaboration opportunities, please contact the corresponding author.
 
