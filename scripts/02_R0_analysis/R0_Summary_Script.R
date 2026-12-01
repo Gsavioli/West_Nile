@@ -198,8 +198,8 @@ for (rcp in rcp_scenarios) {
     valid_neighbors <- neighbors[!is.na( R0_communes_clean_rcp[[rcp]]$R0_sum[neighbors])]
     # Compute average values and assign
     if (length(valid_neighbors) > 0) {
-      R0_communes_clean_rcp[[rcp]]$R0_sum[i] <- mean(R0_communes_clean[[rcp]]$R0_sum[valid_neighbors], na.rm = TRUE)
-      R0_communes_clean_rcp[[rcp]]$R0_avg[i] <- mean(R0_communes_clean[[rcp]]$R0_avg[valid_neighbors], na.rm = TRUE)
+      R0_communes_clean_rcp[[rcp]]$R0_sum[i] <- mean(R0_communes_clean_rcp[[rcp]]$R0_sum[valid_neighbors], na.rm = TRUE)
+      R0_communes_clean_rcp[[rcp]]$R0_avg[i] <- mean(R0_communes_clean_rcp[[rcp]]$R0_avg[valid_neighbors], na.rm = TRUE)
     }
   }
   
